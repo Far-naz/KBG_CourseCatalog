@@ -1,0 +1,77 @@
+id: econometrics
+title: Econometrics I
+level: master
+description: >-
+  Linear regression from first principles to causal inference: OLS, inference,
+  heteroskedasticity, endogeneity and instrumental variables.
+
+topics:
+  - id: probability_review
+    title: Probability and statistics review
+    foundation: probability_statistics
+    minutes: 60
+    prerequisites: []
+    objectives: ["Expectation, variance, covariance rules", "Conditional expectation and the law of iterated expectations"]
+    resources:
+      reading: ["Wooldridge, Introductory Econometrics, Appendix B-C"]
+      visual: ["Ben Lambert - undergraduate econometrics videos on expectations"]
+      practice: ["Show Var(aX+bY) = a^2 Var(X) + b^2 Var(Y) + 2ab Cov(X,Y)"]
+
+  - id: ols
+    title: OLS in matrix form
+    foundation: linear_algebra
+    minutes: 90
+    prerequisites: [probability_review, linear_algebra.linear_systems, optimization.unconstrained]
+    objectives: ["Derive b = (X'X)^{-1}X'y", "Interpret OLS as a projection", "State the rank condition"]
+    key_ideas: ["Residuals are orthogonal to the columns of X", "Fitted values = projection of y onto col(X)"]
+    resources:
+      visual: ["Draw y, its projection Xb and the residual e in 3D"]
+      reading: ["Hansen, Econometrics, ch. 3", "Wooldridge, Appendix E"]
+      listening: ["Recorded lecture: OLS as a projection"]
+      practice: ["Prove X'e = 0", "Run OLS by hand in Python with numpy and compare to statsmodels"]
+
+  - id: ols_properties
+    title: Unbiasedness, variance and Gauss-Markov
+    minutes: 90
+    prerequisites: [ols]
+    objectives: ["Show E[b|X] = beta under exogeneity", "Derive Var(b|X) under homoskedasticity", "State Gauss-Markov"]
+    resources:
+      reading: ["Hansen, ch. 4", "Wooldridge, ch. 3"]
+      practice: ["Simulate OLS 1000 times and check unbiasedness"]
+
+  - id: inference
+    title: Hypothesis testing and confidence intervals
+    minutes: 90
+    prerequisites: [ols_properties]
+    objectives: ["t and F tests", "Interpret p-values and confidence intervals correctly"]
+    resources:
+      reading: ["Wooldridge, ch. 4"]
+      practice: ["Test whether two coefficients are equal"]
+
+  - id: heteroskedasticity
+    title: Heteroskedasticity and robust standard errors
+    minutes: 60
+    prerequisites: [inference]
+    objectives: ["Explain why classical SEs fail", "Use the sandwich (White) estimator"]
+    resources:
+      reading: ["Wooldridge, ch. 8", "Hansen, ch. 4.13"]
+      practice: ["Compare classical and HC1 standard errors on a simulated dataset"]
+
+  - id: endogeneity
+    title: Endogeneity and omitted variable bias
+    minutes: 75
+    prerequisites: [ols_properties]
+    objectives: ["Derive omitted variable bias", "Recognise simultaneity and measurement error"]
+    resources:
+      reading: ["Angrist & Pischke, Mastering 'Metrics, ch. 2", "Wooldridge, ch. 3.3"]
+      listening: ["Recorded lecture: endogeneity"]
+      practice: ["Sign the bias of the return to schooling when ability is omitted"]
+
+  - id: iv
+    title: Instrumental variables and 2SLS
+    minutes: 120
+    prerequisites: [endogeneity, inference]
+    objectives: ["State relevance and exclusion", "Derive the IV estimator and 2SLS", "Diagnose weak instruments"]
+    resources:
+      reading: ["Angrist & Pischke, Mastering 'Metrics, ch. 3", "Wooldridge, ch. 15"]
+      practice: ["Estimate 2SLS by hand in two stages and explain why the second-stage SEs are wrong"]

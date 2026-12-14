@@ -1,0 +1,4 @@
+anthropic>=2.20
+streamlit>=1.40
+pyyaml>=6.0
+pytest>=8.0

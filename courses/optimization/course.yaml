@@ -1,0 +1,56 @@
+id: optimization
+title: Optimization for Economists
+level: foundation
+description: >-
+  Unconstrained and constrained optimisation as used in micro, macro and econometrics.
+
+topics:
+  - id: derivatives
+    title: Gradients and Hessians
+    foundation: calculus
+    minutes: 60
+    prerequisites: [linear_algebra.matrices]
+    objectives: ["Compute gradients and Hessians of multivariate functions", "Use matrix calculus: d(b'Ab)/db = 2Ab for symmetric A"]
+    resources:
+      reading: ["Simon & Blume, ch. 14"]
+      practice: ["Differentiate (y - Xb)'(y - Xb) with respect to b"]
+
+  - id: unconstrained
+    title: Unconstrained optimisation
+    foundation: optimization
+    minutes: 75
+    prerequisites: [derivatives, linear_algebra.quadratic_forms]
+    objectives: ["Use first- and second-order conditions", "Know when a local optimum is global (convexity)"]
+    resources:
+      reading: ["Simon & Blume, ch. 17"]
+      practice: ["Derive the OLS estimator by minimising the sum of squared residuals"]
+
+  - id: lagrange
+    title: Equality constraints and Lagrange multipliers
+    foundation: optimization
+    minutes: 90
+    prerequisites: [unconstrained]
+    objectives: ["Set up and solve Lagrangian problems", "Interpret the multiplier as a shadow price"]
+    resources:
+      reading: ["Simon & Blume, ch. 18-19"]
+      practice: ["Maximise Cobb-Douglas utility subject to a budget constraint"]
+
+  - id: kkt
+    title: Inequality constraints (Kuhn-Tucker)
+    foundation: optimization
+    minutes: 90
+    prerequisites: [lagrange]
+    objectives: ["Apply KKT conditions including complementary slackness"]
+    resources:
+      reading: ["Boyd & Vandenberghe, Convex Optimization, ch. 5"]
+      practice: ["Consumer problem with a non-negativity constraint binding"]
+
+  - id: dynamic
+    title: Dynamic optimisation and the Bellman equation
+    foundation: optimization
+    minutes: 120
+    prerequisites: [kkt, linear_algebra.eigen]
+    objectives: ["Write a Bellman equation for a consumption-savings problem", "Derive an Euler equation"]
+    resources:
+      reading: ["Ljungqvist & Sargent, Recursive Macroeconomic Theory, ch. 3"]
+      practice: ["Derive the Euler equation for the cake-eating problem"]
