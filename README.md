@@ -68,6 +68,34 @@ python -m studybuddy onboard
 python -m studybuddy chat <your_name> econometrics
 ```
 
+## Using StudyBuddy inside Claude Code
+
+Claude Code itself can be your study buddy. It uses your normal Claude subscription, so no separate API key is needed.
+
+1. Install the requirements (see above) so `python3` can import `anthropic`, `pyyaml` and `mcp`.
+2. Open this folder in Claude Code. The first time, approve the **studybuddy** MCP server when asked.
+3. Type:
+
+```
+/study econometrics
+```
+
+New students are onboarded through a short conversation. After that, Claude Code teaches in your style, quizzes you,
+and keeps learning how you learn, using the same data as the web app.
+
+What's included:
+
+| File | What it does |
+|---|---|
+| `.claude/skills/study/SKILL.md` | The `/study [course] [name]` command: the tutoring approach and when to use each tool |
+| `.mcp.json` + `studybuddy/mcp_server.py` | The buddy's tools: plan, topics, quiz answers, pace, learning signals, "did that help?" ratings, memory, onboarding, new courses |
+| `.claude/settings.json` + `studybuddy/claude_session.py` | A hook that learns from every question you type during a `/study` session (only that session; normal coding chats are ignored). It also pre-approves the studybuddy tools so you aren't asked each time. |
+
+Use the web app (`streamlit run app.py`) to see your progress charts and "what you said vs what your behaviour shows".
+
+If your Python is called `python` rather than `python3` (common on Windows), change `python3` in `.mcp.json` and
+`.claude/settings.json`.
+
 ## Adding a course (students can do this themselves)
 
 ```bash

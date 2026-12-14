@@ -197,3 +197,52 @@ def test_reply_format_classifier():
     assert "visual" in signals.reply_formats("| a | b |\n|---|---|\n| 1 | 2 |")
     assert "practice" in signals.reply_formats("Your turn: solve for x.")
     assert "reading" in signals.reply_formats("## OLS\n$$b=(X'X)^{-1}X'y$$")
+
+
+# ------------------------------------------------------------- Claude Code ---
+import subprocess
+import sys
+
+from studybuddy import claude_session
+
+
+def test_hook_only_tracks_the_study_session():
+    p = make_student(name="Eva")
+    sid = p["student_id"]
+    log = lambda: storage.read_jsonl(storage.student_dir(sid) / "sessions.jsonl")
+    assert claude_session.on_prompt({"prompt": "fix this bug", "session_id": "S1"}) is None  # no study session
+    assert claude_session.on_prompt({"prompt": "/study econometrics eva", "session_id": "S1"}) == "bound"
+    claude_session.start(sid, "econometrics")
+    assert claude_session.on_prompt({"prompt": "why is X'X invertible?", "session_id": "S1"}) == "tracked"
+    assert claude_session.on_prompt({"prompt": "unrelated coding chat", "session_id": "S2"}) is None
+    assert any(e.get("value") == "conceptual" for e in log())
+    claude_session.end()
+    assert claude_session.on_prompt({"prompt": "why?", "session_id": "S1"}) is None
+
+
+def test_hook_never_blocks_on_bad_input():
+    r = subprocess.run([sys.executable, "-m", "studybuddy.claude_session"], input="not json",
+                       capture_output=True, text=True, cwd=storage.ROOT)
+    assert r.returncode == 0 and r.stdout == ""
+
+
+def test_mcp_tools_flow():
+    from studybuddy import mcp_server as m
+    m._current.clear()
+    q = json.loads(m.get_questionnaire())
+    answers = {x["id"]: x["options"][2] for x in q["format_questions"]}  # 'reading'-style answers
+    out = m.create_profile("Finn", "BSc Economics", "learn OLS", answers, ["evening"], "fast", 25,
+                           {"linear_algebra": 4})
+    assert "Saved profile 'finn'" in out
+    with pytest.raises(m.ToolError, match="start_session"):
+        m.get_plan()  # no session yet
+    ctx = m.start_session("Finn", "econometrics")
+    assert "<learner_model>" in ctx and "<plan>" in ctx
+    m.record_check("probability_review", True, "reading", "Var(aX)")
+    m.rate_explanation(True, ["visual"])
+    m.note_learning_signal("question_type", "conceptual", True, "", "asks why first")
+    learned = json.loads(m.get_learner_model())
+    assert learned["formats"]["evidence"]["visual"] == 1
+    assert claude_session.load()["student"] == "finn"
+    m.end_session()
+    assert claude_session.load() == {}

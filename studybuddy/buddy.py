@@ -173,22 +173,15 @@ def read_notes(student_id: str) -> str:
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
-class StudyBuddy:
-    def __init__(self, student_id: str, course_id: str, client: anthropic.Anthropic | None = None):
+class BuddyTools:
+    """The buddy's tools for one student in one course. No model client needed:
+    used by StudyBuddy (Claude API) and by the Claude Code MCP server."""
+
+    def __init__(self, student_id: str, course_id: str):
         self.student_id = storage.slug(student_id)
         self.course_id = course_id
         self.profile = prof.refresh_observed(self.student_id)
         mastery.enroll(self.student_id, self.profile, course_id)
-        self.client = client or anthropic.Anthropic()
-        self.chat_path = storage.student_dir(self.student_id) / "chats" / f"{course_id}.json"
-        self.messages: list[dict] = storage.read_json(self.chat_path, [])
-        self._context_sent = False  # learner model is re-sent at the start of every session
-
-    # ------------------------------------------------------------ prompts ---
-    def system_prompt(self) -> list[dict]:
-        """Fixed per course, so it stays prompt-cached for the whole conversation."""
-        text = f"{PERSONA}\n\n<course>\n{courses.course_map(self.course_id)}\n</course>"
-        return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
 
     def learner_context(self) -> str:
         """Snapshot of the evolving learner model + memory, injected once per session.
@@ -243,6 +236,21 @@ class StudyBuddy:
                            minutes=int(args["minutes"]), modality=args["modality"])
             return "logged"
         raise ValueError(f"unknown tool {name}")
+
+
+class StudyBuddy(BuddyTools):
+    def __init__(self, student_id: str, course_id: str, client: anthropic.Anthropic | None = None):
+        super().__init__(student_id, course_id)
+        self.client = client or anthropic.Anthropic()
+        self.chat_path = storage.student_dir(self.student_id) / "chats" / f"{course_id}.json"
+        self.messages: list[dict] = storage.read_json(self.chat_path, [])
+        self._context_sent = False  # learner model is re-sent at the start of every session
+
+    # ------------------------------------------------------------ prompts ---
+    def system_prompt(self) -> list[dict]:
+        """Fixed per course, so it stays prompt-cached for the whole conversation."""
+        text = f"{PERSONA}\n\n<course>\n{courses.course_map(self.course_id)}\n</course>"
+        return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
 
     # --------------------------------------------------------------- loop ---
     def send(self, user_text: str, on_tool=None) -> str:
