@@ -1,0 +1,509 @@
+# Concept vocabulary for the knowledge graph.
+#
+# Each concept has:
+#   id:        stable identifier (used in the graph)
+#   label:     display name
+#   group:     broad area, for colouring and filtering
+#   broader:   parent concept(s); a query for a parent also finds its children,
+#              e.g. "inferential statistics" also finds "hypothesis testing"
+#   aliases:   phrases matched in course text (case-insensitive, whole words,
+#              plural "s"/"es" allowed). Prefix with "re:" for a raw regular expression.
+#   builds_on: concepts this one depends on, e.g. linear regression builds on
+#              inferential statistics; used to show where a concept is useful later
+#   case_sensitive: true for short names such as "R" or "VaR"
+#
+# Written from the 2026/2027 learning objectives, content and prerequisites of
+# the MSc in Economics and Finance. Add concepts or aliases as new courses come in.
+
+# ----------------------------------------------------------------- statistics
+- id: statistics
+  label: Statistics
+  group: statistics
+  aliases: [statistics, statistical method, statistical methods, statistical analysis, statistical concepts]
+
+- id: descriptive_statistics
+  label: Descriptive statistics
+  group: statistics
+  broader: [statistics]
+  aliases: [descriptive statistics, summary statistics, describing data]
+
+- id: probability
+  label: Probability theory
+  group: statistics
+  broader: [statistics]
+  aliases: [probability, probability theory, probability-theoretical, probabilities, random variable, random variables]
+
+- id: probability_distributions
+  label: Probability distributions
+  group: statistics
+  broader: [probability]
+  aliases: [probability distribution, probability distributions, "re:random variables and their distributions", "re:bring distributions to life", "re:distributions?,? (?:derive|visuali[sz]e|moments)"]
+
+- id: inferential_statistics
+  label: Inferential statistics
+  group: statistics
+  broader: [statistics]
+  builds_on: [probability]
+  aliases: [inferential statistics, statistical inference, "re:(?<!causal )\\binference\\b", drawing conclusions]
+
+- id: hypothesis_testing
+  label: Hypothesis testing
+  group: statistics
+  broader: [inferential_statistics]
+  builds_on: [probability_distributions]
+  aliases: [hypothesis testing, hypotheses testing, "re:test(?:ing)? (?:your own |a |the )?(?:\\w+ )?hypothes[ie]s", statistical testing, significance test, significance tests, statistical significance, t-test, p-value]
+
+- id: confidence_intervals
+  label: Confidence and forecast intervals
+  group: statistics
+  broader: [inferential_statistics]
+  aliases: [confidence interval, forecast interval, prediction interval]
+
+- id: standard_errors
+  label: Standard errors
+  group: statistics
+  broader: [inferential_statistics]
+  aliases: [standard error]
+
+- id: estimation
+  label: Estimation and estimators
+  group: statistics
+  broader: [inferential_statistics]
+  aliases: [estimator, estimation, "re:\\bestimat(?:e|es|ed|ing)\\b"]
+
+- id: estimator_properties
+  label: Properties of estimators (bias, consistency, efficiency)
+  group: statistics
+  broader: [estimation]
+  aliases: [unbiased, unbiasedness, estimator quality, properties of estimators, "re:bias, consistency", asymptotic]
+
+- id: maximum_likelihood
+  label: Maximum likelihood
+  group: statistics
+  broader: [estimation]
+  builds_on: [probability_distributions, optimization]
+  aliases: [maximum likelihood, MLE]
+
+- id: method_of_moments
+  label: Method of moments / GMM
+  group: statistics
+  broader: [estimation]
+  aliases: [method of moments, generalized method of moments, GMM]
+
+- id: monte_carlo
+  label: Monte Carlo simulation
+  group: statistics
+  broader: [statistics]
+  builds_on: [probability_distributions]
+  aliases: [Monte Carlo, simulation, simulate, bootstrap, bootstrapping]
+
+- id: experimental_methods
+  label: Experimental methods
+  group: research
+  broader: [empirical_analysis]
+  builds_on: [hypothesis_testing]
+  aliases: [experimental method, experimental methods, experimental approach, experiment, randomized controlled trial, RCT, field experiment, lab experiment]
+
+# ---------------------------------------------------------------- econometrics
+- id: econometrics
+  label: Econometrics
+  group: econometrics
+  broader: [statistics]
+  builds_on: [inferential_statistics, probability]
+  aliases: [econometrics, econometric, econometrician]
+
+- id: linear_regression
+  label: Linear regression / OLS
+  group: econometrics
+  broader: [econometrics]
+  builds_on: [inferential_statistics, linear_algebra]
+  aliases: [regression, linear regression, regression model, regression analysis, OLS, ordinary least squares, least squares]
+
+- id: heteroskedasticity
+  label: Heteroskedasticity and autocorrelation
+  group: econometrics
+  broader: [linear_regression]
+  aliases: [heteroscedasticity, heteroskedasticity, autocorrelation, serial correlation, robust standard errors]
+
+- id: causal_inference
+  label: Causal inference and identification
+  group: econometrics
+  broader: [econometrics]
+  builds_on: [linear_regression]
+  aliases: [causal inference, causality, causal effect, causal interpretation, identification strategy, identification strategies, identification, endogeneity, omitted variable, omitted variables, selection bias, reverse causality, treatment effect]
+
+- id: instrumental_variables
+  label: Instrumental variables
+  group: econometrics
+  broader: [causal_inference]
+  aliases: [instrumental variable, instrumental variables, 2SLS, two-stage least squares]
+
+- id: difference_in_differences
+  label: Difference-in-differences and natural experiments
+  group: econometrics
+  broader: [causal_inference]
+  aliases: [difference-in-differences, difference in differences, natural experiment, regression discontinuity, event study]
+
+- id: panel_data
+  label: Panel data
+  group: econometrics
+  broader: [econometrics]
+  builds_on: [linear_regression]
+  aliases: [panel data, fixed effect, fixed effects, random effects, longitudinal data, firm data]
+
+- id: limited_dependent_variables
+  label: Limited dependent variables (logit, probit)
+  group: econometrics
+  broader: [econometrics]
+  builds_on: [maximum_likelihood, linear_regression]
+  aliases: [logit, probit, binary choice, discrete choice, limited dependent, count data, tobit, censored, sample selection]
+
+- id: time_series
+  label: Time series analysis
+  group: econometrics
+  broader: [econometrics]
+  builds_on: [linear_regression, inferential_statistics]
+  aliases: [time series, time-series, ARMA, ARIMA, autoregressive, VAR model, vector autoregression, stationarity, unit root, cointegration]
+
+- id: volatility_models
+  label: Volatility models (ARCH/GARCH)
+  group: econometrics
+  broader: [time_series]
+  builds_on: [maximum_likelihood]
+  aliases: [GARCH, ARCH, volatility model, volatility modelling, volatility modeling, stochastic volatility, conditional volatility]
+
+- id: forecasting
+  label: Forecasting and prediction
+  group: econometrics
+  broader: [statistics]
+  builds_on: [inferential_statistics]
+  aliases: [forecast, forecasting, prediction, predictions, predictive, "re:\\bpredict\\b"]
+
+- id: hedonic_pricing
+  label: Hedonic price analysis
+  group: econometrics
+  broader: [linear_regression]
+  aliases: [hedonic]
+
+# ---------------------------------------------------------------- data science
+- id: data_science
+  label: Data science and analytics
+  group: data science
+  aliases: [data science, data-driven, data driven, data analytics, analytics]
+
+- id: machine_learning
+  label: Machine learning
+  group: data science
+  broader: [data_science]
+  builds_on: [statistics, linear_algebra, optimization]
+  aliases: [machine learning, learning algorithm, learning algorithms, machine learning algorithms]
+
+- id: supervised_learning
+  label: Supervised learning
+  group: data science
+  broader: [machine_learning]
+  builds_on: [linear_regression]
+  aliases: [supervised learning, classification, credit scoring, decision tree, random forest, neural network, lasso, ridge regression]
+
+- id: unsupervised_learning
+  label: Unsupervised learning and clustering
+  group: data science
+  broader: [machine_learning]
+  aliases: [unsupervised learning, clustering, cluster analysis, customer segmentation, k-means]
+
+- id: dimensionality_reduction
+  label: Dimensionality reduction (PCA)
+  group: data science
+  broader: [machine_learning]
+  builds_on: [linear_algebra]
+  aliases: [dimensionality reduction, principal component, principal components, PCA, factor analysis]
+
+- id: big_data
+  label: Big data
+  group: data science
+  broader: [data_science]
+  builds_on: [statistics]
+  aliases: [big data, large datasets, large data sets]
+
+- id: data_visualization
+  label: Data visualisation
+  group: data science
+  broader: [data_science]
+  aliases: [visualization, visualisation, visualize, visualise, visualizing, data visualization]
+
+- id: data_ethics
+  label: Data ethics and privacy
+  group: data science
+  broader: [data_science]
+  aliases: [privacy, data security, data protection, GDPR]
+
+# ------------------------------------------------------------- programming tools
+- id: programming
+  label: Programming and statistical software
+  group: programming
+  aliases: [programming, programming language, coding, code, software, computer program, computer programs, statistical software, econometric packages, computational tools]
+
+- id: r_language
+  label: R
+  group: programming
+  broader: [programming]
+  case_sensitive: true
+  aliases: ["re:\\bR\\b(?!&)"]
+
+- id: stata
+  label: Stata
+  group: programming
+  broader: [programming]
+  aliases: [Stata]
+
+- id: python
+  label: Python
+  group: programming
+  broader: [programming]
+  aliases: [Python]
+
+- id: julia
+  label: Julia
+  group: programming
+  broader: [programming]
+  case_sensitive: true
+  aliases: [Julia]
+
+- id: excel
+  label: Excel / spreadsheets
+  group: programming
+  broader: [programming]
+  aliases: [Excel, spreadsheet]
+
+- id: matlab
+  label: MATLAB
+  group: programming
+  broader: [programming]
+  aliases: [MATLAB]
+
+# ----------------------------------------------------------------- mathematics
+- id: mathematics
+  label: Mathematics
+  group: mathematics
+  aliases: [mathematics, mathematical, mathematically, math, maths]
+
+- id: linear_algebra
+  label: Linear algebra and matrices
+  group: mathematics
+  broader: [mathematics]
+  aliases: [linear algebra, matrix, matrices, matrix algebra, matrix notation]
+
+- id: calculus
+  label: Calculus
+  group: mathematics
+  broader: [mathematics]
+  aliases: [calculus, differentiation, partial derivative, partial derivatives, differential equation]
+
+- id: optimization
+  label: Optimisation
+  group: mathematics
+  broader: [mathematics]
+  aliases: [optimization, optimisation, optimize, optimise, constrained optimization, maximization, minimization, Lagrange, "re:optimization subject to constraints"]
+
+- id: stochastic_processes
+  label: Stochastic processes
+  group: mathematics
+  broader: [mathematics, probability]
+  aliases: [stochastic process, stochastic processes, stochastic calculus, Brownian motion, "re:\\bstochastic\\b(?! discount)(?! general equilibrium)"]
+
+# -------------------------------------------------------------------- economics
+- id: microeconomics
+  label: Microeconomics
+  group: economics
+  aliases: [microeconomics, microeconomic, price theory, consumer theory]
+
+- id: game_theory
+  label: Game theory
+  group: economics
+  broader: [microeconomics]
+  builds_on: [optimization]
+  aliases: [game theory, game theoretic, game-theoretic, strategic interaction, Nash equilibrium, incomplete information games, dynamic games, static games]
+
+- id: contract_theory
+  label: Contract theory
+  group: economics
+  broader: [microeconomics]
+  aliases: [contract theory, incomplete contracts, contracting problems, design contracts, revelation principle]
+
+- id: asymmetric_information
+  label: Asymmetric information
+  group: economics
+  broader: [contract_theory]
+  aliases: [asymmetric information, asymmetry of information, information asymmetry, hidden information, adverse selection, signaling, signalling]
+
+- id: moral_hazard
+  label: Moral hazard
+  group: economics
+  broader: [contract_theory]
+  aliases: [moral hazard, hidden action]
+
+- id: agency_theory
+  label: Agency problems
+  group: economics
+  broader: [contract_theory]
+  aliases: [agency problem, agency problems, agency issues, agency theory, principal-agent, agency costs, conflicts of interest]
+
+- id: industrial_organization
+  label: Industrial organisation
+  group: economics
+  broader: [microeconomics]
+  aliases: [industrial organization, industrial organisation, market structure, oligopoly, market power, competition policy, antitrust, inter-firm]
+
+- id: behavioral_economics
+  label: Behavioural economics and finance
+  group: economics
+  broader: [microeconomics]
+  aliases: [behavioral economics, behavioural economics, behavioral finance, behavioural finance, behavioral biases, behavioral theory, behavioral corporate governance, biases, heuristics, irrationality, irrational, bounded rationality]
+
+- id: welfare_economics
+  label: Welfare and cost-benefit analysis
+  group: economics
+  broader: [microeconomics]
+  aliases: [welfare analysis, welfare effect, welfare effects, welfare implications, welfare, cost-benefit analysis, externality, externalities]
+
+- id: macroeconomics
+  label: Macroeconomics
+  group: economics
+  builds_on: [optimization]
+  aliases: [macroeconomics, macroeconomic, business cycle, business cycles, inflation, unemployment, aggregate demand, dynamic stochastic general equilibrium, DSGE]
+
+- id: economic_growth
+  label: Economic growth and productivity
+  group: economics
+  broader: [macroeconomics]
+  aliases: [economic growth, growth and productivity, growth model, models of economic growth, productivity]
+
+- id: monetary_fiscal_policy
+  label: Monetary and fiscal policy
+  group: economics
+  broader: [macroeconomics]
+  aliases: [monetary policy, fiscal policy, monetary and fiscal policies, central bank, central banks]
+
+- id: life_cycle_saving
+  label: Life-cycle saving and OLG models
+  group: economics
+  broader: [macroeconomics]
+  aliases: [overlapping-generations, overlapping generations, "re:life-cycle (?:saving|decision|model|hypothesis)", "re:over the life-cycle", saving decisions, savings, consumption-saving]
+
+- id: international_macro
+  label: International finance and open economy
+  group: economics
+  broader: [macroeconomics]
+  aliases: [international financial markets, exchange rate, exchange rates, open economy, global economy, global macroeconomic]
+
+- id: urban_economics
+  label: Urban and real estate economics
+  group: economics
+  aliases: [urban economics, urban, real estate, housing, land use]
+
+- id: energy_economics
+  label: Energy economics
+  group: economics
+  aliases: [energy economics, energy market, energy markets, energy system, energy systems, energy transition, energy sector, renewable, electricity, power systems]
+
+- id: pension_economics
+  label: Pension economics
+  group: economics
+  aliases: [pension, pensions, pension system, pension systems, population ageing, retirement]
+
+- id: innovation_economics
+  label: Economics of innovation
+  group: economics
+  aliases: [innovation, innovations, "re:\\bR&D\\b", patents, new technologies]
+
+# ---------------------------------------------------------------------- finance
+- id: finance
+  label: Finance and capital markets
+  group: finance
+  aliases: [finance, financial economics, financial markets, capital markets, capital market]
+
+- id: asset_pricing
+  label: Asset pricing
+  group: finance
+  broader: [finance]
+  builds_on: [probability, optimization, portfolio_theory]
+  aliases: [asset pricing, stochastic discount factor, stochastic discount factors, state pricing, CAPM, factor model, factor models, "re:pricing of stocks", equity premium]
+
+- id: portfolio_theory
+  label: Portfolio theory
+  group: finance
+  broader: [finance]
+  builds_on: [optimization, probability]
+  aliases: [portfolio choice, portfolio selection, portfolio theory, mean-variance, diversification, risk-return tradeoff, risk-return trade-off]
+
+- id: market_efficiency
+  label: Market efficiency
+  group: finance
+  broader: [finance]
+  aliases: [market efficiency, efficient markets, efficient market, efficiency of capital markets]
+
+- id: derivatives
+  label: Derivatives and option pricing
+  group: finance
+  broader: [finance]
+  builds_on: [probability, stochastic_processes]
+  aliases: [derivative securities, "re:(?<!partial )\\bderivatives\\b", option pricing, options pricing, futures, swaps, Black-Scholes, no-arbitrage, arbitrage]
+
+- id: risk_management
+  label: Risk management and risk measures
+  group: finance
+  broader: [finance]
+  builds_on: [probability_distributions]
+  aliases: [risk management, risk measure, risk measures, risk measurement, value-at-risk, value at risk, credit risk, interest rate risk, market risk]
+
+- id: fixed_income
+  label: Fixed income and interest rates
+  group: finance
+  broader: [finance]
+  aliases: [fixed income, bonds, term structure, yield curve, interest rate risk, interest rate models]
+
+- id: corporate_finance
+  label: Corporate finance
+  group: finance
+  broader: [finance]
+  aliases: [corporate finance, capital budgeting, payout policy, dividend policy, dividends, mergers and acquisitions, M&A, cost of capital, investment decisions, funding options]
+
+- id: valuation
+  label: Valuation
+  group: finance
+  broader: [corporate_finance]
+  aliases: [valuation, valuations, net present value, NPV, discounted cash flow, DCF, real estate values, firm values]
+
+- id: capital_structure
+  label: Capital structure and financing
+  group: finance
+  broader: [corporate_finance]
+  aliases: [capital structure, leverage, financing choices, financing choice, debt and equity, optimal capital structure]
+
+- id: corporate_governance
+  label: Corporate governance
+  group: finance
+  broader: [corporate_finance]
+  aliases: [corporate governance, board of directors, boards of directors, corporate boards, ownership structure, concentrated ownership, executive compensation, incentive schemes, remuneration, stakeholder theories]
+
+# --------------------------------------------------------------------- research
+- id: empirical_analysis
+  label: Empirical analysis
+  group: research
+  builds_on: [econometrics]
+  aliases: [empirical analysis, empirical study, empirical studies, empirical evidence, empirical research, empirical results, empirical findings, empirical methodology, empirics, empirical]
+
+- id: research_design
+  label: Research questions and design
+  group: research
+  aliases: [research question, research questions, problem statement, research design]
+
+- id: communicating_results
+  label: Communicating results
+  group: research
+  aliases: [communicate, communicating, communication of results, "re:present(?:ing)? (?:empirical |the )?(?:findings|results)", "re:report(?:ing)? (?:the )?results", storytelling]
+
+- id: economic_modelling
+  label: Economic modelling
+  group: research
+  aliases: [theoretical model, theoretical models, economic model, economic models, modelling, modeling, techno-economic]

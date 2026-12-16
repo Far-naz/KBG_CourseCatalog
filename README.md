@@ -38,10 +38,18 @@ programmes, coordinators and their departments, academic disciplines, learning
 objectives, prerequisites (with any course codes they mention), content, teaching
 methods, literature and last-updated date.
 
+## Asking the graph
+```bash
+python -m graph.build_graph
+python -m graph.query "inferential statistics" --dept ECON
+```
+lists the courses that teach, apply or require the concept, ordered by semester,
+then the courses that use it indirectly through methods built on it.
+
 ## Roadmap
 - [x] Scraper and parser for one programme
-- [ ] Concept extraction and synonym normalisation
-- [ ] Graph construction and export to JSON
+- [x] Concept extraction and synonym normalisation (`graph/concepts.yaml`)
+- [x] Graph construction and export to JSON/GraphML, with a query tool (see `graph/README.md`)
 - [ ] Search and visualisation page
 - [ ] Expand to all programmes and earlier years
 - [ ] Optional: graph RAG question answering
