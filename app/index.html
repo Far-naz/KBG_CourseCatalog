@@ -39,7 +39,7 @@
         <input id="indirect" type="checkbox" checked>
         <span>Include indirect uses</span>
       </label>
-      <button type="button" id="browse" class="link-button">All concepts</button>
+      <button type="button" id="browse" class="link-button">Show everything</button>
     </form>
 
     <main class="layout">
@@ -50,13 +50,14 @@
             <li><span class="key key-teaches"></span>Teaches</li>
             <li><span class="key key-applies"></span>Applies</li>
             <li><span class="key key-requires"></span>Requires</li>
-            <li><span class="key key-indirect"></span>Indirect</li>
-            <li><span class="node-key node-mandatory"></span>Mandatory</li>
-            <li><span class="node-key node-elective"></span>Elective</li>
+            <li><span class="dot dot-mandatory"></span>Mandatory course</li>
+            <li><span class="dot dot-elective"></span>Elective</li>
+            <li><span class="dot dot-indirect"></span>Uses it indirectly</li>
+            <li><span class="diamond"></span>Concept</li>
           </ul>
         </div>
         <div id="graph" class="graph"></div>
-        <p class="graph-hint">Columns run from prerequisites to thesis. Hover for details; click a course to open it. Scroll to zoom, drag to pan.</p>
+        <p class="graph-hint">Courses sit in columns by when you take them; each concept sits near the courses that use it. Hover to see a node's links, click to focus it. Scroll to zoom, drag to pan.</p>
       </section>
 
       <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -66,11 +67,10 @@
       Built from the CBS course catalogue's learning objectives, course content and prerequisites.
       Links are found by matching phrases, so check the evidence sentences before relying on them.
     </footer>
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   </div>
 
-  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
-
-  <script src="vendor/cytoscape.min.js"></script>
+  <script src="vendor/d3.min.js"></script>
   <script src="graph-data.js"></script>
   <script src="app.js"></script>
 </body>

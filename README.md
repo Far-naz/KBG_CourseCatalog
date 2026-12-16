@@ -47,8 +47,9 @@ lists the courses that teach, apply or require the concept, ordered by semester,
 then the courses that use it indirectly through methods built on it.
 
 ## Web page
-Open `app/index.html` in a browser. It shows a pathway graph and a list of the
-courses for any concept, with filters for track and department. See `app/README.md`.
+Open `app/index.html` in a browser. It shows a timeline network (courses in
+columns by semester, concepts between them) and a list of the courses for any
+concept, with filters for track and department. See `app/README.md`.
 
 ## Viewing the GraphML file
 `data/processed/graph.graphml` holds the whole graph (all node and edge types) for

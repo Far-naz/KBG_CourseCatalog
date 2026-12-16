@@ -6,23 +6,33 @@ the courses that use it indirectly through methods built on it.
 
 ## Open it
 Open `app/index.html` in a browser (double-click it). No server or internet
-connection is needed: the graph library is in `vendor/` and the data is in
-`graph-data.js`.
+connection is needed: d3 is in `vendor/` and the data is in `graph-data.js`.
 
 To publish it, any static host works, e.g. GitHub Pages serving the repository;
 the page is then at `<site>/app/`.
 
 ## What it shows
-- **Pathway graph:** concepts on the left, then courses in columns by when you
-  meet them. Line style and colour show the link: teaches (solid), applies
-  (dashed), requires (dotted), indirect (thin grey). Dashed boxes are electives.
-  Hover for details, click a course to open it, click a concept to search it.
-- **List:** the same results as cards with the sentences behind every link
-  ("Why this link?").
+- **Timeline network:** courses are dots in shaded columns by when you take
+  them (bachelor prerequisites, 1st semester, 2nd semester, electives, thesis).
+  Concepts are diamonds in the white lanes between the columns, each in the
+  lane next to the courses that use it, so reading left to right follows the
+  programme. Filled dots are mandatory courses, rings are electives; bigger
+  nodes have more links.
+- **Quiet until focused:** all links are pale grey. Hover a node to light up its
+  links; search a concept or click a node to focus it. Focused links show their
+  role by colour and dash: teaches (solid blue), applies (dashed orange),
+  requires (dotted green). Courses that use the concept only indirectly get a
+  dashed grey ring. Everything else fades out, and the view zooms to fit.
+- **List:** below the graph, the same results as cards, with the sentences
+  behind every link ("Why this link?").
 - **Course view:** what a course expects you to know, what it teaches and
   applies, and the earlier and later courses named in prerequisites.
 - **Filters:** track (Advanced / Applied), coordinating department, and
-  whether to include indirect uses.
+  whether to include indirect uses. Filtered-out courses are greyed out rather
+  than removed, so the layout never jumps.
+
+Labels keep the same size at any zoom; the most important ones are placed first
+and any label that would overlap another is left out (hover to see it).
 
 The address bar keeps the current search (e.g. `index.html#concept=time_series&dept=ECON`),
 so a view can be bookmarked or shared.
@@ -38,4 +48,4 @@ python -m graph.build_graph
 ## Files
 - `index.html`, `style.css`, `app.js`: the page (no build step)
 - `graph-data.js`: generated data (courses, concepts, links with evidence)
-- `vendor/cytoscape.min.js`: Cytoscape.js 3.35.1, MIT licence (`vendor/cytoscape.LICENSE`)
+- `vendor/d3.min.js`: d3 7.9.2, ISC licence (`vendor/d3.LICENSE`)
