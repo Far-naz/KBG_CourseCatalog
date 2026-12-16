@@ -18,8 +18,28 @@ build on it, and in which programmes.
 A later phase can add graph RAG: a question box where an LLM answers using the
 relevant part of the graph.
 
+## Current scope
+- **Programme:** MSc in Economics and Finance (`KAN¤MScECFI`), 2026/2027 catalogue, English pages
+- **Focus:** Department of Economics (ECON) and econometrics/statistics concepts
+- **Data:** `data/processed/courses_KAN_MScECFI.json`: the programme's 31 courses plus 4
+  prerequisite courses named in their descriptions
+
+## Running the scraper
+```bash
+pip install -r requirements.txt
+python -m scraper.cbs_catalog --programme "KAN¤MScECFI" --follow-prereqs
+```
+Pages are cached in `data/raw/` (not committed); add `--offline` to re-parse without
+downloading, or `--refresh` to download again. Other programme codes are the values of
+the programme drop-down on the catalogue's search page.
+
+Each course record holds: code, title, ECTS, type, level, semester, study board,
+programmes, coordinators and their departments, academic disciplines, learning
+objectives, prerequisites (with any course codes they mention), content, teaching
+methods, literature and last-updated date.
+
 ## Roadmap
-- [ ] Scraper and parser for one programme
+- [x] Scraper and parser for one programme
 - [ ] Concept extraction and synonym normalisation
 - [ ] Graph construction and export to JSON
 - [ ] Search and visualisation page
@@ -27,9 +47,6 @@ relevant part of the graph.
 - [ ] Optional: graph RAG question answering
 
 ## Open decisions
-- Which programme(s) to start with
-- English only, or Danish objectives too
-- Where the scraper runs
 - Whether to use an LLM for concept extraction
 
 ## Layout

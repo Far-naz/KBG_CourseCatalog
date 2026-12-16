@@ -1,0 +1,1640 @@
+[
+  {
+    "code": "KAN-CEADO1001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO1001U.aspx?lang=en-GB",
+    "title": "Contract, Agency and Game Theory",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Lars Peter Østerdal",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Economics"
+    ],
+    "learning_objectives": [
+      "set up and analyze static and dynamic games and incomplete information games, as well as apply the Revelation Principle",
+      "use the concepts of hidden action, hidden information and signaling to design contracts under asymmetric information",
+      "solve the associated contracting problems mathematically",
+      "link selected themes in business economics and microeconomics to game theory and contract theory"
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Economics and Finance – Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this programme. The course has 41 class hours and there is a high level of interaction between lecturer and students, and in general a high work load. To sign up send a 1-page motivational letter and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ) Please also remember to sign up through the online registration..",
+    "prerequisite_codes": [],
+    "content": "This course establishes a foundational understanding of game theory and information economics, providing the theoretical tools essential for advanced studies in microeconomics, business economics, and financial economics. The course consists of two parts: The first part focuses on the core concepts of game theory. Topics include static games, dynamic games (such as repeated games), and Bayesian games, along with some advanced concepts and refinements. The aim is to understand strategic decision-making, where outcomes depend on the choices of multiple interacting individuals or entities. The second part introduces the basic ideas of contract theory. We analyze contracts where one party has hidden information (adverse selection) or can take hidden actions (moral hazard). In addition, we will cover key aspects of more general mechanism design and discuss incomplete contracts. The aim of this part is to get a good understanding of the basic trade-offs involved, e.g. motivation versus risk sharing, and the basic mechanisms (such as information collection, menu of contracts, signalling etc). The aim is also to train the students to actually make optimal contracts and related mechanisms in simple settings by formulation and solving the associated mathematical programmes.",
+    "teaching_methods": "Lectures, exercises and continuous feedback.",
+    "literature": [],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "KAN-CEADO1002U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO1002U.aspx?lang=en-GB",
+    "title": "Asset Pricing",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Kathrin Schlafmann",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "1) link utility, returns, and portfolio choice",
+      "2) discuss and apply static asset pricing models",
+      "3) discuss and apply stochastic discount factors / state pricing and their asset pricing implications",
+      "4) discuss and apply dynamic models of consumption and firm behavior and their asset pricing implications"
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. The course has in general a high work load. The course assumes mathematical knowledge up to advanced college level or 1st year under-graduate level. This means basic analysis, univariate calculus, linear algebra, probability, and matrix algebra. To sign up send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ). Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [],
+    "content": "Asset pricing theory is the subject of uncertain cash flow valuation in terms of risk adjustments. Empirical work typically infers these risk adjustments, imbedded in low average prices, from high average returns. For example, the equity risk premium inferred from time-series evidence on returns suggests an adjustment that is an order of magnitude too large to be rationalised by neoclassical theory. Return anomalies are also pervasive in the cross-section of assets as evidenced by a vast literature that rejects the Capital Asset Pricing Model in favour of a multiple priced risk factors. This course provides a first principles account of discrete time asset pricing theory. The course begins by discussing how to represent investor preferences. The utility function representation of preferences is then applied to a host of optimal portfolio choice problems in a single period setting. The stochastic discount factor approach to asset pricing is introduced. We then turn to dynamic models of asset pricing where we discuss classic asset pricing anomalies in the context of consumption based models. We introduce some well studied solutions to these anomalies including the introduction of Epstein-Zin preferences, ambiguity aversion and habit formation. Finally, we discuss production based models and talk about intertemporal risk. The syllabus is both exciting and extensive covering: • Choice Under Uncertainty, Utility Functions, and Risk Aversion • Static Portfolio Choice • The Capital Asset Pricing Model and Multi-Factor Models • The Stochastic Discount Factor, State Pricing and Risk Neutral Probabilities • Present Value Relations • Consumption Based Models • Production Based Models • Intertemporal Risk",
+    "teaching_methods": "The course is taught using blended learning: • pre-recorded lectures • on-campus classes with quizzes and exercises • online discussion forum",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEADO1003U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO1003U.aspx?lang=en-GB",
+    "title": "Corporate Finance",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Kasper Meisner Nielsen",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance"
+    ],
+    "learning_objectives": [
+      "1) Apply capital budgeting techniques and perform valuations",
+      "2) Explain when and how taxes, agency problems, and asymmetric information affect capital structure, payout policy, and firm values",
+      "3) Explain the possible implications of frictions on further topics including financing choices, investment decisions, executive compensation, and risk management",
+      "4) Put corporate finance insights from research papers into context and perspective"
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. The course has 42 confrontation hours and there is a high level of interaction between lecturer and students, and in general a high work load. To sign up send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ). Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [],
+    "content": "The first part of the course introduces students to corporate finance. The second part of the course provides students with a research-based knowledge and understanding of core topics in corporate finance focusing on the implications of asymmetric information and agency conflicts. The course covers corporate valuation, capital structure, payout policy, and corporate governance. It is a fundamental finance course and complements the course on asset pricing theory.",
+    "teaching_methods": "The format of the course is based on the following elements: • Class lectures • Possibility of student presentations of relevant journal articles • Case analysis which is participation oriented • Class and home exercises",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEADO1004U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO1004U.aspx?lang=en-GB",
+    "title": "Econometrics",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Marta Boczon",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Define and interpret key econometric concepts, including estimator, estimation, estimate, identification, and causality, and explain their roles in empirical analysis",
+      "Identify key challenges to causal inference in a given research setting (e.g., omitted variables, selection bias, reverse causality), and evaluate the strengths, limitations, and feasibility of alternative identification strategies given the available data.",
+      "Select and justify an appropriate econometric model and identification strategy for a specific research question, taking into account data limitations and the assumptions required for causal interpretation.",
+      "Estimate econometric models using STATA, ensuring correct implementation of commands and procedures.",
+      "Interpret and evaluate estimation results from STATA output, including coefficients, standard errors, statistical significance.",
+      "Link econometric theory to practice by clearly connecting model assumptions, STATA code, and empirical results.",
+      "Present empirical findings clearly and appropriately, assessing whether results are reported and communicated in a meaningful way."
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this programme. The course has 60 contact hours and there is a high level of interaction betw. lecturer and students, and in general a high work load. The course has a high technical level and is intended for OECON students. Students are required to have the knowledge of the content of the introductory econometrics course \"BA-BHAAI1108U Introduction to Econometrics with R\" or equivalent. This includes that basic tools and fundamentals of mathematics and statistics are already known to students (Compare Appendices A-D in Wooldridge, 2020, Introductory Econometrics, 7th Edition, Cengage ). To sign up send a 1-page motivational letter and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ) Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [
+      "BA-BHAAI1108U"
+    ],
+    "content": "This course builds on a standard introductory course in econometrics. Students are expected to have knowledge of fundamental concepts in mathematics and statistics and to be familiar with matrix notation. The aim of the course is to develop both a theoretical and applied understanding of econometric models and estimation methods. The course emphasizes what can and cannot be concluded from empirical analysis, how to identify limitations and potential shortcomings of different approaches, and how to distinguish between causal and non-causal relationships. Students will learn to assess plausible identification strategies for causal inference given the available data and its constraints. The course covers both cross-sectional and panel data, with applications involving continuous and binary dependent variables. Each topic is introduced in technical terms and followed by exercises and applied examples. Lectures combine traditional instruction with short individual or group exercises to reinforce key concepts. Exercise sessions provide opportunities for more in-depth practice on problems not covered in lectures, with students working individually or in groups, followed by class discussions and explanations.",
+    "teaching_methods": "Lectures and computer based exercise classes.",
+    "literature": [
+      "Lecture notes",
+      "Wooldridge, J. (2020), \"Introductory Econometrics\", 7th edition, Cengage, ISBN10: 1-337-55886-9",
+      "Jeffrey Wooldridge (2010), \"Econometric Analysis of Cross Section and Panel Data\", 2nd ed, MIT Press"
+    ],
+    "last_updated": "02-06-2026"
+  },
+  {
+    "code": "KAN-CEADO2001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO2001U.aspx?lang=en-GB",
+    "title": "Advanced Industrial Organization",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Cédric Schneider",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Analyze theoretical models of strategic interaction in markets.",
+      "Apply game theoretic concepts to models of firm decision making.",
+      "Evaluate empirical studies in the field of industrial organization.",
+      "Explain how empirical studies in industrial organization relate to theory.",
+      "Formulate theoretical models that capture assumptions made."
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for the MSc in Advanced Economics and Finance. For spring courses knowledge similar to the content of the 1st-semester courses is assumed as well. The courses have 45 class hours (lectures and exercises), and there is a high level of interaction between lecturer and students, and in general a high work load. To sign up send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ). Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [],
+    "content": "The purpose of this course is to progress on some topics from the undergraduate teaching of Microeconomics and /or Industrial Organization (e.g. oligopoly coordination or vertical restraints) and to cover some additional topics (for example the economics of networks and two-sided markets, mergers, as well as R&D and innovation). The course will also cover the new empirical industrial economics that analyses real market behaviour on the basis of IO theory. It is assumed that students are familiar with Intermediate Microeconomics.",
+    "teaching_methods": "• Class lectures • Student presentations of relevant journal articles • Class and home exercises",
+    "literature": [],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "KAN-CEADO2002U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO2002U.aspx?lang=en-GB",
+    "title": "Derivatives and Risk Management",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Peter Feldhütter",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Be able to analyze, price, and discuss the use of derivative securities",
+      "Be able to analyze, discuss, and apply the concept of no-arbitrage and its limitations",
+      "Be able to analyze, discuss, and apply interest rate risk and credit risk modelling concepts",
+      "Be able to apply and analyze Value-at-Risk based risk measures"
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for the MSc in Advanced Economics and Finance. For spring courses knowledge similar to the content of the 1st-semester courses is assumed as well. The courses have 45 contact hours (lectures and exercises), and there is a high level of interaction between lecturer and students, and in general a high work load. To sign up send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ). Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [],
+    "content": "The purpose of this course is to give students a thorough understanding of derivatives, models for pricing derivatives, and to understand their role in financial risk management. We cover the Black-Scholes-Merton option pricing model and some alternatives. We give an overview of fixed income securities and discuss bond pricing, the term structure of interest rates and term structure derivatives. Credit risk and credit derivatives are also covered, as is Value-at-Risk (VaR) and related risk measures. The course will present numerical techniques frequently applied in derivatives pricing problems. The course is a fundamental quantitative finance course with wide applications in advanced financial institutions. It builds heavily on the first semester course in Asset Pricing Theory and to some extent on Corporate Finance.",
+    "teaching_methods": "The format of the course is based on the following elements: • Online lectures devoted to the fundamental theoretical issues • Class lectures providing a summary of the online lectures • Class exercises • One written assignment made in groups.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEADO2003U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO2003U.aspx?lang=en-GB",
+    "title": "Macroeconomics - The Global Economy",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "David Jinkins",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Explain the assumptions and key parameters of the macroeconomic models covered in the course.",
+      "explain the intuition from models of economic growth and business cycle fluctuations from the course",
+      "use the models presented in the course to explain the effects of monetary and fiscal policies and shocks on the economy",
+      "Apply models from the course to analyze societal challenges"
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for the MSc in Advanced Economics and Finance. For spring courses knowledge similar to the content of the 1st-semester courses is assumed as well. The courses have 45 confrontation hours (lectures and exercises), and there is a high level of interaction between lecturer and students, and in general a high work load. To sign up send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ). Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [],
+    "content": "The aim of the course is to explore the fundamental models and methods used in macroeconomics. The course studies business cycles and economic growth, and analyzes the impact of shocks and economic policies (e.g. monetary and fiscal) on the economy. Topics Neoclassical Growth Model: the Ramsey model Overlapping Generations model: the Diamond model Dynamic Stochastic General Equilibrium models Endogenous growth Monetary Policy Macroeconomic models of climate change (IAM-DICE)",
+    "teaching_methods": "Lectures and exercise classes. These class activities will involve derivation and analysis of models and problem-solving exercises.",
+    "literature": [
+      "David Romer (2012) Advanced Macroeconomics, McGraw-Hill Irwin. ISBN 978-0-073-51137-5",
+      "Further readings and journal articles will be posted on Learn."
+    ],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "KAN-CEADO2004U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO2004U.aspx?lang=en-GB",
+    "title": "Financial Econometrics",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Battista Severgnini",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Explain time Series econometric models for inference and predictions within macroeconomic and, in particular, financial applications",
+      "Interpret and analyze estimation output within a time Series framework.",
+      "Build and read time series econometric code and output in econometric packages",
+      "Individually set-up, run and interpret a relevant project using the software of the course (the skills needed for the final exam project paper)."
+    ],
+    "prerequisites": "This is a mandatory course for the MSc in Advanced Economics and Finance. It is assumed that students have knowledge similar to the course KAN-CEADO1004U Econometrics . The course has 60 contact hours and there is a high level of interaction between lecturer and students, and in general a high work load. To sign up send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. You may find the registration deadlines on my.cbs.dk ( https:/​/​studentcbs.sharepoint.com/​sites/​ChoicesAndOptions/​SitePages/​en/​Registration-for-electives.aspx ). Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [
+      "KAN-CEADO1004U"
+    ],
+    "content": "The aim of the course is to provide the students with an understanding of models and estimation methods within the field of time series econometrics. The course will provide both a theoretical and an applied (hands on) angle on the topic. Practical aspects will be discussed and statistical properties will be proved. Linear, nonlinear, conditional heteroskedasticity, and multivariate models will be considered. Applications in finance and macroeconomics will be discussed. The course builds on a standard introductory course in econometrics. Knowledge of fundamental concepts of mathematics and statistics is required. The students need to be familiar with matrix notation.",
+    "teaching_methods": "Lectures and computer based exercise classes. Please bring a laptop to all classes and labs.",
+    "literature": [],
+    "last_updated": "27-11-2026"
+  },
+  {
+    "code": "KAN-CEADO4001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADO4001U.aspx?lang=en-GB",
+    "title": "Master's Thesis",
+    "language": "English",
+    "ects": 30.0,
+    "type": "Mandatory",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn, Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Economics Cédric Schneider",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      },
+      {
+        "name": "Finance Kristian Miltersen",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "ECON",
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Describe, analyze, and reflect on a complex problem going beyond the level of the compulsory and elective courses by either dealing with new theoretical issues or by applying state-of-the-art methods to new problems.",
+      "Apply, present, and elaborate on specialized knowledge within the area of the MSc in Economics and Finance.",
+      "Reflect critically on the foundation, relevance, and validity of methods, theories, and empirics used.",
+      "Identify key issues and relevant solutions and to present these with linguistic clarity.",
+      "Balance the problems addressed with the methods applied.",
+      "Be responsible for the planning, timing, and execution of the thesis work and, as part of this, develop a problem statement that facilitates control and structure of the work on the thesis and its content."
+    ],
+    "prerequisites": "",
+    "prerequisite_codes": [],
+    "content": "The master’s thesis serves as a test of the student’s ability to engage in in-depth study and independently describe, analyze, and process a complex issue within economics and finance at the master’s level. The thesis is supervised by a faculty member. The master’s thesis has focus on analyzing an academic question within economics and finance (i.e., to get a deeper understanding of a phenomenon/problem/object studied – or to get an answer to the `why’ question, i.e., it is more governed by `curiosity’) .",
+    "teaching_methods": "Supervision",
+    "literature": [],
+    "last_updated": "20-11-2026"
+  },
+  {
+    "code": "KAN-CEADV2401U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADV2401U.aspx?lang=en-GB",
+    "title": "Introduction to Machine Learning for Economics",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Dolores Romero Morales",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Mathematics",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Demonstrate awareness of how Machine Learning helps to extract and represent knowledge of complex data",
+      "Demonstrate knowledge of Supervised Learning theory in Decision Making, such as in Credit Scoring",
+      "Demonstrate knowledge of Unsupervised Learning theory in Decision Making, such as in Customer Segmentation",
+      "Demonstrate knowledge of Dimensionality Reduction theory for reporting final results",
+      "Be confident users of package computer programs that are widely used in industry for Supervised and Unsupervised Learning",
+      "Demonstrate awareness of how economists are integrating the tools of machine learning with econometric techniques in current empirical research."
+    ],
+    "prerequisites": "1. Please note that this course is taught at an elite level. More specifically, students are required to have taken Econometrics in the first year of MSc in Advanced Economics and Finance, or an equivalent course. 2. Please send in a motivational letter (max. 200 words), arguing why you want to participate, and a 1 page graduate grade transcript. Send this to: ily.stu@cbs.dk before the registration deadline for elective courses. Please also remember to sign up through the online registration.",
+    "prerequisite_codes": [],
+    "content": "In the current environment where data abounds of different complexity, it is crucial to extract and represent knowledge from business and economics data. In Data Driven Decision Making, rational business decisions are made after harnessing different sources of data. Typical examples are credit scoring, bankruptcy prediction, fraud detection, customer loyalty, recommender systems, and revenue management. Building on theories of Supervised and Unsupervised Learning, and Dimensionality Reduction, this course will delve into the different types of methodologies for harnessing data and representing the knowledge acquired. You will be exposed to the mathematical optimization models behind these methodologies, the advantages that this mathematical modelling bring, and the numerical solution approaches typically implemented. This course will present the latest research in terms of novel requirements imposed to Machine Learning models, such as explainability and fairness. The course uses computer software to illustrate how to apply the methodologies introduced. The course’s development of personal competences: During the course, and through a hands-on approach supported by Supervised and Unsupervised Learning theory, students will develop quantitative as well as mathematical modelling skills needed for Data Driven Decision Making. In addition, students will learn to appreciate the importance of using the right visualization tool to report final results.",
+    "teaching_methods": "Lectures, Demos, Computer Workshops",
+    "literature": [],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "KAN-CEADV2402U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADV2402U.aspx?lang=en-GB",
+    "title": "Irrationality, Economics and Finance: A Behavioral and Experimental Approach",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Luigi Butera",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Understand what behavioral biases are and how they might induce irrational behavior.",
+      "Identify domains where biases may exist and understand a range of heuristics people use to avoid bad choices.",
+      "Learn how to exploit biases in markets and through interaction with other individuals.",
+      "Describe and discuss important behavioral theoretical approaches that explain how individuals, markets and other economic entities make choices in real life.",
+      "Understand the tension between traditional economics and finance and behavioral theory, and how they might or might not explain biases.",
+      "Be able to structure a research question on observed behavioral biases.",
+      "Be able to test your own behavioral hypothesis with experimental methods."
+    ],
+    "prerequisites": "1. A sound knowledge of microeconomics, econometrics and finance is highly recommended. Students who do not have sound knowledge of these topics but still wish to enroll, should explain in their motivational letter how they plan to catch up. 2. Please send in a 1 page motivational letter arguing why you want to participate and how you would contribute to the course through discussions and presentations, and a 1 page graduate grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. Please also remember to sign up through the online registration..",
+    "prerequisite_codes": [],
+    "content": "Traditional economic theories assume that people's decisions are solely guided by self-interest and full rationality. Do these assumptions accurately describe how people and markets function in the real world? Or do we need to expand our economic toolbox to accommodate for other preferences and psychological factors that influence decisions? This course will study and compare classical and behavioral economics theories and review the available evidence in favor and against each approach. The course will provide students with the necessary tools to understand many and important current policy issues such as public policy and behavioral responses to climate change, socially responsible behaviors, health-related behaviors, investment decisions, as well as managerial decisions and incentive structures within organizations, among others. The goal is not only to enable students to become consumers of the literature on behavioral and experimental economics, but also active contributors of original and testable ideas to improve the activities, processes, and organizational architecture of their future workplaces, whether those might be for-profit firms, non-profit organizations, or public institutions. This course describes how individuals and other decision units (eg, firms) make economic and financial decisions, and how those decisions might deviate from those predicted by traditional economic theory. Students will explore the existence of non-monetary preferences, psychological biases, and decision heuristics in individual and group decision-making that influence economic behavior. Through concrete and life-relevant studies, we will see how we can use Economics to relax the traditional assumptions that economic agents are selfish, rational and have unlimited cognitive abilities. We will see that people are (also) motivated by altruism, social norms, fairness, social image, and self-esteem. We will see that people often fall prey to time and risk inconsistencies (eg procrastination, impatience, present bias, naivete about their own inconsistencies, loss aversion), and often have imperfect access to information and to their cognitive processes (eg inattention, imperfect recall, psychological and emotional biases). A cornerstone of the course are the weekly discussions of relevant behavioral phenomena related to the students' projects, which take the form of substantial personalized and team feedback from the instructor, designed to sharpen the critical thinking skills of students. This course will provide the tools to design, implement and analyze data from both experiments as well as naturally occurring data in order to test relevant behavioral hypotheses. Importantly, this course aims to provide students with a hands-on introduction to the tools necessary to apply science-based decision-making at the individual level, within firms, non-profit organizations and public institutions. Finally, as a concrete benefit to students from taking the course, a significant number of past students have used the final assignment for the course as a starting point for building their master's thesis.",
+    "teaching_methods": "The course has 36 hours of 18 sessions. In some weeks, the class activities will be extended to include experiments, student workshops, student presentations online, and exercises.",
+    "literature": [],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "KAN-CEADV2403U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEADV2403U.aspx?lang=en-GB",
+    "title": "Topics in Corporate Finance",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Charlotte Østergaard",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance"
+    ],
+    "learning_objectives": [
+      "Ability to identify conflicts of interest between different corporate stakeholders.",
+      "Ability to interpret empirical evidence in light of theory.",
+      "Ability to identify pros and cons (trade-offs) associates with the different financing choices.",
+      "Ability to structure and articulate economic arguments precisely."
+    ],
+    "prerequisites": "Students must have completed a first-year MSc-level corporate finance course at the level of KAN-CFIVO1002U, KAN-CFSMO1119U, KAN-CFIRO1050U, KAN-CGMAO1001U or KAN-CEADO1003U. Please send a 1 page motivational letter arguing why you want to participate and how you would contribute to the course, and a 1 page graduate grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses. Please also remember to sign up through the online registration..",
+    "prerequisite_codes": [
+      "KAN-CEADO1003U",
+      "KAN-CFIRO1050U",
+      "KAN-CFIVO1002U",
+      "KAN-CFSMO1119U",
+      "KAN-CGMAO1001U"
+    ],
+    "content": "The course covers contemporary issues in corporate finance. It's focus is on different types of conflicts of interest that can arise between shareholders, creditors, managers, and other stakeholders in corporations and which impact a firm's ability to raise external finance. The course goes beyond the textbook capital structure paradigm of Modigliani-Millier, and introduces students to modern corporate financial theories associated with the costs and benefits of debt finance, as well as to past and recent developments in corporations' financing practices. The course is relevant for students interested in a career in areas such as consulting, corporate finance, investment banking, private equity, and startup finance. The course consists of physical lectures and in-lecture discussions and employs a mix of theoretical models, research studies, newpaper clippings, cases, and institutional knowledge to analyse and identify theoretical mechanisms and empirical patterns in the material covered. Central in the course is a business case study which is an obligatory assignment to be solved in groups. A full lecture will be devoted to a general class discussion of the case after the assignment is handed in. The case illustrates themes discussed in the course and will must be passed in order to students to be allowed to take the written exam. The exact course content may vary from year to year, but will inclue topics such as the following: Agency theory Bankruptcy and corporate restructuring Capital structure decisions CEO compensation Levered buyouts Merger and acquisitions, corporate restructuring Private equity and venture capital ESG finance Dividend policy and share repurchases Initial public offerings",
+    "teaching_methods": "Lectures and class discussions. Students are expected to prepare for the lecture by reading assigned papers and newpaper articles, and participate actively in the discussions. There will be group assignments and possibly group presentations. Most learning will take place through student discussions of articles, cases and group assignments.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPO1001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO1001U.aspx?lang=en-GB",
+    "title": "Corporate Finance and Derivatives",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Akash Raja",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Accounting"
+    ],
+    "learning_objectives": [
+      "Analyze the profitability of corporate investment opportunities with the purpose of supporting capital budgeting decisions.",
+      "Explain the different funding options for a firm at its different stages as it grows from a startup to a public company taking into account the possible funding sources and optimal capital structure decisions considering, e.g., tax effects and potential bankruptcy costs.",
+      "Analyze the dividend policy of the firm.",
+      "Analyze how corporate decisions are influenced by agency problems and explain how agency problems can be countered.",
+      "Apply option pricing theory to analyze firms' capital structure, to price debt and equity, and to analyze investment opportunities.",
+      "Analyze and value mergers and acquisitions proposals."
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "Contents The course focuses on three major decisions of corporations: the investment decision (i.e., where and when to invest a firm's resources), the financing decision (i.e., how to finance a given investment), and the dividend decision (i.e., how much and when to pay out to shareholders). The following topics are treated: risk and the cost of capital, valuation and investment planning, real options, capital structure, credit risk, dividend policy, risk management, agency costs and benefits, and mergers and acquisitions.",
+    "teaching_methods": "The format of the course is based on lectures, cases, and exercises. Problem sets will be posted on CBSCanvas a week in advance.",
+    "literature": [
+      "Jonathan Berk and Peter DeMarzo (2023): Corporate Finance, Global Edition, 6th Edition, Pearson. ISBN13 978-1292-44631-8. This ISBN13 number is for the version including Access Code for MyLab Finance and E-text, which I recommend.",
+      "Teaching presentations and notes uploaded on CBSCanvas.",
+      "Exercises and their solutions from classes."
+    ],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPO1002U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO1002U.aspx?lang=en-GB",
+    "title": "Inter-firm Relations: Industrial Organization",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Enrico Maria Camarda",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      },
+      {
+        "name": "Marek Giebel",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Formulate and analyze theoretical models of firm decision making",
+      "Apply game theoretic concepts to models of firm decision making",
+      "Identify appropriate theories to analyze firm decision making",
+      "Explain and show how empirical analysis or case studies in industrial organization relate to theoretical models"
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "This course gives an overview of modern industrial organization, with a focus on inter-firm relations. It complements KAN-CEAPO2001U Corporate Governance and Entrepreneurship which focuses on the intra-firm relations. We will use microeconomics, game theory, and empirical methods to analyze how firms strategically interact in markets. After reviewing the basic pricing and oligopoly models, the course will cover strategic investments, antitrust policy, contractual relations between firms and network issues.",
+    "teaching_methods": "Lectures mixed with exercices.",
+    "literature": [
+      "Cabral, L. M. (2017). Introduction to industrial organization. 2nd Edition, MIT press.",
+      "Selected chapters from Belleflamme, P. and Peitz, M. (2015). Industrial Organization: Markets and Strategies. 2nd Edition, Cambridge University Press.",
+      "Selected chapters from Church, J. and Ware, R. (2000). Industrial Organization: A Strategic Approach. 1st Edition, McGraw-Hill. This book is out of print, but the authors have posted a free version on-line. A link will be posted on Canvas.",
+      "Selected journal articles, to be posted on Canvas.",
+      "Selected chapters from \"Contemporary Industrial Organization: A Quantitative Approach, 1st Edition.\" 2012. Wiley. by Lynne Pepall, Dan Richards, George Norman\""
+    ],
+    "last_updated": "29-06-2026"
+  },
+  {
+    "code": "KAN-CEAPO1003U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO1003U.aspx?lang=en-GB",
+    "title": "Capital Market Theory",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Anton Lines",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Explain the concepts, theories, models, and methods for portfolio selection, risk measurement and management, the risk-return tradeoff, and the pricing of stocks, bonds, and derivative securities as discussed during the course.",
+      "Discuss the theoretical and empirical validity of the central theories and models developed in the course.",
+      "Apply the theories and models to realistic problems.",
+      "Implement relevant models using Excel or similar computational tools",
+      "Discuss the role of capital markets, the efficiency of capital markets, and theories about investor behavior"
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "The objective of the course is to develop a deeper understanding of the role and inner workings of financial markets and financial instruments such as stocks, bonds, and derivatives. We will place particular emphasis on helping you develop a systematic way of thinking about and making investment decisions. The topics we will explore include the following: • the basics of risk and return • the investment process and the importance of asset allocation • how financial markets operate • portfolio theory and how to form optimal portfolios • index models, alphas and betas • equilibrium models of security prices, including the Capital Asset Pricing Model • security price anomalies such as the size, book-to-market, and momentum effects in stock returns • the role of fixed income securities in the portfolio • the use and valuation of derivatives",
+    "teaching_methods": "Lectures, exercises, assignments.",
+    "literature": [],
+    "last_updated": "17-09-2026"
+  },
+  {
+    "code": "KAN-CEAPO1004U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO1004U.aspx?lang=en-GB",
+    "title": "Applied Econometrics",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Natalia Khorunzhina",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Explain the concepts, models, methods and tools of econometrics as discussed during the course.",
+      "Perform an academically founded econometric analysis on an identified problem in practice.",
+      "Select, estimate and apply a suitable econometric model, including the assumptions, of the model toward solving a problem founded in practise.",
+      "Discuss and solve any important problems encountered in relation to the analysis (e.g. heteroscedasticity for a cross-sectional data set)",
+      "Perform hypotheses testing of both simple and more composite hypotheses",
+      "Apply the model for the purpose it was constructed for (e.g. testing a theory or making forecasts).",
+      "Report the results and conclusion of the analysis both if the reader of the report is an econometrician and if the reader is a non-econometrician (e.g. the CEO).",
+      "Evaluate an empirical study conducted by another person/researcher and read and interpret output from statistical computer software"
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "Some of the main tools of econometrics that are standard when analyzing data from fields such as industrial organization, economics and finance at the graduate level are introduced. Emphasis will be on analysis of economic data by means of statistical models, i.e. regression models and time series models. Some relevant software will be used in handling data introduced for computer based exercises and illustrations. Integration with the other courses at the line will take place via the selection of material for illustrations and exercises. Some of the topics covered are: The simple and multiple regression models and their interpretation. Basic time series models (ARIMA, distributed lag models, VAR), estimation, testing and forecasting. More advanced topics (e.g. ARCH) only at the introductory level.",
+    "teaching_methods": "In-class lectures with PC-based exercises.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPO2001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO2001U.aspx?lang=en-GB",
+    "title": "Corporate Governance and Entrepreneurship",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Aleksandra Gregoric",
+        "department": "Department of Accounting",
+        "department_abbr": "AA"
+      }
+    ],
+    "departments": [
+      "AA"
+    ],
+    "disciplines": [
+      "Corporate governance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "be able to discuss the concepts of incomplete contracts, moral hazard, asymmetry of information etc. and critically analyze the agency issues and their implications for firm behavior",
+      "be able to discuss the role of corporate governance for sustainable corporate behavior and compare/critically analyze shareholder and (new) stakeholder theories of corporate governance",
+      "be able to identify the opportunities and potential pitfalls in the use of incentive based remuneration as a tool to motivate managers and to critically asses the efficiency of various incentive schemes",
+      "be able to identify the benefits and downsides associated with various types of structures, such as corporations with concentrated ownership, family firms, etc. and to be able to critically assess the specifics of these governance structures in comparison to firms with dispersed ownership and control",
+      "be able to critically assess the structure of corporate boards and discuss its implications for board behavior and firm performance",
+      "be able to identify and elaborate on the main barriers to efficient functioning of the board of directors and other corporate governance mechanisms (both from standard economics and behavioral corporate governance theory perspective)",
+      "be able to apply the main corporate governance theories to different types of firms, i.e. startup (entrepreneurial firms), family owned companies, large publicly listed firms"
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "Corporate governance involves a set of relationships between a company’s management, board, shareholders and stakeholders. It also provides the structure and systems through which the company is directed and its objectives are set, and the means of attaining those objectives are determined, by aligning the interests and monitoring performance of the relevant company actors (OECD,2023). The course is a topic course, covering various issues in corporate governance. We begin with an overview of agency issues in financial contracting, and their implications for an entrepreneurs' access to financing. We continue by discussing the role of corporate governance mechanisms (i.e., board of directors, incentives) in faciliating the growth of entrepreneurial (startup) firms and then broaden the discussion to other types of companies, including the publicly listed corporations. We then continue by looking deeeper into design and role of selected corporate governance mechanims, namely incentive schemes, ownership and board of directors. For each of these, we review the most relevant theories and then apply them to various types of firms (e.g., family owned firms, public corporations with dispersed ownership). For most of the topics, the standard economics literature will be complemented with insights from behavioral theory of corporate governance.",
+    "teaching_methods": "The format of the course is based on three elements: 1. Business case analysis (before class) 2. Group discussion of the most recent theoretical and empirical articles in the field 3. Lectures",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPO2002U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO2002U.aspx?lang=en-GB",
+    "title": "Big Data Analytics for Economic and Financial Decision-Making",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Anders Sørensen",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Articulate and apply core concepts in big data analytics.",
+      "Develop proficiency in statistical methods and relevant machine learning algorithms.",
+      "Apply regression models, clustering, and predictive analytics to various datasets.",
+      "Balance theoretical understanding with practical application of statistical methods and machine learning algorithms.",
+      "Effectively communicate findings through data visualization to diverse stakeholders.",
+      "Master the art of storytelling through data visualization to clearly convey complex insights.",
+      "Discuss ethical issues in the use of Big Data in economics and finance.",
+      "Explore privacy concerns, data security, and regulatory frameworks.",
+      "Proactively address ethical issues and privacy concerns in Big Data.",
+      "Examine real-world applications in economic and finance."
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "Upon completion of this course, participants will be able to: Big Data Fundamentals: Articulate and apply core concepts in big data analytics. Statistical Techniques and Machine Learning: Develop proficiency in statistical methods and relevant machine learning algorithms. Apply regression models, clustering, and predictive analytics to various datasets. Balance theoretical understanding with practical application of statistical methods and machine learning algorithms. Data Visualization and Interpretation: Effectively communicate findings through data visualization to diverse stakeholders. Master the art of storytelling through data visualization to clearly convey complex insights. Ethical and Privacy Considerations: Discuss ethical issues in the use of Big Data in economics and finance. Explore privacy concerns, data security, and regulatory frameworks. Proactively address ethical issues and privacy concerns in Big Data. Applications in Finance and Business: Examine real-world applications in economic and finance. Hands-on Projects Examine real-world applications in economic and finance. Upon completion, participants will possess the skills to leverage Big Data, enabling informed decisions and optimized strategies in various economic contexts. This course explores the intersection of Big Data and Economics/Finance, highlighting the transformative role of data analytics in decision-making. Participants will gain practical insights into handling large-scale data sets, applying advanced statistical techniques, and utilizing machine learning algorithms. The course includes practical exercises ensuring hands-on experience with real-world data. Examples will illustrate how big data is used in economic analysis and applied business contexts, providing a comprehensive understanding of its applications.",
+    "teaching_methods": "In-class lectures with PC-based exercises.",
+    "literature": [
+      "James, Witten, Hastie, and Tibshirani (2023), “An Introduction to Statistical Learning with Applications in R/Python”. Second Edition, Springer Text in Statistics",
+      "Knaflic (2015), “Storytelling with Data – a Data Visualization Guide for Business Professionals”, Wiley"
+    ],
+    "last_updated": "24-06-2026"
+  },
+  {
+    "code": "KAN-CEAPO2003U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO2003U.aspx?lang=en-GB",
+    "title": "Firms in a Global Macroeconomic Environment",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Mauricio Prado",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "explain the fundamentals of growth and productivity",
+      "explain the determinants of production, consumption, savings and investment",
+      "explain the effects of policies and shocks on the economy",
+      "explain concepts in international financial markets"
+    ],
+    "prerequisites": "This course is offered as an elective to incoming exchange students. It is a mandatory course for the MSc in Applied Economics and Finance. It is assumed that students have knowledge similar to the entry requirements for this program. Students will be selected based on their application. Please send a 1-page motivational letter, a 1-page CV, and a grade transcript to ily.stu@cbs.dk before the registration deadline for elective courses.",
+    "prerequisite_codes": [],
+    "content": "The aim of the course is to provide students with an understanding of the macroeconomic environment of firms and businesses. Such understanding is essential for key employees in both financial and non-financial institutions, corporations, and the government. The course focuses on growth, productivity and international financial markets. The course will also study fiscal and monetary policies.",
+    "teaching_methods": "These class activities will involve lectures and problem-solving exercises for a total of 42 hours.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPO2004U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO2004U.aspx?lang=en-GB",
+    "title": "Business Project",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Spring",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Moira Daly",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Apply the economics and finance skills and analytical competences acquired during the first year courses at a high level on a relevant business problem.",
+      "Apply a relevant and practically oriented perspective on the business problem selected for the project.",
+      "Explain and argue for the relevance of the problem for the company and the value added of the economic and/or financial analysis.",
+      "Communicate the results clearly taking both the consultancy and the academic aspects into account."
+    ],
+    "prerequisites": "",
+    "prerequisite_codes": [],
+    "content": "This course is a foundation course and complementary to all courses taught in the first year of the AEF concentration. There will be an introduction to the project in early February aiming at getting students to find a corporate partner as well as getting them to form teams. The business project is a way of getting to apply the economics and finance skills acquired during the first year courses of the programme. We recommend that each group finds a corporate supervisor, i.e. a contact person withing a company. The deadline of the project is common to all projects. There will thus be approximately four working weeks available for researching, analysing and writing up the project. The academic supervisor (which the groups need to find themselves - supervisor catalogue will be provided) will assist the group in academic issues and possibly in team dynamics. Each group will be given 1,5 hours supervision per student.",
+    "teaching_methods": "One or two introductory lectures Supervision",
+    "literature": [],
+    "last_updated": "03-06-2026"
+  },
+  {
+    "code": "KAN-CEAPO4001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPO4001U.aspx?lang=en-GB",
+    "title": "Master's Thesis",
+    "language": "English",
+    "ects": 30.0,
+    "type": "Mandatory",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Moira Daly",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Marketing",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Articulate a delineated problem within the program’s field of study of applied economics and finance that can facilitate and structure the student’s work on the thesis and its contents.",
+      "Select and adapt the theories used in the analysis.",
+      "Ensure a logical coherence between problem statement, analysis and conclusion.",
+      "Argue for the significance of the choices made during the work on the thesis.",
+      "Discuss the analytical and possible empirical results raised by the research.",
+      "Extract the implications in relation to business practice within the program’s field of study.",
+      "Communicate the contents of the thesis to peers."
+    ],
+    "prerequisites": "",
+    "prerequisite_codes": [],
+    "content": "The thesis block comprises the preparation of a written thesis (the Master’s thesis), which serves as a test of the student’s ability to engage in in-depth study and independently describe, analyse, and process a complex issue at Master’s level. The topic delimitation of the Master’s thesis must be approved prior to the start of thesis supervision. At the time of approval, a deadline for submission of the thesis is also determined together with a plan for supervision. The student chooses the subject of the thesis from within the concentration’s overall theme and academic profile. While working on the Master’s thesis, the student is entitled to receive a predetermined amount of guidance from their supervisor. If the student does not hand in the Master’s thesis by the deadline, a new deadline of 3 months will be set, and the student must submit a revised Master’s thesis contract.",
+    "teaching_methods": "The students have the right to supervision.",
+    "literature": [],
+    "last_updated": "03-06-2026"
+  },
+  {
+    "code": "KAN-CEAPV2501U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2501U.aspx?lang=en-GB",
+    "title": "Advanced Macroeconomics",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Mauricio Prado",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "explain the fundamentals of growth and productivity.",
+      "explain the determinants of production, consumption, savings and investment.",
+      "explain the effects of policies and shocks on the economy."
+    ],
+    "prerequisites": "To be able to follow the course, students are advised that some background knowledge of mathematics and economics is helpful. The key mathematical requirements are knowledge of methods of optimization subject to constraints and basic ideas of probability and statistics. In terms of economics, the course assumes understanding of intermediate micro- and macroeconomics.",
+    "prerequisite_codes": [],
+    "content": "This course teaches the macroeconomics of the 21st century. Firms and governments operate in the macroeconomic environment. The understanding of macroeconomics is therefore essential for key employees in both financial and non-financial institutions, corporations, and the government. The course focuses on growth and productivity and their interplay with Fiscal and Monetary policies. The course will also study the determinants of production, consumption, savings and investment. Topics • Introduction to Macroeconomics, Romer (2019), introduction and chapter 1 • Consumption, Romer (2019) chapter 8 • Investment, Romer (2019) chapter 9 • Economic Growth: Solow, Ramsey and OLG models, Romer (2019) chapters 1 and 2 • Real Business Cycle model, Romer (2019) chapter 5 • Nominal Rigidities, Romer (2019) chapters 6 and 7 • Lucas information model, Romer (2019) chapter 6 • Monetary Policy, Romer (2019) chapters 7 and 12 In relation to Nordic Nine principles the course provides a theoretical framework so students can understand, analyze, and communicate macroeconomic issues. And we want our students to be able to participate in interdisplinary work processes to make informed decisions about the business environment. All of this relates to the Value principle that: “you are critical when thinking and constructive when collaborating” Second, by the very nature of macroeconomic data and macroeconomic modelling, the course relates to the Knowledge principle that: “you are analytical with data and curious about ambiguity” Finally, macroeconomic theories taught in this course aim at maximizing welfare to the current and future generations and that directly relates to the Action principle that: “you produce prosperity and protect the prosperity of next generations”.",
+    "teaching_methods": "The course is composed of 10 three-hour sessions. These class activities will involve lectures and problem-solving exercises.",
+    "literature": [],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2502U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2502U.aspx?lang=en-GB",
+    "title": "Energy System Economics and Modelling",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Jens Weibezahn",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Demonstrate a comprehensive knowledge of the fundamentals of energy system economics",
+      "Use techno-economic analysis to quantitatively assess questions on energy systems using real-world data",
+      "Understand and interpret the strengths and weaknesses of large energy system and market models",
+      "Apply the basics of energy systems modelling in the programming language Julia"
+    ],
+    "prerequisites": "Mandatory prerequisites: Basic understanding of principles of microeconomics. Basic experience with a programming language is ideal. Interest in energy economics, green transition, and quantitative analysis.",
+    "prerequisite_codes": [],
+    "content": "One of humanity’s greatest challenges is the transition towards a low-carbon energy supply. To achieve this transition, the energy sector needs to undergo significant restructuring processes. This course teaches you topics related to the design of energy, and especially electricity markets and systems with a high proportion of renewable electricity generation seen as a key element to mitigate climate change and protect future generations. Following a general introduction to the energy sector, various special features of renewable energy and their impact on the functioning of the sector are introduced. The course will use cases and examples from current developments, such as wind energy expansion, capacity and balancing markets, the future hydrogen sector design, and decarbonisation of transport, and enable students to develop skills in assessing analytical results to guide businesses and policymakers in their energy strategies. The course teaches the open-source programming language Julia and the use of open data platforms like the Open Power System Data (OPSD) platform to provide a tool for the analysis of renewable energy systems. The course is divided into two main parts. In the first part, you will attend weekly lectures that cover the basics of energy economics. These lectures focus on techno-economic analysis using numerical optimization and emphasize ambiguity stemming from simplified models. In the second part, you will work on modelling exercises about sample cases along the course’s material to prepare for your case-based assignment and the oral exam. Lectures Introduction to the energy system and renewable energy sources Introduction to energy systems modelling Presentation of models for the analysis of energy systems using energy systems modelling Use of cases and current examples from the energy sector to illustrate the use of energy system models, for example, in policy making Exercises Introduction to the Julia programming language for energy system modelling Modelling exercises Working with cases and small models Discussion of group work This module is endorsed by the Copenhagen School of Energy Infrastructure (CSEI) at CBS and it is embedded in its overall strategy of research and education. CSEI is directly supported by the European Commission (DG Energy).",
+    "teaching_methods": "There will be lectures where students are expected to participate actively, and case-based seminars/lectures.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2504U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2504U.aspx?lang=en-GB",
+    "title": "Data Science: Data Driven Decision Making",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Quarter",
+    "start_time": "First Quarter",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Dolores Romero Morales",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Marketing",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Demonstrate awareness of how Data Driven Decision Making helps to establish competitive advantages",
+      "Demonstrate knowledge of Supervised Learning theory in Decision Making, such as in Credit Scoring",
+      "Demonstrate knowledge of Unsupervised Learning theory in Decision Making, such as in Customer Segmentation",
+      "Be confident users of package computer programs that are widely used in industry for Supervised and Unsupervised Learning",
+      "Demonstrate critically assessment of different visualization tools for reporting final results"
+    ],
+    "prerequisites": "The students should have a thorough knowledge of : • descriptive statistics, • basic linear regression models, • basic algebra Otherwise, it will be rather challenging to follow the course.",
+    "prerequisite_codes": [],
+    "content": "In the current competitive environment, it is crucial to extract value from business data. In Data Science, rational business decisions are made after harnessing different sources of data. Typical examples are credit scoring, bankruptcy prediction, fraud detection, customer loyalty, recommender systems, and revenue management. This course aims to enhance your ability to apply Data Science tools for harnessing data. You will be exposed to the mathematical optimization models behind many of these tools, and the advantages that this mathematical modelling bring. The course uses computer software to illustrate how to apply the methodologies introduced. The course is multidisciplinary in nature and links to areas such as accounting, economics, finance, marketing, and operations management. The course’s development of personal competences: During the course, and through a hands-on approach supported by Supervised and Unsupervised Learning theory, students will develop quantitative as well as mathematical modelling skills needed for Data Driven Decision Making. In addition, students will learn to appreciate the importance of using the right visualization tool to report final results.",
+    "teaching_methods": "Lectures, Demos, Computer Workshops",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2505U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2505U.aspx?lang=en-GB",
+    "title": "Econometric Analysis of Firm Data",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Ralf Andreas Wilke",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Detect situations in which the ordinary least squares estimator is not adequate and be able to explain why",
+      "Choose an econometric model from those introduced in the course and explain why it is the suitable model for the specific situation",
+      "Interpret estimation results in STATA / R output correctly and comment on appropriateness of their presentation",
+      "Relate STATA / R code and STATA / R output to the econometric models introduced in the course",
+      "Work with STATA / R to do econometric analysis with the models introduced in the course"
+    ],
+    "prerequisites": "\"The course is a progressive course. It presupposes that the students possess a thorough knowledge of the linear regression model and its estimation by ordinary least squares (OLS). Students are expected to have the equivalent knowledge of the content of \"Applied Econometrics\" (KAN-CEAPO1004U), \"Quantitative Methods\" (KAN-CFIVO1001U, KAN-CFIAO1001U) taught on Master level or \"Quantitative Methods\" (BA-BHAAV1016U) taught on Bachelor level.",
+    "prerequisite_codes": [
+      "BA-BHAAV1016U",
+      "KAN-CEAPO1004U",
+      "KAN-CFIAO1001U",
+      "KAN-CFIVO1001U"
+    ],
+    "content": "With advances in computer technology, electronic systems have replaced paper files to a large extent in most firms. A wealth of data is being produced in operations by all sorts of business units. This includes internal pay roll and personal records in Human Resources and Finance, production data on the amount of in- and output of machines and customer data, including prices and quantity sold. All these data have in common that they are typically large enough in terms of number of observations and number of variables to conduct multi dimensional statistical analysis. While these data are increasingly available as a side product of operations, their use in firms is often limited because of a lack of quantitative data analytics skills. As a matter of fact the demand of leading international firms for graduates with profound skills in quantitative methods normally exceeds the supply. The goal of this course is to provide students with skills to analyse these data by means of modern econometric techniques. Thus, it will enable them to use these data in practise in order to move towards evidence based decision making within firms. An integral component of the course is therefore hands-on practical work with statistical software and effective presentation of statistical results to a general audience without background in quantitative methods. However, the main goal of the course is to provide a deeper understanding of the underlying econometrics using important subject content topics as motivating examples. These may include: Human Resources Management: Estimation of the determinants of salaries. Are the salaries of top executives mainly related with firm characteristics? It is often observed that females earn less on average than males. It can have important legal consequences for a firm if they pay females systematically lower for the same work only because they are female. We present various ways to estimate whether there is gender discrimination among staff. Larger firms offer various optional benefits such as holiday buy schemes or fitness vouchers to their employees. It is important for planning purposes to understand the determinants for the decision to choose these benefits. Marketing: Estimating the effect of a marketing initiative on product demand using sales and marketing data. Estimating the determinants for the decision to purchase a product. Production: Estimation of production or cost functions using input and output data. Estimating the effect of staff training on production output. The course will first deepen the understanding of estimation of the linear regression model by Ordinary Least Squares. It will then cover methods which can be used if the key variables of interest are not exogenous, such as instrumental variable techniques or panel data techniques. This is followed by extending the linear model to a model with a limited dependent variable, which is estimated by Maximum Likelihood. It may also cover topics such as decomposition techniques or estimation of systems of equations. The course will provide code for the statistical softwares STATA and R. Students can choose between R and Stata. By doing the course a student will practice the work with multivariate data; broaden their repertoire of statistical methods relevant for the analysis of firm data; develop the ability to work practically with statistical models; become proficient in the use of STATA / R statistical software; obtain the required methods skills to do multiple regression analysis in an empirical Master dissertation.",
+    "teaching_methods": "The course is composed of lectures and computer classes. The classes cover empirical problems with hands-on practical work on the computer.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2506U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2506U.aspx?lang=en-GB",
+    "title": "Pension Economics",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Katja Mann",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      },
+      {
+        "name": "Svend Erik Hougaard Jensen",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Identify within an overlapping-generations model how different pension schemes affect individual saving decisions over the life-cycle",
+      "Compare the welfare and distributional implications of different pension systems and analyze the welfare effect of pension reforms",
+      "Understand the economics of population ageing and identify the main mechanisms through which the pension system is challenged by demographic changes",
+      "Demonstrate a solid understanding of the structure of pension systems from a practical perspective, such as types of pension schemes, the role of pension funds, regulation of the pension sector, etc.",
+      "Analyze the relationship between the pension system and households’ economic and financial decisions based on Danish and international evidence",
+      "Evaluate how pension systems affect the structure of the financial system"
+    ],
+    "prerequisites": "Basic knowledge (BA-level) of microeconomics, macroeconomics and finance. Students do not need to be familiar with Python - the course will start from scratch.",
+    "prerequisite_codes": [],
+    "content": "The course offers a broad account of the role of pension systems and policies for individual economic decisions as well as for macroeconomic outcomes including distributional implications. The first part will introduce the modelling framework – overlapping generations models – for analyzing life-cycle decisions on consumption, savings and retirement. Different types of pension systems will be introduced to the model and the students will analyze the microeconomic and macroeconomic implications as well as welfare consequences of pension policies. The second part will study pension systems from a practical perspective. Students will get familiar with the institutional set-up of the Danish pension system, understand how it has evolved over recent decades and how it relates to pension systems in other countries on the Western hemisphere. They will study different types of pension schemes and the management of pension schemes seen from the perspective of pension funds. This part will also give an account of the empirical literature estimating and testing the theoretical implications of various pension schemes and changes in pension policies.",
+    "teaching_methods": "Lectures",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2507U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2507U.aspx?lang=en-GB",
+    "title": "Time Series for Economics, Business and Finance",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Marta Boczon",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Formulate a research question that draws on real-world time series data from economics, business, or finance.",
+      "Answer your research question using time series models.",
+      "Identify, select, and defend the choice of data and analytical method that best fit your research question.",
+      "Explain your question’s contribution to the field, its societal importance, and the implications of your analysis for decision-making in business, economics, or finance.",
+      "Use R to conduct a full time series analysis, from importing and cleaning data to estimation, visualization, and presenting results.",
+      "Understand the theoretical foundations and assumptions behind key time series models, and critically evaluate the strengths and limitations of different approaches.",
+      "Interpret and communicate results from time series models, including parameter estimates, significance tests, and forecast intervals"
+    ],
+    "prerequisites": "Introduction to statistics; linear regression analysis.",
+    "prerequisite_codes": [],
+    "content": "What we cover in this course will be excellent practice for writing your master thesis and will prepare you to be well‑equipped for roles in analytics departments across industries. You will become proficient in R —a prevalent and often required software in financial institutions, firms, and academia—and you will learn to use it effectively for both study and work. Step by step, you will learn how to analyze time series data , work with univariate and multivariate datasets, build and evaluate forecasts , establish long‑run relationships (e.g., via cointegration/ECM), and analyze responses to shocks (e.g., impulse‑response analysis and volatility dynamics). In the first two weeks, we’ll work with self‑simulated data to build intuition for the fundamentals of time series analysis— stationarity, unit roots, and random walks —without the distractions of messy real‑world data. From the third week onward, we’ll switch to real‑world data , downloaded in real time. Each week, I’ll briefly introduce the theory behind a model, and then we’ll spend most of the class applying that model to actual data. If you want to go deeper, I’ll share optional materials with full proofs and derivations. Lecture notes will be available in PDF , HTML , and Jupyter Notebook formats. Every class will begin with a short Slido exercise to check understanding and to make it easier and more natural for you to ask questions. After that, you’ll have one or two in‑class exercises (about 20 minutes each), which you can do individually, in pairs, or in small groups —whichever you prefer. From day one, I’ll encourage you to form pairs or groups of 3 or 4 and start working on your course project. If you can’t find a group on your own, I will facilitate group formation so that everyone has a chance to collaborate. The project—first a written synopsis and then an oral examination —is designed to mimic the master thesis process and oral defense . It’s excellent practice for the critical thinking and diligence you’ll need for your thesis. How the project fits into the weekly structure Weeks 1–2: Fundamentals (stationarity, unit roots, random walks). You’ll practice with simulated data and start drafting research questions for your project. Week 3: ARIMA models. You’ll estimate your first models and consider how they fit your project. Week 4: ADL (autoregressive distributed lag) models. You’ll expand your modeling toolbox. Week 5: Forecasting with ARIMA and ADL. You’ll learn how forecasting enters your project. Weeks 6-7: VAR (vector autoregression) models. You’ll model interactions across multiple variables. Week 8: ECM (error correction models) and cointegration . You’ll connect short‑run dynamics with long‑run relationships. Week 9: ARCH/GARCH models. You’ll learn to model and interpret volatility—especially useful for financial/business data. Week 10: Exam preparation. Project Guidelines Your project should look and feel like a mini‑research paper . Follow this structure: Introduction State your research question . Explain why it’s worth studying —why should anyone care? Summarize the literature/practice and highlight what is new in your approach. Data Describe the source, frequency, seasonal adjustment, and time range ; justify your choices. Provide figures/visualizations and comment on missing data if relevant. Test for stationarity : state null/alternative hypotheses, test statistics, significance levels, and critical values; complement with visual inspection and interpretation. Document and justify any transformations you apply to obtain stationarity. Methods Explain which models ( ARIMA, VAR, ECM , etc.) you use, how , and why . Describe the diagnostic checks (e.g., serial autocorrelation tests, recursive estimation, out‑of‑sample forecasting) and their purpose. Estimation Present results: discuss fit , parameter significance , signs/magnitudes , and how they compare to expectations and the literature. Explain your treatment of insignificant coefficients (keep, drop, or re‑estimate) and why. Report diagnostics and any model adjustments ; if adjustments aren’t made, explain implications. Conclusion and Interpretation Identify your best model(s) and use them to answer your question . Relate findings to the literature and business/policy practice . Reflect on the usefulness of your results for policymakers, business planners, or other decision‑makers. At the end of the course, you’ll present your findings in a written report and an oral defense . Think of this as a trial run for your master thesis —your chance to practice being critical, thorough, and creative in your research.",
+    "teaching_methods": "The course is a mix of lectures and computer-based, hands-on examples of how to use R for time series data analysis",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2508U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2508U.aspx?lang=en-GB",
+    "title": "Applied Urban Economics and Real Estate",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Ismir Mulalic",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Describe urban fabric.",
+      "Describe urban pricing, urban distress (poverty and segregation) and urban externalities (crime, congestion and pollution).",
+      "Describe and explain the fundamental principles behind urban structure and urban sprawl.",
+      "Define the necessary quantitative tools for projecting the development in urban areas.",
+      "Analyze housing prices (hedonic price analysis) and residential location choice.",
+      "Analyze urban – incl. transport – policy reforms and land use controls.",
+      "Use models to welfare-analysis and cost-benefit analysis.",
+      "Evaluate the effects on welfare of policy interventions such as transport policy reforms and land use controls.",
+      "Argue concerning the usefulness of a specific model for a specific problem.",
+      "Implement and explain a welfare analysis of an urban area.",
+      "Explain how different economic factors influence the real estate market and affect real estate values."
+    ],
+    "prerequisites": "The students should have an understanding of basics of microeconomics at the level of Jeffrey M. Perloff \"Microeconomics\" or similar, and knowledge of econometrics at the level of Jeffrey Wooldridge’s “Introductory Econometrics” or similar.",
+    "prerequisite_codes": [],
+    "content": "In the age of urbanization and gentrification real estate investments have become increasingly attractive. However, several challenges are currently facing modern cities. These encompass different urban disamenities such as congestion, noise, pollution, and the higher risks of spread of diseases (e.g. COVID 19). Others involve issues related to the labour market including the increasing commuting times, low real wage growth, and skills gap. But, maybe the largest of all is the raising housing prices (the apparent consequence of agglomeration economies) resulting from the migration to large cities (the urbanization process). This course focuses on presenting and discussing the basis urban economic analysis and its use in policy evaluation. It also looks at how various economic factors influence the real estate market and affect real estate values. The main themes which will be covered in the course are: agglomeration economies, analysis of urban spatial structure (commuting, housing production and population density), urban sprawl and land-use controls, hedonic price analysis, residential location choice and tenure choice, housing policies, urban distress (urban poverty and segregation), urban externalities (congestion, crime and pollution), cities and transport systems, and spatial labor markets (monopsony): Agglomeration economies : Why do cities exist? This is the fundamental question of urban economics. The answer to this question depends, at least partly, on the agglomeration economies and the scale economies. The agglomeration economies make larger urban areas (cities) more productive than small ones and the scale economies are known as “increasing returns to scale”. Urban economists have had a major effect on policy, and the trend toward city (de)regulation and many of the urban policies (e.g. land-use controls, rent controls and housing subsidy programs) and the abolitions of the place based policies are due to lessons from urban economics. Spatial equilibrium in the Alonso-Muth-Mills model : The basic urban economic model is a monocentric city model. Essential assumptions in this model are that employment is constrained in one location, monetary commuting costs depend on distance, and workers may freely choose the optimal residence location. Furthermore, it is assumed that house prices are endogenous and workers are homogeneous in all aspects except for income. The course provides a mainstream treatment of urban spatial structure including demand for housing and commuting in a standard monocentric city model. The Rosen-Roback framework : In the standard monocentric city model, the role of residential amenities is ignored, but these are clearly important. In the Rosen-Roback framework, the residential location choice, job location and commuting distance depend explicitly on the spatial distribution of residential urban amenities. The course offers a detailed analysis of the possible implication of spatial distribution of urban amenities. For example, suppose that all jobs and amenities are in city centres. This is likely a reasonable description for Denmark, where residential amenities and employment tend to be in, or close to, historic city centres. In this case, an increase in household income would induce households to move residence closer to city centres. Another example can be the analysis of urban externalities (e.g. congestion, crime and pollution). Hedonic price analysis and the residential location choice : Property value hedonics is the workhorse model for valuation of local public goods and urban amenities. The hedonic price function describes a price equilibrium on a market for a heterogeneous commodity, without describing the underlying forces of demand and supply. Models of residential location choice (equilibrium sorting models) provide a structural description of the market which opens up the possibility for doping counterfactual (policy) analysis. The recent literature has demonstrated that household location choices are not only affected by the accessibility to employment opportunities but also by accessibility to urban amenities. The course provides an introduction to current practice in using hedonic price analysis and residential sorting models. The residential sorting models are useful for analyses of urban distress (e.g. urban poverty and segregation). Transportation and land use in urban areas : The role that transportation plays in the spatial development of urban areas is of great interest. The focus here is on the question of where consumption or production occurs, instead of the question of how much to consume and produce. In order to answer this question, a monocentric theory of residential an employment location can be applied. These topics cover many of the important urban economic issues that have emerged in the academic literature over the past three decades. The focus will be on selected topics dealing with contemporary issues of urban policy such as pricing and regulation. This course will also benefit the students by providing i) deep business knowledge related to real estate markets, ii) by discussing ethical dilemmas emerging from urbanization and gentrification, and iii) by allowing them to protect the prosperity of next generations.",
+    "teaching_methods": "The course is composed of lectures and computer classes (workshops) . In the computer classes, students have the opportunity to consolidate the material from the lectures. The approach is problem-based. The lectures will introduce the examples and the required programming tools. The course will use the statistical software R. Workshops will be part of lectures, and the workshop plan will be shared with the students at the beginning of the semester. Lectures: Class 1: Why cities exist? Class 2: Standard monocentric city model Class 3: Modifications of the standard monocentric city model Class 4: Agglomeration and urban sprawl Class 5: Agglomeration and firm productivity Class 6: Freeway congestion Class 7: Housing demand Class 8: A simple empirical sorting model (structural hedonic model) Class 9: Local public goods Class 10: Rosen-Roback framework and new economic geography Computer classes (workshops): Computer class 1: Introduction: bid-rent curve, household incomes and wages Computer class 2: Simple monocentric city model Computer class 3: Firm total factor productivity (TFP) and job density Computer class 4: Hedonic house price index Computer class 5: Heterogeneity in marginal willingness-to-pay Computer class 6: Urban quality-of-life measurement",
+    "literature": [
+      "Bajari, P. and M.E. Kahn. 2005. Estimating housing demand with an application to explaining racial segregation in cities . Journal of Business & Economic Statistics, Vol. 23, No. 1, pp. 20-33.",
+      "Glaeser, E.L., J. Kolko and A. Saiz. 2001. Consumer city . Journal of Economic Geography, 1, pp. 27-50.",
+      "Kuminoff, N.V., V.K. Smith and C. Timmins. 2013. The new economics of equilibrium sorting and policy evaluation using housing markets . Journal of Economic Literature, 51(4), pp. 1007-1064.",
+      "Kuminoff, N.V., C.F. Parmeter and J.C. Pope. 2010. Which hedonic models can we trust to recover the marginal willingness to pay for environmental amenities? Journal of Environmental Economics and Management, 60, pp. 145–160.",
+      "Mulalic, I. and J. Rouwendal.2020. Does improving public transport decrease car ownership? Evidence from a residential sorting model for the Copenhagen metropolitan area . Regional Science and Urban Economics, 83, 103543.",
+      "Roback, J. 1982. Wages, rents, and the quality of life . Journal of Political Economy, Vol. 90, No. 6, pp. 1257-1278.",
+      "Rosenthal, S.S. and W.C. Strange. 2004. Evidence on the nature and sources of agglomeration economies . Handbook of Regional and Urban Economics, chapter 49, Volume 4. Edited by J.V. Henderson and J.F. Thisse. Elsevier."
+    ],
+    "last_updated": "24-06-2026"
+  },
+  {
+    "code": "KAN-CEAPV2509U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2509U.aspx?lang=en-GB",
+    "title": "Energy Economics, Markets, and Policy",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Manuel Llorca",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Innovation",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Demonstrate a comprehensive knowledge of energy economics, renewable, and non-renewable energy sources, and energy markets",
+      "Understand the driving forces and the economic, regulatory, technological, environmental, social, and policy aspects of this dynamic and evolving sector",
+      "Select, formulate, and discuss cases and examples that reflect the challenges faced by different stakeholders (regulators, practitioners or NGOs, among others) in the energy sector",
+      "Understand the current and future trends and challenges for a sustainable transition of the energy sector"
+    ],
+    "prerequisites": "Basic Knowledge of Microeconomics; Interest in Energy Economics and Sustainability, and Application of Economic Principles; Interest in Regulatory and Industrial Economics.",
+    "prerequisite_codes": [],
+    "content": "Since the liberalisation of the energy sector, particularly electricity, its constituent parts have received distinct treatments, leading some segments to be opened to competition (generation and retailing), while the others (transmission and distribution networks) have remained as regulated monopolies. This course introduces the students to analyse the interrelationships and the challenges that all the segments of this sector face from an economic perspective. The aim is to make the students familiar with the relevant concepts, models, and policies, and, in particular, with the application of economic principles to competition and regulation, and the analysis of energy demand and supply, along with the environmental and social issues derived. The topics covered during the course are the following: Introduction to energy economics: demand, supply, and markets Energy sector economic and policy reforms: liberalisation and energy policy issues Energy networks and regulation of natural monopolies Economics of renewable energy: electricity production and integration of renewable energy sources Consumer behaviour and society: energy demand management and behaviour, energy efficiency and rebound effects, energy poverty and public acceptance Technology and innovation: Innovation, R&D, learning, digitalisation, and energy security Energy and development: Sustainable development goals, energy access and transition to low-carbon energy systems in the global south Topics in energy economics and policy: sector coupling / energy systems integration and future energy policy challenges This module is endorsed by the Copenhagen School of Energy Infrastructure (CSEI), based at the Department of Economics of CBS, and is embedded in its overall strategy of research and education. CSEI has been supported and has close collaboration with the European Commission (DG Energy).",
+    "teaching_methods": "There will be lectures and guest lectures provided by experts and practitioners from the energy industry where students are expected to participate actively. Prior to some sessions, study questions and case-based exercises will be shared with the students for discussion at the lectures.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2510U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2510U.aspx?lang=en-GB",
+    "title": "The Energy Industry in Transition: Markets, Innovation and Strategies",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Christian Erik Kampmann",
+        "department": "Department of Strategy and Innovation",
+        "department_abbr": "SI"
+      }
+    ],
+    "departments": [
+      "SI"
+    ],
+    "disciplines": [
+      "Innovation",
+      "Strategy",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Broad knowledge of important substantive problem areas in the energy transition, as listed in the course description.",
+      "Basic knowledge of the theoretical frameworks encountered in the course, as listed in the course description.",
+      ".An ability to critically assess and select several of these frameworks and apply them in an interdisciplinary manner to a problem they choose within energy transition, either from a public or private perspective.",
+      "An awareness of how other theoretical frameworks from the course may be relevant to the chosen problem."
+    ],
+    "prerequisites": "Some prior exposure to business strategy and innovation is an advantage but not required. Knowledge of microeconomics commensurate with a B.Sc. in business administration is expected. No technical knowledge of energy and power systems is required.",
+    "prerequisite_codes": [],
+    "content": "Energy is essential for the functioning of modern economies, yet at the same time, CO2 emissions from fossil-based energy use is by far the largest contributor to global warming. In a Danish context, energy products and services and carbon-reducing energy technologies such as wind turbines, district heating, and insulation, account for a significant proportion of our exports (105,2 BDKK, or 11,3% of exports in 2021 [1] ) and employs about 73,000 persons [2] ). To ensure a sustainable future, the entire system of energy production and consumption will have to be transformed in the decades ahead from fossil fuels to renewable energy sources. Transportation systems will have to be electrified to substitute renewable energy for fossil-based fuels. The electrical grid, storage systems, and consumption will have to be re-designed to accommodate for intermittent sources of power like wind and solar energy. Energy generation will increasingly become distributed among many suppliers, from large, centralized power plants to individual “prosumers”. Enormous investments are required in conversion and sector coupling technologies, such as “Power-to-X”. These changes represent both a huge challenge for society and an opportunity for private enterprise. The purpose of this course is to give you a thorough insight into the energy industry, both from a private and public perspective. You will be introduced to both existing and future technologies and an understanding of how the unique characteristics of the energy industry derive from the physical realities of these technologies. Given the complex and multi-faceted nature of the energy transition, we will analyze it from different theoretical perspectives in an interdisciplinary manner. Theories used include economics, business- and innovation strategy, finance, life cycle assessment, and consumer behavior. The content of the course is very concrete, as we will involve practitioner guest lecturers and arrange field visits to power plants, waste treatment plants, experimental engineering labs, and other relevant sites. Specific problem areas covered are The overall challenges and opportunities we face in the transition to a sustainable energy system, particularly the large-scale conversion to renewable energy technologies. Recent developments in energy technologies and associated costs. The environmental, social, and economic consequences of these technologies and the tradeoffs between them. The systemic and complex nature of energy transition and the uncertainty and controversy this gives rise to. How outcomes are affected by consumer behavior. The roles of policy making and market design at the local, national, and supra-national levels. The challenges of financing energy-related ventures and investments. The implications for business strategy and decision making. Theoretical frameworks employed are Economics of energy production, transmission, distribution, storage, and consumption. Economics and functioning of power markets and ancillary services. Economic theories underlying regulation and deregulation of energy markets and greenhouse gas emissions, and how real-life regulation is affected by politics. Consumer choice theory. The principles and real-life complexities of life cycle assessments and carbon accounting. The dynamics and associated business strategies of innovation, technology life cycles, transitions, and platforms. Investments and strategy making under uncertainty. Basic principles of finance and how they relate to energy ventures and investments. Nordic Nine areas that the course addresses N1: You have deep business knowledge placed in a broad context . The course provides a deep knowledge of the energy industry, placed in the broader context of the transition from fossil fuels to alternative energy sources. N2: You are analytical with data and curious about ambiguity. It reveals the complexities and uncertainties of this transition and its environmental consequences N3: You recognize humanity’s challenges and have the entrepreneurial knowledge to help resolve them . It outlines in concrete terms the challenge of the transition as well as the opportunities it raises for new business N5: You understand ethical dilemmas and have the leadership values to overcome them . It highlights the tradeoffs in different solutions to bringing down greenhouse gas emissions and how they are ultimately guided by political values. N6: You are critical when thinking and constructive when collaborating . Through its interdisciplinary approach to the problems, it encourages critical reflection of the different theoretical perspectives and their strengths and limitations. N7: You produce prosperity and protect the prosperity of next generations . It will enable participants to create value for businesses while at the same time contributing to the transition to a sustainable energy system. [1] Source: Danish Federation of Energy Industries, hhtps://www.danskindustri.dk/brancher/di-energi/analysearkiv/brancheanalyser/2022/eksport-af-energiteknologi--og-service-2021/ [2] Source: Danish Federation of Energy Industries, https://www.danskindustri.dk/brancher/di-energi/rapporter-og-holdninger/Analyser-og-branchetal/",
+    "teaching_methods": "The course will combine lectures, in-class discussions, and guest presentations by practitioners from the energy industry and related public sector authorities. In addition, optional field trips will provide a concrete impression of how the energy system works in real life.",
+    "literature": [
+      "Afuah, A.N. and J.M. Utterback (1997) Responding to Structural Industry Changes: A Technological Evolution Perspective, Industrial and Corporate Change, 6 (1): 183-202, 19 pp. EBSCO Host, AN 11579992.",
+      "Background reading: Shilling, M.A. (2017). Strategic Management of Technological Innovation, 5th edition, New York: McGraw-Hill. Ch. 2-5.",
+      "BNEF (2021), Energy Transition Investment Trends. Summary. https:/​/​assets.bbhub.io/​professional/​sites/​24/​Energy-Transition-Investment-Trends_Free-Summary_Jan2021.pdf",
+      "Courtney, H., J. Kirkland, and P. Viguerie (1997): Strategy under uncertainty, Harvard Business Review, November-December, pp. 197-218. (12 p.) http:/​/​esc-web.lib.cbs.dk/​login?url=http:/​/​search.ebscohost.com/​login.aspx?direct=true&db=bth&AN=9711071077&site=ehost-live&scope=site",
+      "Day, GS; Schoemaker, PJH (2011) Innovating in Uncertain Markets: 10 Lessons for Green Technologies. MIT Sloan Management Review 52(4): 37-45. 9 pp. Download from http:/​/​sloanreview.mit.edu/​files/​saleable-pdfs/​52411.pdf.",
+      "Economist (2018). Royal Dutch Shell tries to reckon with climate change. https:/​/​www.economist.com/​business/​2018/​12/​08/​royal-dutch-shell-tries-to-reckon-with-climate-change",
+      "Eisenmann, T., G. Parker and M.W. van Alstyne (2006), Strategies for Two-Sided Markets, Harvard Business Review, October: 92- 101. 10 pp. EBSCO host AN 22316862.",
+      "Gawer and Cusumano (2008), How Companies Become Platform Leaders, Sloan Management Review, Winter: 28-35. 8 pp. Download via EBSCO Host, AN 28452300.",
+      "Ghosh and Nanda (2010) Venture Capital Investment in the Clean Energy Sector, Working paper 11-020, Harvard Business School. (22 pp.) EBSCO Host, AN 67399185.",
+      "Goldstein, N., Cialdini, R.B.; Griskevicius, V. (2008) A Room with a Viewpoint: Using Social Norms to Motivate Environmental Conservation in Hotels. Journal of Consumer Research 35(3): 472–82 (12 pp.). EBSCO Host, AN 34412781.",
+      "Grant, RM (2016). Contemporary Strategy Analysis, 9th edition, Wiley. (If you need to brush up on basic concepts of strategy).",
+      "Griffin, J. M., and S. L. Puller. (2005) Introduction: A Primer on Electricity and the Economics of Deregulation, in Electricity Deregulation: Choices and Challenges, University Of Chicago Press. Source: Uploaded PDF.",
+      "Hoffmann, V.H., Trautmann, T. and Hamprecht, J. (2009). Regulatory uncertainty: A reason to postpone investments? Not necessarily. Journal of Management Studies 46 (7), November, pp. 1227-1250 (23 p.) http:/​/​esc-web.lib.cbs.dk/​login?url=http:/​/​search.ebscohost.com.esc-web.lib.cbs.dk/​login.aspx?direct=true&db=bth&AN=44218321&site=ehost-live&scope=site",
+      "Holland SP, Hughes JE, Knittel CR, Parker NC. (2015). Some Inconvenient Truths about Climate Change Policy: The Distributional Impacts of Transportation Policies. Review of Economics & Statistics, 97(5):1052-1069. doi:10.1162/REST_a_00452",
+      "Longer introduction to the grid and smart grids: https:/​/​www.youtube.com/​watch?v=nJ-eBqEnraE",
+      "Makovich L. The Electric Power Industry’s Missing Money Problem, note, Foreign Affairs. 2015;94(2):138E. Source: EBSCO Host, AN 100961116.",
+      "McInerney, C., & Bunn, D. W. (2019). Expansion of the investor base for the energy transition. Energy Policy, 129, 1240–1244 (5 pp.) EBSCO Host, AN 135931755.",
+      "McKinsey (2017) Battery storage: The next disruptive technology in the power sector. 6 pp.",
+      "MIT Energy Initiative (2016) The utility of the future, report (executive summary) 4 pp.",
+      "Nordhaus W. (2010). Designing a friendly space for technological change to slow global warming. Energy Economics. 2011;33(4):665-673. doi:10.1016/j.eneco. 2010.08.005",
+      "Perloff (2012) Exhaustible resources, Section 16.3 in Microeconomics, 7th edition, Pearson, p. 570-577, 8 pp. Source: Uploaded PDF.",
+      "Podcast Energy Transition Show (2017): [Episode #59] - Lifecycle Assessment. https:/​/​xenetwork.org/​ets/​episodes/​episode-59-lifecycle-assessment/​",
+      "Podcast: Energy Transition Show (2020) Energy Basics Parts 4-6 – Electricity, Generation and Grid Management. https:/​/​xenetwork.org/​ets/​episodes/​episode-126-energy-basics-parts-4-5-6/​",
+      "Podcast: Energy Transition Show (2020) Energy Basics Parts 7-9 – The Electricity Business and Power Markets. https:/​/​xenetwork.org/​ets/​episodes/​episode-128-energy-basics-parts-7-8-9/​",
+      "Podcast: Energy transition show (2021). Making Climate Policy Work. https:/​/​xenetwork.org/​ets/​episodes/​episode-141-making-climate-policy-work/​",
+      "Porter, M; Kramer, MR (2006). Strategy & Society - The Link Between Competitive Advantage and Corporate Social Responsibility. Harvard Business Review. EBSCO Host, AN 23081414.",
+      "Reinhardt, F.L. (1999): Bringing the Environment Down to Earth, Harvard Business Review, July-August: 149-157. 8 p. EBSCO Host, AN 1980088.",
+      "RMI (2015) The economics of battery energy storage (executive summary), Rocky Mountain Institute report. 6 pp.",
+      "RMI (2015) The economics of demand flexibility (executive summary), Rocky Mountain Institute report. 9 pp.",
+      "RMI (2015) The economics of grid defection (executive summary), Rocky Mountain Institute report. 4 pp.",
+      "RMI (2015) The economics of load defection (executive summary), Rocky Mountain Institute report. 13 pp.",
+      "Rosenberg, N. (1995). Why technology forecasts often fail, The Futurist, July-August, pp. 17-21 (5 p.) http:/​/​esc-web.lib.cbs.dk/​login?url=http:/​/​search.ebscohost.com/​login.aspx?direct=true&db=afh&AN=9507191471&site=ehost-live&scope=site",
+      "Rotman, D. (2012) Can Energy Startups Be Saved? Technology Review May/June 2012. (on-line version) (3 pp.) Download from http:/​/​www.technologyreview.com/​review/​427665/​can-energy-startups-be-saved/​.",
+      "Sartzetakis ES. (2021). Green bonds as an instrument to finance low carbon transition. Economic Change & Restructuring 54(3):755-779. Source: EBSCO Host, AN 51584231.",
+      "Schmalensee, R. (2012) Note on the economics of energy demand. Teaching note, Sloan School of management. Source: Uploaded PDF.",
+      "Schoemaker, P.H. (1995). Scenario Planning: A Tool for Strategic Thinking. Sloan Management Review. 36(2): 25-40.",
+      "Short simple introduction to how the grid works: https:/​/​www.youtube.com/​watch?v=1dZjohZPIqE",
+      "Sterman (2018) Hold on – is burning biomass bad for the climate? Energy World, May 2018: 29-31. https:/​/​mitsloan.mit.edu/​shared/​ods/​documents?PublicationDocumentID=4581",
+      "Svoboda, S (1995) Note on Life Cycle Analysis. Note. Univ. of Michigan. http:/​/​websites.umich.edu/​~nppcpub/​resources/​compendia/​CORPpdfs/​CORPlca.pdf",
+      "Thøgersen, J. (2017). Housing-related lifestyle and energy saving: A multi-level approach. Energy Policy, 102, 73–87. (15 pp.) EBSCO Host, AN 121453496.",
+      "Thøgersen, J. (2018). Frugal or green? Basic drivers of energy saving in European households. Journal of Cleaner Production, 197, 1521-1530. (10 pp.) Download from https:/​/​www.sciencedirect.com/​science/​article/​pii/​S0959652618319413",
+      "Thøgersen, J.; Grønhøj, A. (2010). Electricity saving in households - A social cognitive approach, Energy Policy, 38, 7732-7743. EBSCO Host, AN 54608343."
+    ],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CEAPV2601U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CEAPV2601U.aspx?lang=en-GB",
+    "title": "Topics in Data Analytics for Innovation, Technology, and Markets",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Finance"
+    ],
+    "coordinators": [
+      {
+        "name": "Marek Giebel",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Innovation",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Understand the debate on the impact of innovations on organizations and society",
+      "Identify and apply appropriate theories to analyze the effects of innovation",
+      "Argue and critically assess how an empirical analysis relates to theories about the impact of innovations on organizations and society",
+      "Identify and apply appropriate econometric methods to analyze the effects of innovation",
+      "Interpret estimation results and critically assess the validity of the applied empirical methodology",
+      "Set empirical results in the context of the broader debate on the impact of innovations on organizations and society"
+    ],
+    "prerequisites": "Basic knowledge of microeconomics, descriptive statistics, and linear regression models.",
+    "prerequisite_codes": [],
+    "content": "This is a hands-on, data-oriented course that uses econometric and statistical tools to analyze the determinants and impacts of innovation and new technologies on firms and society. Innovations and new technologies are fundamental to today's fast-changing global economy. As a result, managers and policymakers must decide which technologies to support, how to organize technological discovery, and how to evaluate the impact of new technologies. Over the past decades, large datasets, big data sources, and analytical tools have become available, playing a key role in evaluating the use and impact of new technologies. Modern analysis methods include simple linear regression models for exploring correlations, more sophisticated causal analysis techniques, and advanced methods such as machine learning. This course builds on ideas from economics, finance, and management. We combine theory, learned empirical methods and real-world data using statistical software to analyze the impact of innovation on firms and society. A central component of the course is the analysis of innovation-related datasets (e.g., firm-level, patent, or labor-market data) using statistical software. The focus is on the causal interpretation of regression results and the selection and assessment of empirical strategies. We will adopt an integrated approach, discussing main topics in innovation through theory, empirical studies, and our own data analysis. Core topics include innovation incentives and competition, innovation policy, intellectual property rights and strategy, and innovation financing and valuation. We will also examine how innovation, automation, and artificial intelligence impact economic growth, financial markets, labor markets, firms, and society. Additionally, this course will teach you how to interpret and communicate results that inform strategic decisions and policy design.",
+    "teaching_methods": "The course follows the structure of a three-hour per week class that includes lectures and practical computer exercises. Teaching includes lecture-style classes, in-class workshops, and practical computer exercises. Students are encouraged to present and actively participate in discussions. Blended learning instances will help the students deepen their understanding of the statistical software, empirical methods, and empirical applications.",
+    "literature": [
+      "Bryan, K.A. and Williams, H.L. (2021). Innovation: market failures and public policies. In Handbook of Industrial Organization (Vol. 5, No. 1, pp. 281-388). Elsevier.",
+      "Hall, B.H. and Rosenberg, N. (2010). Handbook of the Economics of Innovation. North-Holland.",
+      "Scotchmer, S. (2004). Innovation and incentives. Cambridge, Mass.: MIT Press.",
+      "Békés, G., & Kézdi, G. (2021). Data analysis for business, economics, and policy. Cambridge University Press.",
+      "Cunningham, S. (2021). Causal inference: The mixtape. Yale university press."
+    ],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "BA-BHAAI1108U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/BA-BHAAI1108U.aspx?lang=en-GB",
+    "title": "Introduction to Econometrics with R",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Bachelor",
+    "duration": "Summer",
+    "start_time": "Summer",
+    "study_board": "Study Board for General Management",
+    "programmes": [
+      "Bachelor of Science in Economics and Business Administration"
+    ],
+    "coordinators": [
+      {
+        "name": "Marta Boczon",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Unlock R’s hidden tricks: Use R's help documentation to figure out exactly what functions do, which formulas they rely on, and the methods working under the hood.",
+      "Take control of R commands: Change R's default settings, build your own functions, and applying them to real data.",
+      "Harness the power of matrices: Carry out matrix operations and use them in R to make your code faster and smarter.",
+      "Be the decision-maker: Pick the most suitable estimation method, distribution, or type of analysis for real-world problems.",
+      "Bridge theory and practice: Derive maximum likelihood (ML) and method of moments (MM) estimators on paper, then code them in R.",
+      "Test estimator quality: Work out their properties (bias, consistency, efficiency) and use R to explore them numerically.",
+      "Bring distributions to life: Derive their moments, visualize them in R, simulate random draws, calculate exact probabilities, and use them for statistical testing.",
+      "Tell the bigger story: Separate “just describing data” from actually drawing conclusions, knowing when theory lets us generalize and when the mean is just… the mean."
+    ],
+    "prerequisites": "Knowledge of the statistical language R is not required.",
+    "prerequisite_codes": [],
+    "content": "Quantitative analysis is increasingly used for problem solving in economics, business, and finance . However, a skillful analysis requires profound knowledge of the underlying statistical methods and statistical programming skills. The objective of this course is to introduce you to fundamental concepts of econometrics and data analysis that form the basis for data driven decision making, empirical analysis of causal relationships, and forecasting, and to sharpen your technical skills for problem solving at workplace and in other real-life settings. The concepts that you will learn in this course will equip you with skills and knowledge necessary to excel in more advanced econometrics and applied statistics courses at CBS (e.g., BA-BMECV1031U Econometrics, KAN-COECO1058U Econometrics, KAN-COECO1056U Financial Econometrics, KAN-CMECV1249U Panel Econometrics) and elsewhere. The course will also introduce you to programming with R , the main programming language for statistical computing. We will begin with basic R operations and gradually progress to writing our own functions. Throughout the semester, we will work with real data on 911 calls to the New York City Police Department. In each class, we will analyze a different aspect of the dataset, allowing us to become familiar with its structure, identify data anomalies, learn how to address them, and use econometric tools to extract important insights, assess credibility, avoid over- or under-selling results, and draw meaningful conclusions. By the end of the course, you will be well on your way to becoming a confident statistical programmer , with the ability to apply the tools you learn to any dataset of your choice .",
+    "teaching_methods": "A word from the lecturer: “I will briefly introduce new concepts and demonstrate each one with examples, after which we will apply the concepts to learn something new from our data. Each lecture will be hands-on, and I hope you will ask questions and actively participate. At least half of every class will be devoted to demonstrating and practicing the course material in R. The remaining time will be spent solving problems individually, in groups, or on the whiteboard. After each class, you will receive voluntary homework assignments. These will not be graded, but if you choose to submit them, I will provide individual feedback. The homework will follow the same structure as the final exam, making it excellent preparation. Moreover, towards the end of the semester I will provide you with a mock final exam for practice. The course consists of 38 hours of lectures, exercises, and lab sessions. My teaching approach is lecture-based but highly interactive. In particular, I will: 1. Keep lessons brief and focused. 2. Allocate time for questions. 3. Use visual cues to support learning. 4. Explain new concepts with clear examples. 5. Provide solutions to homework and in-class exercises. 6. Encourage active class participation. 7. Promote collaborative problem-solving and teamwork. Hope to see many of you there!”",
+    "literature": [],
+    "last_updated": ""
+  },
+  {
+    "code": "KAN-CGMAO1001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CGMAO1001U.aspx?lang=en-GB",
+    "title": "Corporate Finance",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Governance, Law, Accounting & Management Analytics",
+    "programmes": [
+      "Master of Science (MSc) in Economics and Business Administration - General Management and Analytics (GMA)"
+    ],
+    "coordinators": [
+      {
+        "name": "Peter Brok",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Accounting"
+    ],
+    "learning_objectives": [
+      "The student should be able to explain selected theories, assess which theory should be applied, and discuss the strength and weakness in those theories.",
+      "The student should be able to apply selected theories to practical situations involving corporate finance problems.",
+      "The student should be able to reflect on the impact of changing environments on those theories.",
+      "The student should be able to solve practical corporate finance problems via correct calculations, generalise, and adapt selected theories to new settings."
+    ],
+    "prerequisites": "",
+    "prerequisite_codes": [],
+    "content": "The aim of the course is to provide students with the capacity to understand, apply, and adapt the theories, models, and techniques that have been developed in corporate finance, enabling informed decision making. Contents This course explores the use of corporate financial models for evaluating business decisions. A collection of theoretical models is discussed. Students not only need to understand the strengths and weaknesses of these models, but also need to assess which model best fits practical situations. Students are expected to adequately apply the models to these situations. Business environments are constantly experiencing changes in regulatory and market environments. Students are expected to reflect on the impact of these changing business environments. Furthermore, this course will provide students with the skills to adapt and generalize the selected models to apply them to a multitude of complex settings. Students are expected to adapt theories to constraints, whether they be related to available capital, labour, office space, or environmental restrictions. The following topics are treated: Investment decision rules Corporate governance and agency problems Corporate reporting Capital budgeting – project evaluation and cost of capital Long-term financial planning – equity and debt Capital structure theory Payout policy Financial options, real options, and risk management Mergers and acquisitions Business valuation",
+    "teaching_methods": "Lectures, videos, cases and exercices.",
+    "literature": [],
+    "last_updated": "29-01-2026"
+  },
+  {
+    "code": "BA-BHAAV1016U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/BA-BHAAV1016U.aspx?lang=en-GB",
+    "title": "Quantitative Methods",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Elective",
+    "level": "Bachelor",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for General Management",
+    "programmes": [
+      "Bachelor of Science in Economics and Business Administration"
+    ],
+    "coordinators": [
+      {
+        "name": "Morten Lau",
+        "department": "Department of Economics",
+        "department_abbr": "ECON"
+      }
+    ],
+    "departments": [
+      "ECON"
+    ],
+    "disciplines": [
+      "Finance",
+      "Statistics and quantitative methods",
+      "Economics"
+    ],
+    "learning_objectives": [
+      "Demonstrate knowledge of concepts, models, methods, and tools in applied econometrics.",
+      "Evaluate empirical studies by others.",
+      "Implement econometric analyses in practice."
+    ],
+    "prerequisites": "Basic knowledge of descriptive statistics and probability distributions.",
+    "prerequisite_codes": [],
+    "content": "This course provides a rigorous introduction to econometric methods used to analyze economic and behavioral data. In contrast to first-year statistics, which focuses on foundational concepts and probability tools, this course emphasizes empirical model building, estimation, interpretation, and causal reasoning in applied research settings. The course begins with an introduction to empirical analysis and progresses through increasingly advanced econometric models. Students learn the simple and multiple linear regression model; nonlinear and interaction specifications; binary and multinomial outcome models; panel-data methods including fixed and random effects; instrumental variables and the logic of identification; and maximum likelihood estimation. These topics mirror the structure of the lecture plan and are reinforced in hands-on exercise classes working with real-world datasets across a variety of social-science contexts. Throughout the course, students develop the ability to translate theoretical or institutional questions into testable empirical models, evaluate the assumptions behind different estimators, and interpret results in a conceptually sound way. While the course is broadly applicable to economics, management, public policy, and related fields, occasional examples connect to behavioral finance, illustrating how econometric tools can be used to study systematic patterns in financial decision making. An integral component of the course is practical data analysis in Stata. Students will learn to implement the methods covered in the lectures, diagnose model limitations, conduct robustness checks, and critically assess empirical claims in academic and applied research. By the end of the course, students will be prepared to execute independent empirical projects and engage with modern econometric evidence at a level well beyond introductory statistics.",
+    "teaching_methods": "The course combines lectures with practical exercise classes to develop both conceptual understanding and hands-on empirical skills. Lectures introduce the econometric methods, formal intuition, and underlying assumptions, with an emphasis on how these tools are applied in empirical research. Throughout the lectures, illustrative examples and short demonstrations are used to link theoretical material to applied questions in economics and behavioral research. Exercise classes provide students with the opportunity to implement the methods presented in the lectures using Stata. Working with real-world datasets, students complete guided empirical tasks, run estimations, diagnose model assumptions, and interpret results. These sessions are designed to deepen understanding through practice, reinforce statistical reasoning, and build proficiency in empirical research workflows. The teaching approach is interactive and application oriented. Students are expected to engage actively with both the theoretical and empirical material through problem-solving, software-based exercises, and critical discussion of empirical evidence. By integrating conceptual lectures with structured hands-on analysis, the course equips students with the practical skills required to perform independent econometric work and to critically assess empirical findings in academic and applied contexts.",
+    "literature": [],
+    "last_updated": "30-01-2026"
+  },
+  {
+    "code": "KAN-CFIAO1001U",
+    "volume": "2026-2027",
+    "url": "https://kursuskatalog.cbs.dk/2026-2027/KAN-CFIAO1001U.aspx?lang=en-GB",
+    "title": "Quantitative Methods",
+    "language": "English",
+    "ects": 7.5,
+    "type": "Mandatory (also offered as elective)",
+    "level": "Full Degree Master",
+    "duration": "One Semester",
+    "start_time": "Autumn",
+    "study_board": "Study Board for Finance, Economics & Mathematics",
+    "programmes": [
+      "MSc in Economics and Business Administration - Finance and Investments (FIN)"
+    ],
+    "coordinators": [
+      {
+        "name": "Søren Wengel Mogensen",
+        "department": "Department of Finance",
+        "department_abbr": "FI"
+      }
+    ],
+    "departments": [
+      "FI"
+    ],
+    "disciplines": [
+      "Finance",
+      "Mathematics",
+      "Statistics and quantitative methods"
+    ],
+    "learning_objectives": [
+      "apply and do derivations with relevant mathematical tools and concepts such as those relating to functions, differentiation, and linear algebra,",
+      "solve problems relating to optimization,",
+      "compute probability-theoretical quantities,",
+      "solve problems relating to random variables and their distributions,",
+      "apply Monte Carlo methods and IT tools to solve numerical problems,",
+      "apply and interpret relevant statistical methods and concepts such as those relating to inference, hypothesis testing, and regression, and",
+      "identify relevant solution methods for quantitative problems relating to the above topics."
+    ],
+    "prerequisites": "",
+    "prerequisite_codes": [],
+    "content": "The course provides the quantitative tools necessary for successfully following courses like Investments, Empirical Finance, and Derivatives and Fixed Income. The topics covered include: Analysis : Functions and their properties, Differentiation and Taylor series approximations, Equation solving, Optimization without or with constraints, Integration. Linear Algebra : Vector and matrix algebra, Linear equation systems. Statistics : Random variables and probability distributions, Inference, Hypothesis testing, Regression models, Monte Carlo methods. Examples from finance and economics are given throughout. The course also introduces students to how IT tools (e.g., Excel) can be used for solving quantitative problems in finance.",
+    "teaching_methods": "Lectures, exercises, assignments",
+    "literature": [
+      "Alexander, Carol. Market Risk Analysis, Volume 1: Quantitative Methods in Finance, Wiley, 2009",
+      "Sydsæter, Hammond, Strøm and Carvajal: Essential Mathematics for Economic Analysis; 5th ed., Pearson, 2016",
+      "Robert L. McDonald: An Introduction to VBA in Excel, 2000, downloadable",
+      "Reference books on Excel and VBA. Popular bestsellers like 'Excel 2013 Bible' and 'Excel 2013 Power Programming with VBA' by John Walkenbach are each very extensive (>1000 pages) and available on-line at CBS for free.",
+      "David Skovmand: Supplementary Notes on: Linear Algebra, Probability and Statistics for Empirical Finance, 2013, downloadable."
+    ],
+    "last_updated": "30-01-2026"
+  }
+]
