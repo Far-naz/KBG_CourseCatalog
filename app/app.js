@@ -1,7 +1,9 @@
-/* Course concept graph: a timeline network of courses and concepts.
-   Courses sit in bands by when you meet them; each concept floats to the
-   average position of its courses. Links stay pale until something is in
-   focus, then show their role by colour and dash. Data: window.KBG_DATA from
+/* Course concept graph: a network of courses and concepts in three layers.
+   Core (mandatory) courses sit on a timeline at the top; concepts sit in the
+   middle under the core courses they connect to; electives and prerequisite
+   courses, which have no fixed semester, sit at the bottom under their
+   concepts. Links stay pale until something is in focus, then show their role
+   by colour and dash. Data: window.KBG_DATA from
    graph-data.js (written by graph/build_graph.py). Same rules as graph/query.py. */
 (function () {
   "use strict";
@@ -9,8 +11,9 @@
   const D = window.KBG_DATA;
   const ROLES = ["TEACHES", "APPLIES", "REQUIRES"];
   const ROLE_TEXT = { TEACHES: "Teaches", APPLIES: "Applies", REQUIRES: "Requires", INDIRECT: "Indirect" };
-  const STAGE_ORDER = [0, 9, 1, 2, 3, 4];
-  const STAGE_SHORT = { 0: "Bachelor", 9: "Other programme", 1: "1st semester", 2: "2nd semester", 3: "Electives", 4: "Thesis" };
+  // Order of course sections in the list: prerequisites, the core timeline, then electives.
+  const STAGE_ORDER = [0, 9, 1, 2, 4, 3];
+  const STAGE_SHORT = { 1: "1st semester · core", 2: "2nd semester · core", 4: "Thesis" };
   const GROUP_ORDER = ["statistics", "econometrics", "data science", "programming", "mathematics",
                        "economics", "finance", "research"];
   const TRACK_SHORT = { "Advanced Economics and Finance": "Advanced", "Applied Economics and Finance": "Applied" };
@@ -178,14 +181,18 @@
 
   // ------------------------------------------------------------------ network
   const net = (function () {
-    // Courses sit in shaded columns; concepts sit in the white lanes between
-    // them, in the lane just before (or after) the courses that use them.
-    const COLW = 360;
-    const LANE_L = 30, LANE_R = COLW / 2 - 4;   // course column spans colX - LANE_L .. colX + LANE_R
-    const laneX = i => (i - 0.5) * COLW;        // concept lane i lies left of course column i
+    // Layout in three layers that share one horizontal axis:
+    //   top    - the core spine: mandatory courses, which have a fixed semester,
+    //            grouped 1st semester -> 2nd semester -> thesis, one row per track;
+    //   middle - concepts, pulled under the core courses they connect to;
+    //   bottom - electives and prerequisite courses, which have no fixed
+    //            semester: each floats to wherever its concepts sit.
     const box = $("graph");
-    const stagesPresent = STAGE_ORDER.filter(s => D.courses.some(c => c.stage === s));
-    const colX = new Map(stagesPresent.map((s, i) => [s, i * COLW]));
+    const CORE_STAGES = [1, 2, 4];
+    const TRACK_ROWS = ["Advanced Economics and Finance", "Applied Economics and Finance"];
+    const CW = 150, GAP = 120, ROWH = 56, Y_CONCEPT = 190, Y_FLOAT = 400;
+    const isCore = c => isMandatory(c) && CORE_STAGES.includes(c.stage) && TRACK_ROWS.includes(c.track);
+    const courseKind = c => (isCore(c) ? "core" : c.stage === 0 || c.stage === 9 ? "prereq" : "elective");
 
     // One edge per course-concept pair; its role for colouring is the first of
     // APPLIES, TEACHES, REQUIRES that the pair has (all roles are kept).
@@ -204,18 +211,15 @@
     const nodes = [];
     const byId = new Map();
     for (const c of D.courses) {
-      const n = { id: "course:" + c.code, kind: "course", code: c.code, course: c,
-                  r: 4.5 + 1.1 * Math.sqrt(new Set((linksByCourse.get(c.code) || []).map(l => l.concept)).size),
-                  fx: colX.get(c.stage) };
+      const n = { id: "course:" + c.code, kind: "course", ck: courseKind(c), code: c.code, course: c,
+                  r: 4.5 + 1.1 * Math.sqrt(new Set((linksByCourse.get(c.code) || []).map(l => l.concept)).size) };
       nodes.push(n); byId.set(n.id, n);
     }
     for (const c of D.concepts) {
       const courses = conceptCourses.get(c.id);
       if (!courses) continue;
-      // nearest lane to the average column of its courses; ties go to the earlier lane
-      const tx = d3.mean([...courses], code => colX.get(courseByCode.get(code).stage));
       const n = { id: "concept:" + c.id, kind: "concept", cid: c.id, concept: c, n: courses.size,
-                  r: 2.5 + 1.6 * Math.sqrt(courses.size), fx: laneX(Math.ceil(tx / COLW - 1e-9)) };
+                  r: 2.5 + 1.6 * Math.sqrt(courses.size) };
       nodes.push(n); byId.set(n.id, n);
     }
     const edges = [...pairRoles].map(([k, roles]) => {
@@ -225,59 +229,76 @@
     });
     const adj = new Map(nodes.map(n => [n.id, new Set()]));
     for (const e of edges) { adj.get(e.source.id).add(e.target.id); adj.get(e.target.id).add(e.source.id); }
+    const neighbours = id => [...adj.get(id)].map(x => byId.get(x));
 
-    // Layout: x is fixed (course column or concept lane). Within each column
-    // and lane, nodes are spread evenly and ordered by the average height of
-    // the nodes they link to (a few barycentre passes), which keeps linked
-    // nodes level and cuts line crossings.
-    for (const n of nodes) n.x = n.fx;
-    const groups = d3.group(nodes, n => n.kind + ":" + n.x);
-    const spacing = n => (n.kind === "course" ? 34 : 24);
-    const H = d3.max([...groups.values()], list => list.length * spacing(list[0]));
-    const spread = list => list.forEach((n, i) => { n.y = (i - (list.length - 1) / 2) * (H / Math.max(list.length, 1)); });
-    for (const list of groups.values()) {
-      list.sort((a, b) => a.kind === "course"
-        ? (isMandatory(b.course) - isMandatory(a.course)) || a.code.localeCompare(b.code)
-        : b.n - a.n);
-      spread(list);
+    // 1. Core spine: fixed positions.
+    const core = nodes.filter(n => n.ck === "core");
+    const spine = [];   // { stage, x0, x1 } for the bands and headers
+    let x = 0;
+    for (const stage of CORE_STAGES) {
+      const inStage = core.filter(n => n.course.stage === stage);
+      if (!inStage.length) continue;
+      let width = 0;
+      TRACK_ROWS.forEach((track, row) => {
+        const list = inStage.filter(n => n.course.track === track).sort((a, b) => a.code.localeCompare(b.code));
+        list.forEach((n, i) => { n.fx = n.x = x + i * CW; n.fy = n.y = row * ROWH; });
+        width = Math.max(width, list.length);
+      });
+      spine.push({ stage, x0: x, x1: x + (width - 1) * CW });
+      x += (width - 1) * CW + CW + GAP;
     }
-    const neighbours = new Map(nodes.map(n => [n.id, []]));
-    for (const e of edges) { neighbours.get(e.source.id).push(e.target); neighbours.get(e.target.id).push(e.source); }
-    for (let pass = 0; pass < 6; pass++) {
-      for (const kind of pass % 2 ? ["course"] : ["concept"]) {
-        for (const list of groups.values()) {
-          if (list[0].kind !== kind) continue;
-          const bary = new Map(list.map(n => [n, d3.mean(neighbours.get(n.id), m => m.y) ?? n.y]));
-          list.sort((a, b) => bary.get(a) - bary.get(b));
-          spread(list);
-        }
-      }
+    const spineMid = (spine[0].x0 + spine.at(-1).x1) / 2;
+
+    // 2. Concepts: ordered by the average position of the core courses they
+    //    connect to, then spread evenly across the width in staggered rows, so
+    //    left-to-right order carries the meaning and labels have room.
+    // 3. Electives and prerequisite courses: ordered by the average position of
+    //    their concepts, spread the same way in the bottom layer.
+    const meanX = list => (list.length ? d3.mean(list, m => m.x) : null);
+    const xLeft = spine[0].x0, xRight = spine.at(-1).x1;
+    function spreadLayer(list, target, rows, yTop, rowGap) {
+      list.sort((a, b) => target(a) - target(b) || a.id.localeCompare(b.id));
+      const step = (xRight - xLeft) / Math.max(list.length - 1, 1);
+      list.forEach((n, i) => { n.x = xLeft + i * step; n.y = yTop + (i % rows) * rowGap; });
     }
+    const concepts = nodes.filter(n => n.kind === "concept");
+    const conceptTarget = new Map(concepts.map(n => [n, meanX(neighbours(n.id).filter(m => m.ck === "core")) ?? spineMid]));
+    spreadLayer(concepts, n => conceptTarget.get(n), 4, Y_CONCEPT, 26);
+    const floaters = nodes.filter(n => n.kind === "course" && n.ck !== "core");
+    const floatTarget = new Map(floaters.map(n => [n, meanX(neighbours(n.id)) ?? spineMid]));
+    spreadLayer(floaters, n => floatTarget.get(n), 2, Y_FLOAT, 46);
 
     const svg = d3.select(box).append("svg").attr("class", "net").attr("role", "img")
-      .attr("aria-label", "Timeline network of courses and concepts. The list below the graph has the same information.");
+      .attr("aria-label", "Network of courses and concepts: core courses on a timeline at the top, concepts in the middle, electives and prerequisite courses at the bottom. The list below the graph has the same information.");
     const g = svg.append("g");
-    const ys = nodes.map(n => n.y);
-    const y0 = d3.min(ys) - 60, y1 = d3.max(ys) + 40;
-    g.append("g").selectAll("rect").data(stagesPresent).join("rect")
+    const ys = nodes.map(n => n.y), xs = nodes.map(n => n.x);
+    const y0 = -70, y1 = d3.max(ys) + 40, xMin = d3.min(xs);
+    g.append("g").selectAll("rect").data(spine).join("rect")
       .attr("class", "net-band").attr("rx", 10)
-      .attr("x", s => colX.get(s) - LANE_L).attr("width", LANE_L + LANE_R)
-      .attr("y", y0).attr("height", y1 - y0);
+      .attr("x", b => b.x0 - 30).attr("width", b => b.x1 - b.x0 + CW - 10)
+      .attr("y", y0).attr("height", ROWH + 110 - y0);   // core rows only: electives have no semester
+    const layerLabels = [
+      { text: "Core · Advanced", y: 0 }, { text: "Core · Applied", y: ROWH },
+      { text: "Concepts", y: Y_CONCEPT + 39 }, { text: "Electives and", y: Y_FLOAT + 15 }, { text: "prerequisite courses", y: Y_FLOAT + 31 },
+    ];
+    const layerG = g.append("g").attr("class", "net-layers");
+    const layerSel = layerG.selectAll("text").data(layerLabels).join("text")
+      .attr("x", Math.min(xMin, spine[0].x0) - 40).attr("y", d => d.y + 4).attr("text-anchor", "end").text(d => d.text);
     const edgeSel = g.append("g").selectAll("line").data(edges).join("line")
       .attr("class", e => "net-edge " + e.role)
       .attr("x1", e => e.source.x).attr("y1", e => e.source.y)
       .attr("x2", e => e.target.x).attr("y2", e => e.target.y);
     const nodeSel = g.append("g").selectAll("path").data(nodes).join("path")
-      .attr("class", n => "net-node " + n.kind + (n.kind === "course" && !isMandatory(n.course) ? " elective" : ""))
+      .attr("class", n => "net-node " + n.kind + (n.kind === "course" ? " " + n.ck : ""))
       .attr("transform", n => `translate(${n.x},${n.y})`)
-      .attr("d", n => n.kind === "course"
-        ? d3.symbol(d3.symbolCircle, Math.PI * n.r * n.r)()
-        : d3.symbol(d3.symbolDiamond, 2.2 * n.r * n.r)());
+      .attr("d", n => n.kind === "concept" ? d3.symbol(d3.symbolDiamond, 2.2 * n.r * n.r)()
+        : n.ck === "prereq" ? d3.symbol(d3.symbolSquare, 3.2 * n.r * n.r)()
+        : d3.symbol(d3.symbolCircle, Math.PI * n.r * n.r)());
     const labelG = g.append("g").attr("class", "net-labels");
-    // Band headers stay at the top of the view while zooming and panning.
+    // Core-group headers stay at the top of the view while zooming and panning.
     const headG = svg.append("g").attr("class", "net-heads");
-    const heads = headG.selectAll("text").data(stagesPresent).join("text").attr("y", 18)
-      .text(s => STAGE_SHORT[s]);
+    const heads = headG.selectAll("text").data(spine).join("text").attr("y", 18)
+      .text(b => STAGE_SHORT[b.stage]);
 
     // ---- focus state
     let k = 1, transform = d3.zoomIdentity;
@@ -287,28 +308,54 @@
 
     function labelText(n) { return n.kind === "course" ? shortTitle(n.course) : truncate(n.concept.label, 26); }
 
+    // Core course names are centred and wrapped on two short lines, above the
+    // dot for the first track row and below it for the second.
+    function wrap(text, width) {
+      const lines = [""];
+      for (const w of text.split(" ")) {
+        const cur = lines.at(-1);
+        if (cur && (cur + " " + w).length > width) lines.push(w); else lines[lines.length - 1] = cur ? cur + " " + w : w;
+      }
+      return lines.length > 2 ? [lines[0], truncate(lines.slice(1).join(" "), width)] : lines;
+    }
+    function labelLayout(n, fs) {
+      if (n.ck === "core") {
+        const title = n.course.title + (titleCount.get(n.course.title) > 1 ? ` (${dupTag(n.course)})` : "");
+        const lines = wrap(title, 20), h = lines.length * fs * 1.15;
+        const above = n.y === 0;
+        const yTop = above ? n.y - n.r - 3 / k - h : n.y + n.r + 3 / k;
+        const w = 0.56 * fs * d3.max(lines, l => l.length);
+        return { anchor: "middle", x: n.x, y: yTop + fs * 0.9, lines, box: [n.x - w / 2, yTop, n.x + w / 2, yTop + h] };
+      }
+      const text = labelText(n), x = n.x + n.r + 3 / k;
+      return { anchor: "start", x, y: n.y + 0.35 * fs, lines: [text],
+               box: [x, n.y - 0.65 * fs, x + 0.56 * fs * text.length, n.y + 0.65 * fs] };
+    }
+
     // Place labels at a constant screen size, most important first, skipping overlaps.
     function labels() {
       let cand;
       if (focus) cand = nodes.filter(n => focus.on.has(n.id) || focus.indirect.has(n.id));
       else if (hoverId) cand = nodes.filter(n => n.id === hoverId || adj.get(hoverId).has(n.id));
-      else cand = nodes.filter(n => n.kind === "course" || n.n >= 7);
+      else cand = nodes.filter(n => n.kind === "course" || n.n >= 8);
       const pri = n => (focus && focus.roots.has(n.id) ? 4 : 0) + (n.id === hoverId ? 5 : 0) +
                        (n.kind === "course" ? 2 : 0) + (n.kind === "concept" ? n.n / 40 : 0);
       cand.sort((a, b) => pri(b) - pri(a));
       const fs = 11 / k, placed = [];
-      const keep = cand.filter(n => {
-        const text = labelText(n), x = n.x + n.r + 3 / k;
-        const bx = [x, n.y - 0.65 * fs, x + 0.56 * fs * text.length, n.y + 0.65 * fs];
-        const hit = placed.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1]);
-        if (!hit) placed.push(bx);
-        return !hit;
-      });
+      const keep = [];
+      for (const n of cand) {
+        const L = labelLayout(n, fs), bx = L.box;
+        if (placed.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) continue;
+        placed.push(bx); keep.push([n, L]);
+      }
       labelG.style("font-size", fs + "px").style("stroke-width", 3 / k + "px");
-      labelG.selectAll("text").data(keep, n => n.id).join("text")
-        .attr("x", n => n.x + n.r + 3 / k).attr("y", n => n.y + 0.35 * fs)
-        .attr("class", n => "net-label " + n.kind + (focus && focus.roots.has(n.id) ? " root" : ""))
-        .text(labelText);
+      labelG.selectAll("text").data(keep, d => d[0].id).join("text")
+        .attr("x", d => d[1].x).attr("y", d => d[1].y).attr("text-anchor", d => d[1].anchor)
+        .attr("class", d => "net-label " + d[0].kind + (focus && focus.roots.has(d[0].id) ? " root" : ""))
+        .each(function (d) {
+          d3.select(this).selectAll("tspan").data(d[1].lines).join("tspan")
+            .attr("x", d[1].x).attr("dy", (l, i) => (i ? "1.15em" : 0)).text(l => l);
+        });
     }
 
     function paint() {
@@ -334,7 +381,8 @@
         transform = ev.transform;
         g.attr("transform", transform);
         labelG.style("font-size", 11 / transform.k + "px").style("stroke-width", 3 / transform.k + "px");
-        heads.attr("x", s => transform.applyX(colX.get(s) - LANE_L + 8));
+        layerSel.style("font-size", 12 / transform.k + "px");
+        heads.attr("x", b => transform.applyX(b.x0 - 22));
       })
       .on("end", ev => { k = ev.transform.k; labels(); });
     svg.call(zoom).on("dblclick.zoom", null);
@@ -343,7 +391,8 @@
       const W = box.clientWidth, H = box.clientHeight;
       const xs = list.flatMap(n => [n.x - n.r, n.x + n.r]), yv = list.flatMap(n => [n.y - n.r, n.y + n.r]);
       // keep every band in view horizontally so the timeline stays readable
-      const a0 = Math.min(d3.min(xs), -COLW / 2), a1 = colX.get(stagesPresent.at(-1)) + LANE_R + 70;
+      // keep the whole spine and the layer names in view so the axis stays readable
+      const a0 = Math.min(d3.min(xs), spine[0].x0) - 230, a1 = Math.max(d3.max(xs), spine.at(-1).x1) + 200;
       const b0 = d3.min(yv), b1 = d3.max(yv);
       const s = Math.min(2.2, (W - 20) / Math.max(a1 - a0, 1), (H - 50) / Math.max(b1 - b0, 1));
       const t = d3.zoomIdentity.translate(W / 2, (H + 26) / 2).scale(s).translate(-(a0 + a1) / 2, -(b0 + b1) / 2);

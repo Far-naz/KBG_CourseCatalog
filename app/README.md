@@ -12,12 +12,17 @@ To publish it, any static host works, e.g. GitHub Pages serving the repository;
 the page is then at `<site>/app/`.
 
 ## What it shows
-- **Timeline network:** courses are dots in shaded columns by when you take
-  them (bachelor prerequisites, 1st semester, 2nd semester, electives, thesis).
-  Concepts are diamonds in the white lanes between the columns, each in the
-  lane next to the courses that use it, so reading left to right follows the
-  programme. Filled dots are mandatory courses, rings are electives; bigger
-  nodes have more links.
+- **Network in three layers**, sharing one left-to-right axis:
+  - *Top, core timeline:* the mandatory courses, which have a fixed semester,
+    grouped 1st semester → 2nd semester → thesis, one row per track
+    (Advanced, Applied).
+  - *Middle, concepts* (diamonds), ordered by the core courses they connect to.
+  - *Bottom, electives and prerequisite courses:* these have no fixed
+    semester, so they are not put on the timeline. Each is ordered by the
+    concepts it uses: an elective towards the right builds on what the later
+    core courses cover; it does not mean you take it later.
+  Filled dots are core courses, rings electives, grey squares prerequisite
+  courses (bachelor or other programme); bigger nodes have more links.
 - **Quiet until focused:** all links are pale grey. Hover a node to light up its
   links; search a concept or click a node to focus it. Focused links show their
   role by colour and dash: teaches (solid blue), applies (dashed orange),

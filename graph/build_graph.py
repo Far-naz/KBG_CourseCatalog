@@ -83,7 +83,7 @@ STAGE_LABELS = {
     0: "Bachelor (prerequisite)",
     1: "1st semester",
     2: "2nd semester",
-    3: "Electives",
+    3: "Electives (any semester)",
     4: "Thesis",
     9: "Other programme (prerequisite)",
 }

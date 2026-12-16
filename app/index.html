@@ -50,14 +50,15 @@
             <li><span class="key key-teaches"></span>Teaches</li>
             <li><span class="key key-applies"></span>Applies</li>
             <li><span class="key key-requires"></span>Requires</li>
-            <li><span class="dot dot-mandatory"></span>Mandatory course</li>
-            <li><span class="dot dot-elective"></span>Elective</li>
+            <li><span class="dot dot-mandatory"></span>Core course (fixed semester)</li>
+            <li><span class="dot dot-elective"></span>Elective (any semester)</li>
+            <li><span class="square"></span>Prerequisite course</li>
             <li><span class="dot dot-indirect"></span>Uses it indirectly</li>
             <li><span class="diamond"></span>Concept</li>
           </ul>
         </div>
         <div id="graph" class="graph"></div>
-        <p class="graph-hint">Courses sit in columns by when you take them; each concept sits near the courses that use it. Hover to see a node's links, click to focus it. Scroll to zoom, drag to pan.</p>
+        <p class="graph-hint">Top: core courses by semester. Middle: concepts, placed under the core courses they connect to. Bottom: electives and prerequisite courses, which have no fixed semester; each sits under the concepts it uses. Hover to see a node's links, click to focus it. Scroll to zoom, drag to pan.</p>
       </section>
 
       <aside class="panel" id="panel" aria-live="polite"></aside>

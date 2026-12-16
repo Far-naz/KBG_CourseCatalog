@@ -118,6 +118,7 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
 .dot-mandatory { background: var(--text-primary); }
 .dot-elective { border: 2px solid var(--text-primary); }
+.square { display: inline-block; width: 10px; height: 10px; background: var(--text-secondary); }
 .dot-indirect { border: 2px dashed var(--role-indirect); }
 .diamond { display: inline-block; width: 8px; height: 8px; background: var(--text-secondary); transform: rotate(45deg); margin: 0 2px; }
 
@@ -136,6 +137,8 @@ input[type="search"]:focus-visible, select:focus-visible, button:focus-visible, 
 .net-node { cursor: pointer; transition: opacity .15s; vector-effect: non-scaling-stroke; }
 .net-node.course { fill: var(--text-primary); stroke: var(--surface-1); stroke-width: 1.5; }
 .net-node.course.elective { fill: var(--surface-1); stroke: var(--text-primary); stroke-width: 2; }
+.net-node.course.prereq { fill: var(--text-secondary); stroke: var(--surface-1); stroke-width: 1.5; }
+.net-layers text { fill: var(--text-secondary); font-weight: 600; }
 .net-node.concept { fill: var(--text-secondary); stroke: var(--surface-1); stroke-width: 1; }
 .net-node.off { opacity: 0.1; }
 .net-node.indirect { opacity: 0.9; stroke: var(--role-indirect); stroke-width: 2; stroke-dasharray: 3 2; fill: var(--surface-1); }
