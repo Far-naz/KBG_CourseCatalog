@@ -30,6 +30,9 @@ the page is then at `<site>/app/`.
   dashed grey ring. Everything else fades out, and the view zooms to fit.
 - **List:** below the graph, the same results as cards, with the sentences
   behind every link ("Why this link?").
+- **CBS catalogue links:** the course code on each card, and "Open in the CBS
+  course catalogue" in the course view, open the course's catalogue page in a
+  new tab. In the graph, Ctrl-click (⌘-click on a Mac) or middle-click a course.
 - **Course view:** what a course expects you to know, what it teaches and
   applies, and the earlier and later courses named in prerequisites.
 - **Filters:** track (Advanced / Applied), coordinating department, and

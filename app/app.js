@@ -409,6 +409,7 @@
                    el("div", { class: "muted", text: [c.code, stageLabel(c.stage), isMandatory(c) ? "Mandatory" : "Elective",
                                                       trackShort(c), c.departments.join(", ")].filter(Boolean).join(" · ") }));
         if (focus && focus.why.has(n.id)) tip.append(el("div", { text: focus.why.get(n.id) }));
+        tip.append(el("div", { class: "muted", text: `Click to focus · ${/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"}-click to open in the CBS catalogue` }));
       } else {
         tip.append(el("strong", { text: n.concept.label }),
                    el("div", { class: "muted", text: `${courseCount(n.cid)} courses · click to search` }));
@@ -427,8 +428,15 @@
       .on("mouseenter", (ev, n) => { hoverId = n.id; tipFor(n); moveTip(ev); paint(); })
       .on("mousemove", ev => moveTip(ev))
       .on("mouseleave", () => { hoverId = null; tip.hidden = true; paint(); })
+      .on("auxclick", (ev, n) => { if (ev.button === 1 && n.kind === "course") window.open(n.course.url, "_blank", "noopener"); })
       .on("click", (ev, n) => {
-        ev.stopPropagation(); tip.hidden = true; hoverId = null;
+        ev.stopPropagation(); tip.hidden = true;
+        // Ctrl/Cmd-click (or middle click) on a course opens its catalogue page
+        if (n.kind === "course" && (ev.ctrlKey || ev.metaKey || ev.button === 1)) {
+          window.open(n.course.url, "_blank", "noopener");
+          return;
+        }
+        hoverId = null;
         if (n.kind === "course") showCourse(n.code); else showConcept(n.cid);
       });
 
@@ -494,13 +502,20 @@
     return el("li", { class: "role-row" }, el("span", { class: "role-tag " + role, text: ROLE_TEXT[role] }), el("span", { text }));
   }
 
+  /** Link to the course's page in the CBS course catalogue, opened in a new tab. */
+  function catalogueLink(c, cls, text) {
+    return el("a", { class: cls, href: c.url, target: "_blank", rel: "noopener",
+                     title: "Open in the CBS course catalogue", "aria-label": `${c.title} (${c.code}) in the CBS course catalogue`,
+                     text: (text || c.code) + " ↗" });
+  }
+
   function courseCard(code, rows, evidence) {
     const c = courseByCode.get(code);
     const card = el("li", { class: "course-card" + (isMandatory(c) ? "" : " elective"), "data-code": code,
                             onmouseenter: () => net.hover(code, true), onmouseleave: () => net.hover(code, false) },
       el("div", { class: "course-head" },
         el("button", { type: "button", class: "course-name", text: c.title, onclick: () => showCourse(code) }),
-        el("span", { class: "course-meta", text: c.code })),
+        catalogueLink(c, "course-code")),
       el("div", { class: "course-meta", text: metaText(c) }),
       el("ul", { class: "roles" }, rows));
     if (evidence && evidence.length) {
@@ -590,7 +605,7 @@
                                      onclick: () => showConcept(state.concept) }) : null,
       el("div", { class: "panel-title" }, el("h2", { text: c.title })),
       el("p", { class: "small" }, el("span", { class: "muted", text: c.code + " · " }),
-         el("a", { href: c.url, target: "_blank", rel: "noopener", text: "Open in the CBS course catalogue ↗" })),
+         catalogueLink(c, "", "Open in the CBS course catalogue")),
       el("dl", { class: "facts" },
         el("dt", { text: "When" }), el("dd", { text: [stageLabel(c.stage), c.start_time].filter(Boolean).join(" · ") }),
         el("dt", { text: "Type" }), el("dd", { text: c.type }),
