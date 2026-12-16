@@ -272,7 +272,10 @@ def main(argv: list[str] | None = None) -> int:
         w = csv.DictWriter(f, fieldnames=list(matches[0].keys()) if matches else ["course"])
         w.writeheader()
         w.writerows(matches)
-    data = nx.node_link_data(g, edges="links")
+    try:  # networkx >= 3.4 takes `edges`; older versions always use "links"
+        data = nx.node_link_data(g, edges="links")
+    except TypeError:
+        data = nx.node_link_data(g)
     (args.outdir / "graph.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     nx.write_graphml(to_graphml_safe(g), args.outdir / "graph.graphml")
 

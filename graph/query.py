@@ -37,7 +37,10 @@ ROLE_TEXT = {
 
 def load_graph(path: Path = GRAPH_FILE) -> nx.MultiDiGraph:
     data = json.loads(path.read_text(encoding="utf-8"))
-    return nx.node_link_graph(data, directed=True, multigraph=True, edges="links")
+    try:  # networkx >= 3.4 takes `edges`; older versions always use "links"
+        return nx.node_link_graph(data, directed=True, multigraph=True, edges="links")
+    except TypeError:
+        return nx.node_link_graph(data, directed=True, multigraph=True)
 
 
 def concept_nodes(g):
