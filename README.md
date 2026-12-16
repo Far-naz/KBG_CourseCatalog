@@ -46,11 +46,24 @@ python -m graph.query "inferential statistics" --dept ECON
 lists the courses that teach, apply or require the concept, ordered by semester,
 then the courses that use it indirectly through methods built on it.
 
+## Web page
+Open `app/index.html` in a browser. It shows a pathway graph and a list of the
+courses for any concept, with filters for track and department. See `app/README.md`.
+
+## Viewing the GraphML file
+`data/processed/graph.graphml` holds the whole graph (all node and edge types) for
+desktop graph tools:
+- **Gephi** (gephi.org): File → Open, choose "Directed" and "Merge" for parallel
+  edges; run a ForceAtlas 2 layout; colour nodes by the `kind` attribute and
+  filter edges by `type` (e.g. only TEACHES / APPLIES / REQUIRES).
+- **Cytoscape Desktop** (cytoscape.org): File → Import → Network from File.
+- **yEd** (yworks.com): open the file, then Layout → Hierarchic.
+
 ## Roadmap
 - [x] Scraper and parser for one programme
 - [x] Concept extraction and synonym normalisation (`graph/concepts.yaml`)
 - [x] Graph construction and export to JSON/GraphML, with a query tool (see `graph/README.md`)
-- [ ] Search and visualisation page
+- [x] Search and visualisation page (`app/index.html`, see `app/README.md`)
 - [ ] Expand to all programmes and earlier years
 - [ ] Optional: graph RAG question answering
 
