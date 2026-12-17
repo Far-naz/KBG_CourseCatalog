@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Where is it useful? Course concept graph</title>
+  <title>Where is it useful? Course concept board</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
     <header class="page-header">
       <h1>Where is it useful?</h1>
       <p class="subtitle">
-        Search a concept to see which courses teach it, apply it, or expect you to know it,
-        in the order you meet them.
+        Search a concept to see which courses teach it, apply it, or expect you to know it.
+        Every course stays on the board; the ones that use the concept are highlighted.
         <span id="scope"></span>
       </p>
     </header>
@@ -35,43 +35,37 @@
         <span>Department</span>
         <select id="dept"><option value="">All departments</option></select>
       </label>
-      <label class="control check">
-        <input id="indirect" type="checkbox" checked>
-        <span>Include indirect uses</span>
-      </label>
-      <button type="button" id="browse" class="link-button">Show everything</button>
+      <div class="control checks">
+        <label class="check"><input id="indirect" type="checkbox" checked> Include indirect uses</label>
+        <label class="check"><input id="by-track" type="checkbox"> Group core courses by track</label>
+        <label class="check"><input id="hide-unrelated" type="checkbox"> Hide unrelated courses</label>
+      </div>
+      <div class="control buttons">
+        <button type="button" id="browse" class="link-button">All concepts</button>
+        <button type="button" id="clear" class="link-button">Clear</button>
+      </div>
     </form>
 
-    <main class="layout">
-      <section class="graph-card" aria-label="Pathway graph">
-        <div class="graph-head">
-          <h2 id="graph-title">Pathway</h2>
-          <ul class="legend" aria-label="Legend">
-            <li><span class="key key-teaches"></span>Teaches</li>
-            <li><span class="key key-applies"></span>Applies</li>
-            <li><span class="key key-requires"></span>Requires</li>
-            <li><span class="dot dot-mandatory"></span>Core course (fixed semester)</li>
-            <li><span class="dot dot-elective"></span>Elective (any semester)</li>
-            <li><span class="square"></span>Prerequisite course</li>
-            <li><span class="dot dot-indirect"></span>Uses it indirectly</li>
-            <li><span class="diamond"></span>Concept</li>
-          </ul>
-        </div>
-        <div id="graph" class="graph"></div>
-        <p class="graph-hint">Top: core courses by semester. Middle: concepts, placed under the core courses they connect to. Bottom: electives and prerequisite courses, which have no fixed semester; each sits under the concepts it uses. Hover to see a node's links, click to focus it; Ctrl/⌘-click a course to open its CBS catalogue page. Scroll to zoom, drag to pan.</p>
-      </section>
+    <section class="summary-bar" id="summary" aria-live="polite"></section>
 
-      <aside class="panel" id="panel" aria-live="polite"></aside>
-    </main>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="badge TEACHES">Teaches</span> the course covers it</li>
+      <li><span class="badge APPLIES">Applies</span> uses it as a tool</li>
+      <li><span class="badge REQUIRES">Requires</span> expects you to know it</li>
+      <li><span class="badge INDIRECT">Indirect</span> uses methods built on it</li>
+      <li><span class="legend-card unrelated">Grey</span> not related</li>
+    </ul>
+
+    <main class="board" id="board" aria-label="Courses by when you take them"></main>
+
+    <section class="detail" id="detail" hidden aria-live="polite"></section>
 
     <footer class="page-footer">
       Built from the CBS course catalogue's learning objectives, course content and prerequisites.
-      Links are found by matching phrases, so check the evidence sentences before relying on them.
+      Links are found by matching phrases, so check “Why?” before relying on them.
     </footer>
-    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   </div>
 
-  <script src="vendor/d3.min.js"></script>
   <script src="graph-data.js"></script>
   <script src="app.js"></script>
 </body>
