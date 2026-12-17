@@ -101,7 +101,8 @@
   }
 
   function courseOk(course, f) {
-    if (f.track && !course.track.startsWith(f.track)) return false;
+    // courses outside both tracks (e.g. bachelor prerequisites) belong to every track
+    if (f.track && course.track && !course.track.startsWith(f.track)) return false;
     if (f.dept && !course.departments.includes(f.dept)) return false;
     return true;
   }
@@ -257,10 +258,14 @@
     board.classList.toggle("no-concept", !res);
     board.classList.toggle("hide-unrelated", !!res && $("hide-unrelated").checked);
     board.replaceChildren();
-    const rows = byTrack ? TRACKS.length : 1;
+    // A track filter removes the other track's courses (core and electives);
+    // courses that belong to no track, such as bachelor prerequisites, stay.
+    const tracks = TRACKS.filter(t => !f.track || t.startsWith(f.track));
+    const inTrack = c => !f.track || !c.track || c.track.startsWith(f.track);
+    const rows = byTrack ? tracks.length : 1;
 
     COLUMNS.forEach((col, ci) => {
-      const courses = D.courses.filter(col.match);
+      const courses = D.courses.filter(c => col.match(c) && inTrack(c));
       const cards = courses.map(c => card(c, res, f));
       const hits = cards.filter(x => x.dataset.rank < 2).length;
       const head = el("div", { class: "col-head" + (col.core ? " core" : ""), style: `grid-column:${ci + 1};grid-row:1` },
@@ -270,7 +275,7 @@
       board.append(head);
 
       if (col.core && byTrack) {
-        TRACKS.forEach((track, ri) => {
+        tracks.forEach((track, ri) => {
           const mine = sortCards(cards.filter(x => courseByCode.get(x.dataset.code).track === track));
           board.append(el("div", { class: "cell", style: `grid-column:${ci + 1};grid-row:${ri + 2}` },
             el("div", { class: "track-label", text: TRACK_SHORT[track] + " track" }),

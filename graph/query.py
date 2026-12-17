@@ -97,7 +97,8 @@ def builds_on_it(g, scope: list[str], hops: int = 2) -> dict[str, str]:
 
 
 def course_ok(d: dict, track: str | None, dept: str | None) -> bool:
-    if track and track.lower() not in (d.get("track") or "").lower():
+    # courses outside both tracks (e.g. bachelor prerequisites) belong to every track
+    if track and d.get("track") and track.lower() not in d["track"].lower():
         return False
     if dept and dept.upper() not in [x.upper() for x in d.get("departments", [])]:
         return False
