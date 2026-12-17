@@ -18,18 +18,18 @@
     </header>
 
     <form class="controls" id="controls" autocomplete="off">
+      <label class="control" id="catalogue-control">
+        <span>Catalogue</span>
+        <select id="catalogue"></select>
+      </label>
       <label class="control search">
         <span>Concept</span>
         <input id="search" type="search" list="concept-list" placeholder="e.g. inferential statistics, time series, R">
         <datalist id="concept-list"></datalist>
       </label>
-      <label class="control">
+      <label class="control" id="track-control">
         <span>Track</span>
-        <select id="track">
-          <option value="">All tracks</option>
-          <option value="Advanced">Advanced Economics and Finance</option>
-          <option value="Applied">Applied Economics and Finance</option>
-        </select>
+        <select id="track"><option value="">All tracks</option></select>
       </label>
       <label class="control">
         <span>Department</span>
@@ -37,7 +37,7 @@
       </label>
       <div class="control checks">
         <label class="check"><input id="indirect" type="checkbox" checked> Include indirect uses</label>
-        <label class="check"><input id="by-track" type="checkbox"> Group core courses by track</label>
+        <label class="check" id="by-track-control"><input id="by-track" type="checkbox"> Group core courses by track</label>
         <label class="check"><input id="hide-unrelated" type="checkbox"> Hide unrelated courses</label>
       </div>
       <div class="control buttons">
@@ -66,7 +66,7 @@
     </footer>
   </div>
 
-  <script src="graph-data.js"></script>
+  <script src="catalogues/index.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

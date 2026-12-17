@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course catalogues · data</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="data.css">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="page-header">
+      <p class="small"><a href="index.html">← Course board</a></p>
+      <h1>Course catalogues</h1>
+      <p class="subtitle">
+        Fetch courses from the CBS course catalogue for any year since 2010/2011, keep the programmes or
+        disciplines you want, and save them as a catalogue for the course board. Fetching runs on this
+        computer, through the data app.
+      </p>
+    </header>
+
+    <div class="notice" id="no-server" hidden>
+      <strong>This page needs the data app.</strong>
+      In PowerShell, go to your <code>KBG_CourseCatalog</code> folder and run
+      <code>python -m app.server</code>, then open <a href="http://localhost:8000/data.html">http://localhost:8000/data.html</a>.
+    </div>
+
+    <section class="panel-card" id="saved-section">
+      <h2>Saved catalogues</h2>
+      <div id="saved" aria-live="polite"><p class="muted small">Loading…</p></div>
+    </section>
+
+    <section class="panel-card" id="add-section">
+      <h2>Add or update a catalogue</h2>
+      <ol class="steps">
+        <li>
+          <h3>1 · Choose a year and a study board</h3>
+          <p class="small muted">Study boards change over the years; the list shows the ones of the chosen year.</p>
+          <form class="controls" id="fetch-form" autocomplete="off">
+            <label class="control"><span>Year</span><select id="volume" required><option value="">Loading…</option></select></label>
+            <label class="control grow"><span>Study board</span><select id="board" required disabled><option value="">Choose a year first</option></select></label>
+            <label class="check small"><input type="checkbox" id="refresh"> Download pages again even if saved earlier</label>
+            <button type="submit" class="primary" id="fetch-btn" disabled>Fetch courses</button>
+          </form>
+        </li>
+        <li id="progress-step" hidden>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-bar"><div></div></div>
+          <p class="small" id="progress-text"></p>
+        </li>
+        <li id="select-step" hidden>
+          <h3>2 · Choose what to keep</h3>
+          <p class="small" id="found"></p>
+          <div class="pick-cols">
+            <fieldset id="programmes-box">
+              <legend>Programmes <span class="muted">(none ticked = all)</span></legend>
+              <div id="programmes" class="pick"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Academic disciplines <span class="muted">(none ticked = all)</span></legend>
+              <div id="disciplines" class="pick"></div>
+            </fieldset>
+          </div>
+          <form class="controls" id="save-form" autocomplete="off">
+            <label class="control grow"><span>Catalogue name</span><input type="text" id="name" maxlength="120" required></label>
+            <label class="check small"><input type="checkbox" id="follow" checked> Also add courses named in the prerequisites</label>
+            <button type="submit" class="primary" id="save-btn">Save catalogue</button>
+          </form>
+          <p class="small muted" id="name-note"></p>
+          <p class="small" id="selected-count"></p>
+        </li>
+        <li id="done-step" hidden>
+          <p class="done" id="done-text"></p>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="page-footer">
+      Pages are downloaded politely (one every 1.5 seconds) and kept in <code>data/raw/</code>, so saving
+      or changing a catalogue later does not download them again. To publish, commit the changes in
+      <code>data/catalogues/</code> and <code>app/catalogues/</code>, and copy <code>app/catalogues/</code> to your site.
+    </footer>
+  </div>
+  <script src="data.js"></script>
+</body>
+</html>

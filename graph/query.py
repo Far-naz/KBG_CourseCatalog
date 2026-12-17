@@ -5,6 +5,8 @@
     python -m graph.query "regression" --evidence
     python -m graph.query --course KAN-CEADO1004U
     python -m graph.query --list
+    python -m graph.query "time series" --catalogue <id>   # another catalogue
+    python -m graph.query --catalogues                      # list catalogue ids
 
 A query for a concept also covers its narrower concepts, e.g.
 "inferential statistics" includes hypothesis testing, estimation and
@@ -26,7 +28,22 @@ from pathlib import Path
 import networkx as nx
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-GRAPH_FILE = REPO_ROOT / "data" / "processed" / "graph.json"
+CATALOGUE_DIR = REPO_ROOT / "data" / "catalogues"
+DEFAULT_CATALOGUE = "msc-in-economics-and-finance-2026-2027"
+
+
+def catalogue_ids() -> list[str]:
+    return sorted(p.parent.name for p in CATALOGUE_DIR.glob("*/graph.json"))
+
+
+def graph_file(catalogue: str | None) -> Path:
+    ids = catalogue_ids()
+    cid = catalogue or (DEFAULT_CATALOGUE if DEFAULT_CATALOGUE in ids else (ids[-1] if ids else ""))
+    path = CATALOGUE_DIR / cid / "graph.json"
+    if not cid or not path.exists():
+        raise SystemExit(f"No graph for catalogue {cid!r}. Known: {', '.join(ids) or 'none'}. "
+                         "Run `python -m graph.build_graph` first.")
+    return path
 ROLES = ("TEACHES", "APPLIES", "REQUIRES")
 ROLE_TEXT = {
     "TEACHES": "teaches",
@@ -35,9 +52,12 @@ ROLE_TEXT = {
 }
 
 
-def load_graph(path: Path = GRAPH_FILE) -> nx.MultiDiGraph:
+def load_graph(path: Path) -> nx.MultiDiGraph:
     data = json.loads(path.read_text(encoding="utf-8"))
-    return nx.node_link_graph(data, directed=True, multigraph=True, edges="links")
+    try:  # networkx >= 3.4 takes `edges`; older versions always use "links"
+        return nx.node_link_graph(data, directed=True, multigraph=True, edges="links")
+    except TypeError:
+        return nx.node_link_graph(data, directed=True, multigraph=True)
 
 
 def concept_nodes(g):
@@ -226,10 +246,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--evidence", action="store_true", help="Show the sentences behind each link")
     ap.add_argument("--direct", action="store_true",
                     help="Only courses that mention the concept, not those using methods built on it")
-    ap.add_argument("--graph", type=Path, default=GRAPH_FILE)
+    ap.add_argument("--catalogue", help=f"Catalogue id (default: {DEFAULT_CATALOGUE})")
+    ap.add_argument("--catalogues", action="store_true", help="List the catalogue ids")
     args = ap.parse_args(argv)
 
-    g = load_graph(args.graph)
+    if args.catalogues:
+        print("\n".join(catalogue_ids()))
+        return 0
+    g = load_graph(graph_file(args.catalogue))
     if args.list:
         print_list(g)
     elif args.course:

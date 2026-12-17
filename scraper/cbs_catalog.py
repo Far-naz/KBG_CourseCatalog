@@ -11,8 +11,13 @@ Usage examples (run from the repository root):
     # Re-parse already downloaded pages without hitting the site
     python -m scraper.cbs_catalog --programme "KAN¤MScECFI" --offline
 
-Raw HTML is cached in data/raw/<volume>/<code>.html; parsed records are
-written as JSON to data/processed/.
+Raw HTML is cached in data/raw/<volume>/<code>.html; this command writes
+parsed records as JSON to data/processed/ (catalogues use data/catalogues/).
+
+The search above only covers the current volume. For any volume, including
+archived ones back to 2010/2011, use the study-board listings
+(list_volumes, list_study_boards, board_courses, fetch_courses); the
+catalogue tool in scraper/catalogues.py and the data app build on them.
 """
 
 from __future__ import annotations
@@ -35,8 +40,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
 PROCESSED_DIR = REPO_ROOT / "data" / "processed"
 
-# Course codes look like BA-BHAAI1108U or KAN-CEADO1004U.
-COURSE_CODE_RE = re.compile(r"\b(?:BA|KAN|DIP|EK|MA|PHD)-[A-Z]{3,8}\d{4}U\b")
+# Course codes look like BA-BHAAI1108U or KAN-CEADO1004U; older volumes also
+# use forms such as KAN-COEC10090G.
+COURSE_CODE_RE = re.compile(r"\b(?:BA|KAN|DIP|EK|MA|PHD|HD)-[A-Z]{3,8}\d{4,5}[A-Z]\b")
+COURSE_LINK_RE = re.compile(r'href="/?(\d{4}-\d{4})/([A-Z]+-[A-Z0-9]+)\.aspx')
+VOLUME_RE = re.compile(r"^\d{4}/\d{4}$")
+STUDY_BOARD_RE = re.compile(r"^[A-Za-z0-9ÆØÅæøå_-]{1,20}$")
 FOLLOW_LINK_RE = re.compile(r"FollowLink\(event,\s*'([^']+)'\)")
 # "Marta Boczon - Department of Economics (ECON)"
 COORDINATOR_RE = re.compile(r"^(?P<name>.+?)\s+-\s+(?P<dept>.+?)(?:\s*\((?P<abbr>[^)]+)\))?$")
@@ -99,6 +108,70 @@ class Client:
                 print(f"  retry {attempt} for {url}: {exc}", file=sys.stderr)
                 time.sleep(2 ** attempt)
         raise RuntimeError("unreachable")
+
+
+def volume_dir(volume: str) -> str:
+    """'2025/2026' -> '2025-2026', the form used in course URLs and data/raw."""
+    return volume.replace("/", "-")
+
+
+def current_volume(client: Client) -> str:
+    """The volume the live catalogue shows, e.g. '2026/2027'."""
+    soup = BeautifulSoup(client.get(f"{BASE_URL}/search.aspx?lang=en-GB"), "html.parser")
+    field_ = soup.find("input", attrs={"name": re.compile(r"Volume$")})
+    value = (field_.get("value") if field_ else "") or ""
+    if not VOLUME_RE.match(value):
+        raise RuntimeError("Could not read the current volume from the CBS catalogue")
+    return value
+
+
+def list_volumes(client: Client) -> list[str]:
+    """All volumes, newest first: the current one plus the archive."""
+    html = client.get(f"{BASE_URL}/ArchivedVolumes.aspx?lang=en-GB")
+    archived = set(re.findall(r"ArchiveIndex\.aspx\?volume=(\d{4}/\d{4})", html))
+    return sorted(archived | {current_volume(client)}, reverse=True)
+
+
+def list_study_boards(client: Client, volume: str) -> list[dict]:
+    """Study boards of a volume as [{'code', 'name'}]. Boards change over the years."""
+    if not VOLUME_RE.match(volume):
+        raise ValueError(f"Not a volume: {volume!r}")
+    soup = BeautifulSoup(client.get(f"{BASE_URL}/ArchiveIndex.aspx?volume={volume}&lang=en-GB"), "html.parser")
+    boards, seen = [], set()
+    for a in soup.find_all("a", href=True):
+        m = re.search(r"StudyBoard=([^&]+)&volume=", a["href"])
+        name = clean(a.get_text(" "))
+        if m and name and m.group(1) not in seen:
+            seen.add(m.group(1))
+            boards.append({"code": m.group(1), "name": name})
+    return boards
+
+
+def board_courses(client: Client, volume: str, board: str) -> list[tuple[str, str]]:
+    """(volume_dir, code) pairs for every course a study board lists in a volume."""
+    if not VOLUME_RE.match(volume) or not STUDY_BOARD_RE.match(board):
+        raise ValueError("Invalid volume or study board")
+    html = client.get(f"{BASE_URL}/ArchiveByStudyboard.aspx?StudyBoard={quote(board)}&volume={volume}&lang=en-GB")
+    out = []
+    for pair in COURSE_LINK_RE.findall(html):
+        if pair not in out:
+            out.append(pair)
+    return out
+
+
+def fetch_courses(client: Client | None, pairs: list[tuple[str, str]], lang: str = "en-GB",
+                  refresh: bool = False, progress=None) -> list[Course]:
+    """Download (or read from the cache) and parse each course page.
+    progress(done, total, code, title) is called after each page."""
+    courses = []
+    for i, (vol, code) in enumerate(pairs, 1):
+        html = fetch_course_html(client, vol, code, lang, refresh)
+        course = parse_course(html, code, vol, course_url(vol, code, lang)) if html else None
+        if course and course.title:
+            courses.append(course)
+        if progress:
+            progress(i, len(pairs), code, course.title if course else "")
+    return courses
 
 
 def search_url(programme: str | None = None, keyword: str | None = None,
@@ -210,7 +283,7 @@ def parse_course(html: str, code: str, volume: str, url: str) -> Course:
     course.prerequisite_codes = sorted(set(COURSE_CODE_RE.findall(course.prerequisites)) - {code})
     content_label = next((k for k in cells if k.startswith("Course content")), None)
     course.content = text(content_label) if content_label else ""
-    course.teaching_methods = text("Description of the teaching methods")
+    course.teaching_methods = text("Description of the teaching methods") or text("Teaching methods")
     course.literature = _list_items(cells.get("Expected literature"))
     lu = soup.find(id="lastUpdated")
     if lu:

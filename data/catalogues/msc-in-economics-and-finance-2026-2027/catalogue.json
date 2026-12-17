@@ -1,0 +1,22 @@
+{
+  "id": "msc-in-economics-and-finance-2026-2027",
+  "name": "MSc in Economics and Finance 2026/2027",
+  "volume": "2026/2027",
+  "study_board": {
+    "code": "KAN-FOEM",
+    "name": "Study Board for Finance, Economics & Mathematics"
+  },
+  "programmes": [
+    "MSc in Economics and Finance"
+  ],
+  "disciplines": [],
+  "follow_prereqs": true,
+  "fetched_at": "2026-12-16T10:50:00Z",
+  "course_count": 31,
+  "prerequisite_count": 4,
+  "programmes_listed": true,
+  "tracks": {
+    "KAN-CEAD": "Advanced Economics and Finance",
+    "KAN-CEAP": "Applied Economics and Finance"
+  }
+}

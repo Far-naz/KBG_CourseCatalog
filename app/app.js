@@ -1,42 +1,91 @@
-/* Course concept board: every course of the programme in columns by when you
-   take it (prerequisites, core 1st semester, core 2nd semester, thesis,
-   electives at any time). Searching a concept highlights the courses that
-   teach, apply or require it, and those that use it indirectly; the rest stay
-   on the board in grey. Data: window.KBG_DATA from graph-data.js (written by
-   graph/build_graph.py). Same rules as graph/query.py. */
+/* Course concept board: every course of a catalogue in columns by when you
+   take it (prerequisites, core courses by semester, thesis, electives at any
+   time). Searching a concept highlights the courses that teach, apply or
+   require it, and those that use it indirectly; the rest stay on the board in
+   grey. Data: catalogues/index.js lists the catalogues; catalogues/<id>.js
+   holds one (both written by graph/build_graph.py). Same rules as graph/query.py. */
 (function () {
   "use strict";
 
-  const D = window.KBG_DATA;
   const ROLES = ["TEACHES", "APPLIES", "REQUIRES"];
   const ROLE_TEXT = { TEACHES: "Teaches", APPLIES: "Applies", REQUIRES: "Requires", INDIRECT: "Indirect" };
   const GROUP_ORDER = ["statistics", "econometrics", "data science", "programming", "mathematics",
                        "economics", "finance", "research"];
-  const TRACKS = ["Advanced Economics and Finance", "Applied Economics and Finance"];
-  const TRACK_SHORT = { "Advanced Economics and Finance": "Advanced", "Applied Economics and Finance": "Applied" };
   const DEFAULT_CONCEPT = "inferential_statistics";
   const SUGGESTIONS = ["inferential_statistics", "time_series", "machine_learning", "corporate_finance",
                        "r_language", "game_theory"];
+  // stage numbers written by graph/build_graph.py
+  const PREREQ_STAGES = [0, 9], ELECTIVE = 50, THESIS = 100, CORE_NO_SEMESTER = 60;
+  const CATALOGUES = window.KBG_CATALOGUES || [];
 
-  // ------------------------------------------------------------------ indexes
-  const conceptById = new Map(D.concepts.map(c => [c.id, c]));
-  const courseByCode = new Map(D.courses.map(c => [c.code, c]));
-  const children = new Map(), users = new Map();
-  for (const c of D.concepts) {
-    for (const p of c.broader) { if (!children.has(p)) children.set(p, []); children.get(p).push(c.id); }
-    for (const p of c.builds_on) { if (!users.has(p)) users.set(p, []); users.get(p).push(c.id); }
+  // ------------------------------------------------------------------ catalogue state
+  let D = null, catalogueId = null;
+  let conceptById, courseByCode, children, users, linksByConcept, linksByCourse, leadsTo, names;
+  let TRACKS = [], TRACK_SHORT = {}, COLUMNS = [];
+
+  function useCatalogue(id, data) {
+    catalogueId = id; D = data;
+    conceptById = new Map(D.concepts.map(c => [c.id, c]));
+    courseByCode = new Map(D.courses.map(c => [c.code, c]));
+    children = new Map(); users = new Map();
+    for (const c of D.concepts) {
+      for (const p of c.broader) { if (!children.has(p)) children.set(p, []); children.get(p).push(c.id); }
+      for (const p of c.builds_on) { if (!users.has(p)) users.set(p, []); users.get(p).push(c.id); }
+    }
+    linksByConcept = new Map(); linksByCourse = new Map();
+    for (const l of D.links) {
+      if (!linksByConcept.has(l.concept)) linksByConcept.set(l.concept, []);
+      linksByConcept.get(l.concept).push(l);
+      if (!linksByCourse.has(l.course)) linksByCourse.set(l.course, []);
+      linksByCourse.get(l.course).push(l);
+    }
+    leadsTo = new Map();
+    for (const c of D.courses) for (const p of c.prerequisites) {
+      if (!leadsTo.has(p)) leadsTo.set(p, []);
+      leadsTo.get(p).push(c.code);
+    }
+    names = new Map();
+    for (const c of D.concepts) {
+      names.set(c.label.toLowerCase(), c.id);
+      names.set(c.id.replace(/_/g, " "), c.id);
+      for (const a of c.aliases) if (!names.has(a.toLowerCase())) names.set(a.toLowerCase(), c.id);
+    }
+    // Tracks: short names drop the words all track names share
+    // ("Advanced Economics and Finance" -> "Advanced").
+    TRACKS = D.tracks || [];
+    TRACK_SHORT = {};
+    const words = TRACKS.map(t => t.split(" "));
+    let common = 0;
+    while (TRACKS.length > 1 && words.every(w => w.length - common > 1 &&
+           w[w.length - 1 - common] === words[0][words[0].length - 1 - common])) common++;
+    for (const [i, t] of TRACKS.entries()) TRACK_SHORT[t] = common ? words[i].slice(0, words[i].length - common).join(" ") : t;
+
+    // Columns, in the order a student meets them. Only core courses have a
+    // fixed semester; electives can be taken at different points.
+    const stages = new Set(D.courses.map(c => c.stage));
+    COLUMNS = [];
+    if (PREREQ_STAGES.some(s => stages.has(s)))
+      COLUMNS.push({ key: "prereq", name: "Prerequisites", sub: "Bachelor or other programme", match: c => PREREQ_STAGES.includes(c.stage) });
+    for (const s of [...stages].filter(s => s >= 1 && s <= 8).sort((a, b) => a - b))
+      COLUMNS.push({ key: "s" + s, name: stageLabel(s), sub: "Core courses", core: true, match: c => c.stage === s });
+    if (stages.has(CORE_NO_SEMESTER))
+      COLUMNS.push({ key: "core", name: "Core courses", sub: "Semester not stated", core: true, match: c => c.stage === CORE_NO_SEMESTER });
+    if (stages.has(THESIS))
+      COLUMNS.push({ key: "thesis", name: "Thesis", sub: "Core", core: true, match: c => c.stage === THESIS });
+    if (stages.has(ELECTIVE))
+      COLUMNS.push({ key: "elective", name: "Electives", sub: "Any semester", match: c => c.stage === ELECTIVE });
   }
-  const linksByConcept = new Map(), linksByCourse = new Map();
-  for (const l of D.links) {
-    if (!linksByConcept.has(l.concept)) linksByConcept.set(l.concept, []);
-    linksByConcept.get(l.concept).push(l);
-    if (!linksByCourse.has(l.course)) linksByCourse.set(l.course, []);
-    linksByCourse.get(l.course).push(l);
-  }
-  const leadsTo = new Map();
-  for (const c of D.courses) for (const p of c.prerequisites) {
-    if (!leadsTo.has(p)) leadsTo.set(p, []);
-    leadsTo.get(p).push(c.code);
+
+  function loadCatalogue(id) {
+    const ready = () => window.KBG_CATALOGUE_DATA && window.KBG_CATALOGUE_DATA[id];
+    if (ready()) return Promise.resolve(ready());
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "catalogues/" + encodeURIComponent(id) + ".js";
+      s.onload = () => (ready() ? resolve(ready()) : reject(new Error("Empty catalogue file")));
+      s.onerror = () => reject(new Error("Could not load catalogues/" + id + ".js"));
+      document.head.append(s);
+    });
   }
 
   // ------------------------------------------------------------------ helpers
@@ -57,19 +106,9 @@
   }
   const label = id => conceptById.get(id).label;
   const stageLabel = s => D.stages[String(s)] || "";
-  const isMandatory = c => c.type.startsWith("Mandatory");
-  const isCore = c => isMandatory(c) && [1, 2, 4].includes(c.stage) && TRACKS.includes(c.track);
-  const trackShort = c => TRACK_SHORT[c.track] || "";
+  const isMandatory = c => /^(Mandatory|Obligatorisk)/.test(c.type || "");
+  const isCore = c => c.stage === THESIS || c.stage === CORE_NO_SEMESTER || (c.stage >= 1 && c.stage <= 8);
 
-  // Board columns, in the order a student meets them. Only core courses have
-  // a fixed semester; electives can be taken at different points.
-  const COLUMNS = [
-    { key: "prereq", name: "Prerequisites", sub: "Bachelor or other programme", match: c => c.stage === 0 || c.stage === 9 },
-    { key: "s1", name: "1st semester", sub: "Core courses", core: true, match: c => isCore(c) && c.stage === 1 },
-    { key: "s2", name: "2nd semester", sub: "Core courses", core: true, match: c => isCore(c) && c.stage === 2 },
-    { key: "thesis", name: "Thesis", sub: "Core", core: true, match: c => isCore(c) && c.stage === 4 },
-    { key: "elective", name: "Electives", sub: "Any semester", match: c => !isCore(c) && c.stage !== 0 && c.stage !== 9 },
-  ];
 
   function narrower(id) {
     const out = [id], stack = [id];
@@ -139,12 +178,7 @@
   }
 
   // ------------------------------------------------------------------ search
-  const names = new Map();
-  for (const c of D.concepts) {
-    names.set(c.label.toLowerCase(), c.id);
-    names.set(c.id.replace(/_/g, " "), c.id);
-    for (const a of c.aliases) if (!names.has(a.toLowerCase())) names.set(a.toLowerCase(), c.id);
-  }
+
   function resolve(q) {
     q = q.trim().toLowerCase();
     if (!q) return null;
@@ -162,6 +196,7 @@
 
   function writeHash() {
     const p = new URLSearchParams();
+    p.set("cat", catalogueId);
     p.set("concept", state.concept || "none");   // "none" keeps a cleared board cleared on reload
     if (state.panel === "course" && state.course) p.set("course", state.course);
     if (state.panel === "browse") p.set("view", "browse");
@@ -175,18 +210,59 @@
     if (location.hash !== h) history.replaceState(null, "", h);
   }
 
-  function readHash() {
+  async function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    $("track").value = p.get("track") || "";
-    $("dept").value = p.get("dept") || "";
+    const wanted = CATALOGUES.some(c => c.id === p.get("cat")) ? p.get("cat") : (catalogueId || CATALOGUES[0].id);
+    if (wanted !== catalogueId) await switchCatalogue(wanted, false);
+    const t = p.get("track");
+    const match = t ? [...$("track").options].find(o => o.value && o.value.startsWith(t)) : null;
+    $("track").value = match ? match.value : "";
+    $("dept").value = [...$("dept").options].some(o => o.value === p.get("dept")) ? p.get("dept") : "";
     $("indirect").checked = p.get("indirect") !== "0";
-    $("by-track").checked = p.get("bytrack") === "1";
+    $("by-track").checked = p.get("bytrack") === "1" && TRACKS.length > 1;
     $("hide-unrelated").checked = p.get("hide") === "1";
-    const concept = conceptById.has(p.get("concept")) ? p.get("concept") : (location.hash ? null : DEFAULT_CONCEPT);
-    state.concept = concept;
+    const fallback = location.hash ? null : (courseCount(DEFAULT_CONCEPT) ? DEFAULT_CONCEPT : null);
+    state.concept = conceptById.has(p.get("concept")) ? p.get("concept") : fallback;
     state.course = courseByCode.has(p.get("course")) ? p.get("course") : null;
     state.panel = state.course ? "course" : p.get("view") === "browse" ? "browse" : null;
     render();
+  }
+
+  /** Load a catalogue and refill the controls that depend on it. */
+  async function switchCatalogue(id, rerender = true) {
+    let data;
+    try {
+      data = await loadCatalogue(id);
+    } catch (e) {
+      $("board").textContent = e.message;
+      return;
+    }
+    useCatalogue(id, data);
+    $("catalogue").value = id;
+    const cat = D.catalogue || {};
+    const inScope = D.courses.filter(c => c.in_scope !== false).length;
+    $("scope").textContent = `${cat.name || id} · ${cat.study_board ? cat.study_board.name : ""} · ` +
+      `${inScope} courses` + (D.courses.length > inScope ? ` (+${D.courses.length - inScope} prerequisite courses)` : "") +
+      ` · ${D.concepts.length} concepts`;
+    const dl = $("concept-list");
+    dl.replaceChildren();
+    for (const c of [...D.concepts].sort((a, b) => a.label.localeCompare(b.label))) {
+      if (courseCount(c.id)) dl.append(el("option", { value: c.label }));
+    }
+    const dept = $("dept"), oldDept = dept.value;
+    dept.replaceChildren(el("option", { value: "", text: "All departments" }));
+    for (const d of [...new Set(D.courses.flatMap(c => c.departments))].sort()) dept.append(el("option", { value: d, text: d }));
+    dept.value = [...dept.options].some(o => o.value === oldDept) ? oldDept : "";
+    const track = $("track");
+    track.replaceChildren(el("option", { value: "", text: "All tracks" }));
+    for (const t of TRACKS) track.append(el("option", { value: t, text: t }));
+    $("track-control").hidden = TRACKS.length < 2;
+    $("by-track-control").hidden = TRACKS.length < 2;
+    if (TRACKS.length < 2) $("by-track").checked = false;
+    state.course = null;
+    if (state.panel === "course") state.panel = null;
+    if (state.concept && !conceptById.has(state.concept)) state.concept = null;
+    if (rerender) render();
   }
 
   // ------------------------------------------------------------------ rendering
@@ -262,7 +338,9 @@
     // to both tracks) and prerequisite courses have no track and stay.
     const tracks = TRACKS.filter(t => !f.track || t.startsWith(f.track));
     const inTrack = c => !f.track || !c.track || c.track.startsWith(f.track);
-    const rows = byTrack ? tracks.length : 1;
+    const rows = byTrack ? Math.max(tracks.length, 1) : 1;
+    board.style.gridTemplateColumns = `repeat(${COLUMNS.length}, minmax(210px, 1fr))`;
+    board.style.gridTemplateRows = `auto ${"auto ".repeat(Math.max(rows - 1, 0))}1fr`;
 
     COLUMNS.forEach((col, ci) => {
       const courses = D.courses.filter(c => col.match(c) && inTrack(c));
@@ -278,7 +356,7 @@
         tracks.forEach((track, ri) => {
           const mine = sortCards(cards.filter(x => courseByCode.get(x.dataset.code).track === track));
           board.append(el("div", { class: "cell", style: `grid-column:${ci + 1};grid-row:${ri + 2}` },
-            el("div", { class: "track-label", text: TRACK_SHORT[track] + " track" }),
+            el("div", { class: "track-label", text: (TRACK_SHORT[track] || track) + (TRACK_SHORT[track] !== track ? " track" : "") }),
             el("ul", { class: "cell" }, mine),
             mine.length ? null : el("div", { class: "empty-cell", text: "No courses" })));
         });
@@ -396,13 +474,10 @@
   }
 
   function init() {
-    $("scope").textContent = `${D.scope.programme} · ${D.scope.volume} course catalogue · ${D.courses.length} courses, ${D.concepts.length} concepts`;
-    const dl = $("concept-list");
-    for (const c of [...D.concepts].sort((a, b) => a.label.localeCompare(b.label))) {
-      if (courseCount(c.id)) dl.append(el("option", { value: c.label }));
-    }
-    const depts = [...new Set(D.courses.flatMap(c => c.departments))].sort();
-    for (const d of depts) $("dept").append(el("option", { value: d, text: d }));
+    const sel = $("catalogue");
+    for (const c of CATALOGUES) sel.append(el("option", { value: c.id, text: c.name }));
+    $("catalogue-control").hidden = CATALOGUES.length < 2;
+    sel.addEventListener("change", () => switchCatalogue(sel.value));
 
     const run = () => {
       const q = $("search").value;
@@ -420,9 +495,9 @@
     readHash();
   }
 
-  if (!D) {
+  if (!CATALOGUES.length) {
     document.getElementById("board").textContent =
-      "Missing data: run `python -m graph.build_graph` to create app/graph-data.js.";
+      "No catalogues yet: add one with the data app (python -m app.server) or run `python -m graph.build_graph`.";
     return;
   }
   init();

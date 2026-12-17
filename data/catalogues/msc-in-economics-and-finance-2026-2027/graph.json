@@ -1100,6 +1100,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1144,6 +1145,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "FI"
    ],
@@ -1178,6 +1180,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "FI"
    ],
@@ -1201,6 +1204,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1232,6 +1236,7 @@
    "stage": 0,
    "stage_label": "Bachelor (prerequisite)",
    "track": "",
+   "in_scope": false,
    "departments": [
     "ECON"
    ],
@@ -1259,6 +1264,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1283,6 +1289,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "FI"
    ],
@@ -1306,6 +1313,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1329,6 +1337,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1349,9 +1358,10 @@
    "course_type": "Mandatory",
    "level": "Full Degree Master",
    "start_time": "Autumn, Spring",
-   "stage": 4,
+   "stage": 100,
    "stage_label": "Thesis",
    "track": "Advanced Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON",
     "FI"
@@ -1375,9 +1385,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1405,9 +1416,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1431,9 +1443,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "FI"
    ],
@@ -1457,6 +1470,7 @@
    "stage": 9,
    "stage_label": "Other programme (prerequisite)",
    "track": "",
+   "in_scope": false,
    "departments": [
     "FI"
    ],
@@ -1480,6 +1494,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "FI"
    ],
@@ -1515,6 +1530,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1538,6 +1554,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "FI"
    ],
@@ -1562,6 +1579,7 @@
    "stage": 1,
    "stage_label": "1st semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1589,6 +1607,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "AA"
    ],
@@ -1626,6 +1645,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1655,6 +1675,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1678,6 +1699,7 @@
    "stage": 2,
    "stage_label": "2nd semester",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1698,9 +1720,10 @@
    "course_type": "Mandatory",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 4,
+   "stage": 100,
    "stage_label": "Thesis",
    "track": "Applied Economics and Finance",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1729,9 +1752,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1751,9 +1775,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1774,9 +1799,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "First Quarter",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1798,9 +1824,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1825,6 +1852,7 @@
    "stage": 0,
    "stage_label": "Bachelor (prerequisite)",
    "track": "",
+   "in_scope": false,
    "departments": [
     "ECON"
    ],
@@ -1847,6 +1875,7 @@
    "stage": 9,
    "stage_label": "Other programme (prerequisite)",
    "track": "",
+   "in_scope": false,
    "departments": [
     "FI"
    ],
@@ -1870,9 +1899,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1895,9 +1925,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1921,9 +1952,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1951,9 +1983,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],
@@ -1979,9 +2012,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "SI"
    ],
@@ -2013,9 +2047,10 @@
    "course_type": "Elective",
    "level": "Full Degree Master",
    "start_time": "Autumn",
-   "stage": 3,
+   "stage": 50,
    "stage_label": "Electives (any semester)",
    "track": "",
+   "in_scope": true,
    "departments": [
     "ECON"
    ],

@@ -38,7 +38,8 @@
     "content": "This course establishes a foundational understanding of game theory and information economics, providing the theoretical tools essential for advanced studies in microeconomics, business economics, and financial economics. The course consists of two parts: The first part focuses on the core concepts of game theory. Topics include static games, dynamic games (such as repeated games), and Bayesian games, along with some advanced concepts and refinements. The aim is to understand strategic decision-making, where outcomes depend on the choices of multiple interacting individuals or entities. The second part introduces the basic ideas of contract theory. We analyze contracts where one party has hidden information (adverse selection) or can take hidden actions (moral hazard). In addition, we will cover key aspects of more general mechanism design and discuss incomplete contracts. The aim of this part is to get a good understanding of the basic trade-offs involved, e.g. motivation versus risk sharing, and the basic mechanisms (such as information collection, menu of contracts, signalling etc). The aim is also to train the students to actually make optimal contracts and related mechanisms in simple settings by formulation and solving the associated mathematical programmes.",
     "teaching_methods": "Lectures, exercises and continuous feedback.",
     "literature": [],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO1002U",
@@ -80,7 +81,8 @@
     "content": "Asset pricing theory is the subject of uncertain cash flow valuation in terms of risk adjustments. Empirical work typically infers these risk adjustments, imbedded in low average prices, from high average returns. For example, the equity risk premium inferred from time-series evidence on returns suggests an adjustment that is an order of magnitude too large to be rationalised by neoclassical theory. Return anomalies are also pervasive in the cross-section of assets as evidenced by a vast literature that rejects the Capital Asset Pricing Model in favour of a multiple priced risk factors. This course provides a first principles account of discrete time asset pricing theory. The course begins by discussing how to represent investor preferences. The utility function representation of preferences is then applied to a host of optimal portfolio choice problems in a single period setting. The stochastic discount factor approach to asset pricing is introduced. We then turn to dynamic models of asset pricing where we discuss classic asset pricing anomalies in the context of consumption based models. We introduce some well studied solutions to these anomalies including the introduction of Epstein-Zin preferences, ambiguity aversion and habit formation. Finally, we discuss production based models and talk about intertemporal risk. The syllabus is both exciting and extensive covering: • Choice Under Uncertainty, Utility Functions, and Risk Aversion • Static Portfolio Choice • The Capital Asset Pricing Model and Multi-Factor Models • The Stochastic Discount Factor, State Pricing and Risk Neutral Probabilities • Present Value Relations • Consumption Based Models • Production Based Models • Intertemporal Risk",
     "teaching_methods": "The course is taught using blended learning: • pre-recorded lectures • on-campus classes with quizzes and exercises • online discussion forum",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO1003U",
@@ -121,7 +123,8 @@
     "content": "The first part of the course introduces students to corporate finance. The second part of the course provides students with a research-based knowledge and understanding of core topics in corporate finance focusing on the implications of asymmetric information and agency conflicts. The course covers corporate valuation, capital structure, payout policy, and corporate governance. It is a fundamental finance course and complements the course on asset pricing theory.",
     "teaching_methods": "The format of the course is based on the following elements: • Class lectures • Possibility of student presentations of relevant journal articles • Case analysis which is participation oriented • Class and home exercises",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO1004U",
@@ -172,7 +175,8 @@
       "Wooldridge, J. (2020), \"Introductory Econometrics\", 7th edition, Cengage, ISBN10: 1-337-55886-9",
       "Jeffrey Wooldridge (2010), \"Econometric Analysis of Cross Section and Panel Data\", 2nd ed, MIT Press"
     ],
-    "last_updated": "02-06-2026"
+    "last_updated": "02-06-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO2001U",
@@ -214,7 +218,8 @@
     "content": "The purpose of this course is to progress on some topics from the undergraduate teaching of Microeconomics and /or Industrial Organization (e.g. oligopoly coordination or vertical restraints) and to cover some additional topics (for example the economics of networks and two-sided markets, mergers, as well as R&D and innovation). The course will also cover the new empirical industrial economics that analyses real market behaviour on the basis of IO theory. It is assumed that students are familiar with Intermediate Microeconomics.",
     "teaching_methods": "• Class lectures • Student presentations of relevant journal articles • Class and home exercises",
     "literature": [],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO2002U",
@@ -256,7 +261,8 @@
     "content": "The purpose of this course is to give students a thorough understanding of derivatives, models for pricing derivatives, and to understand their role in financial risk management. We cover the Black-Scholes-Merton option pricing model and some alternatives. We give an overview of fixed income securities and discuss bond pricing, the term structure of interest rates and term structure derivatives. Credit risk and credit derivatives are also covered, as is Value-at-Risk (VaR) and related risk measures. The course will present numerical techniques frequently applied in derivatives pricing problems. The course is a fundamental quantitative finance course with wide applications in advanced financial institutions. It builds heavily on the first semester course in Asset Pricing Theory and to some extent on Corporate Finance.",
     "teaching_methods": "The format of the course is based on the following elements: • Online lectures devoted to the fundamental theoretical issues • Class lectures providing a summary of the online lectures • Class exercises • One written assignment made in groups.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO2003U",
@@ -300,7 +306,8 @@
       "David Romer (2012) Advanced Macroeconomics, McGraw-Hill Irwin. ISBN 978-0-073-51137-5",
       "Further readings and journal articles will be posted on Learn."
     ],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO2004U",
@@ -345,7 +352,8 @@
     "content": "The aim of the course is to provide the students with an understanding of models and estimation methods within the field of time series econometrics. The course will provide both a theoretical and an applied (hands on) angle on the topic. Practical aspects will be discussed and statistical properties will be proved. Linear, nonlinear, conditional heteroskedasticity, and multivariate models will be considered. Applications in finance and macroeconomics will be discussed. The course builds on a standard introductory course in econometrics. Knowledge of fundamental concepts of mathematics and statistics is required. The students need to be familiar with matrix notation.",
     "teaching_methods": "Lectures and computer based exercise classes. Please bring a laptop to all classes and labs.",
     "literature": [],
-    "last_updated": "27-11-2026"
+    "last_updated": "27-11-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADO4001U",
@@ -395,7 +403,8 @@
     "content": "The master’s thesis serves as a test of the student’s ability to engage in in-depth study and independently describe, analyze, and process a complex issue within economics and finance at the master’s level. The thesis is supervised by a faculty member. The master’s thesis has focus on analyzing an academic question within economics and finance (i.e., to get a deeper understanding of a phenomenon/problem/object studied – or to get an answer to the `why’ question, i.e., it is more governed by `curiosity’) .",
     "teaching_methods": "Supervision",
     "literature": [],
-    "last_updated": "20-11-2026"
+    "last_updated": "20-11-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADV2401U",
@@ -439,7 +448,8 @@
     "content": "In the current environment where data abounds of different complexity, it is crucial to extract and represent knowledge from business and economics data. In Data Driven Decision Making, rational business decisions are made after harnessing different sources of data. Typical examples are credit scoring, bankruptcy prediction, fraud detection, customer loyalty, recommender systems, and revenue management. Building on theories of Supervised and Unsupervised Learning, and Dimensionality Reduction, this course will delve into the different types of methodologies for harnessing data and representing the knowledge acquired. You will be exposed to the mathematical optimization models behind these methodologies, the advantages that this mathematical modelling bring, and the numerical solution approaches typically implemented. This course will present the latest research in terms of novel requirements imposed to Machine Learning models, such as explainability and fairness. The course uses computer software to illustrate how to apply the methodologies introduced. The course’s development of personal competences: During the course, and through a hands-on approach supported by Supervised and Unsupervised Learning theory, students will develop quantitative as well as mathematical modelling skills needed for Data Driven Decision Making. In addition, students will learn to appreciate the importance of using the right visualization tool to report final results.",
     "teaching_methods": "Lectures, Demos, Computer Workshops",
     "literature": [],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADV2402U",
@@ -485,7 +495,8 @@
     "content": "Traditional economic theories assume that people's decisions are solely guided by self-interest and full rationality. Do these assumptions accurately describe how people and markets function in the real world? Or do we need to expand our economic toolbox to accommodate for other preferences and psychological factors that influence decisions? This course will study and compare classical and behavioral economics theories and review the available evidence in favor and against each approach. The course will provide students with the necessary tools to understand many and important current policy issues such as public policy and behavioral responses to climate change, socially responsible behaviors, health-related behaviors, investment decisions, as well as managerial decisions and incentive structures within organizations, among others. The goal is not only to enable students to become consumers of the literature on behavioral and experimental economics, but also active contributors of original and testable ideas to improve the activities, processes, and organizational architecture of their future workplaces, whether those might be for-profit firms, non-profit organizations, or public institutions. This course describes how individuals and other decision units (eg, firms) make economic and financial decisions, and how those decisions might deviate from those predicted by traditional economic theory. Students will explore the existence of non-monetary preferences, psychological biases, and decision heuristics in individual and group decision-making that influence economic behavior. Through concrete and life-relevant studies, we will see how we can use Economics to relax the traditional assumptions that economic agents are selfish, rational and have unlimited cognitive abilities. We will see that people are (also) motivated by altruism, social norms, fairness, social image, and self-esteem. We will see that people often fall prey to time and risk inconsistencies (eg procrastination, impatience, present bias, naivete about their own inconsistencies, loss aversion), and often have imperfect access to information and to their cognitive processes (eg inattention, imperfect recall, psychological and emotional biases). A cornerstone of the course are the weekly discussions of relevant behavioral phenomena related to the students' projects, which take the form of substantial personalized and team feedback from the instructor, designed to sharpen the critical thinking skills of students. This course will provide the tools to design, implement and analyze data from both experiments as well as naturally occurring data in order to test relevant behavioral hypotheses. Importantly, this course aims to provide students with a hands-on introduction to the tools necessary to apply science-based decision-making at the individual level, within firms, non-profit organizations and public institutions. Finally, as a concrete benefit to students from taking the course, a significant number of past students have used the final assignment for the course as a starting point for building their master's thesis.",
     "teaching_methods": "The course has 36 hours of 18 sessions. In some weeks, the class activities will be extended to include experiments, student workshops, student presentations online, and exercises.",
     "literature": [],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEADV2403U",
@@ -532,7 +543,8 @@
     "content": "The course covers contemporary issues in corporate finance. It's focus is on different types of conflicts of interest that can arise between shareholders, creditors, managers, and other stakeholders in corporations and which impact a firm's ability to raise external finance. The course goes beyond the textbook capital structure paradigm of Modigliani-Millier, and introduces students to modern corporate financial theories associated with the costs and benefits of debt finance, as well as to past and recent developments in corporations' financing practices. The course is relevant for students interested in a career in areas such as consulting, corporate finance, investment banking, private equity, and startup finance. The course consists of physical lectures and in-lecture discussions and employs a mix of theoretical models, research studies, newpaper clippings, cases, and institutional knowledge to analyse and identify theoretical mechanisms and empirical patterns in the material covered. Central in the course is a business case study which is an obligatory assignment to be solved in groups. A full lecture will be devoted to a general class discussion of the case after the assignment is handed in. The case illustrates themes discussed in the course and will must be passed in order to students to be allowed to take the written exam. The exact course content may vary from year to year, but will inclue topics such as the following: Agency theory Bankruptcy and corporate restructuring Capital structure decisions CEO compensation Levered buyouts Merger and acquisitions, corporate restructuring Private equity and venture capital ESG finance Dividend policy and share repurchases Initial public offerings",
     "teaching_methods": "Lectures and class discussions. Students are expected to prepare for the lecture by reading assigned papers and newpaper articles, and participate actively in the discussions. There will be group assignments and possibly group presentations. Most learning will take place through student discussions of articles, cases and group assignments.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO1001U",
@@ -580,7 +592,8 @@
       "Teaching presentations and notes uploaded on CBSCanvas.",
       "Exercises and their solutions from classes."
     ],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO1002U",
@@ -632,7 +645,8 @@
       "Selected journal articles, to be posted on Canvas.",
       "Selected chapters from \"Contemporary Industrial Organization: A Quantitative Approach, 1st Edition.\" 2012. Wiley. by Lynne Pepall, Dan Richards, George Norman\""
     ],
-    "last_updated": "29-06-2026"
+    "last_updated": "29-06-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO1003U",
@@ -675,7 +689,8 @@
     "content": "The objective of the course is to develop a deeper understanding of the role and inner workings of financial markets and financial instruments such as stocks, bonds, and derivatives. We will place particular emphasis on helping you develop a systematic way of thinking about and making investment decisions. The topics we will explore include the following: • the basics of risk and return • the investment process and the importance of asset allocation • how financial markets operate • portfolio theory and how to form optimal portfolios • index models, alphas and betas • equilibrium models of security prices, including the Capital Asset Pricing Model • security price anomalies such as the size, book-to-market, and momentum effects in stock returns • the role of fixed income securities in the portfolio • the use and valuation of derivatives",
     "teaching_methods": "Lectures, exercises, assignments.",
     "literature": [],
-    "last_updated": "17-09-2026"
+    "last_updated": "17-09-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO1004U",
@@ -720,7 +735,8 @@
     "content": "Some of the main tools of econometrics that are standard when analyzing data from fields such as industrial organization, economics and finance at the graduate level are introduced. Emphasis will be on analysis of economic data by means of statistical models, i.e. regression models and time series models. Some relevant software will be used in handling data introduced for computer based exercises and illustrations. Integration with the other courses at the line will take place via the selection of material for illustrations and exercises. Some of the topics covered are: The simple and multiple regression models and their interpretation. Basic time series models (ARIMA, distributed lag models, VAR), estimation, testing and forecasting. More advanced topics (e.g. ARCH) only at the introductory level.",
     "teaching_methods": "In-class lectures with PC-based exercises.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO2001U",
@@ -765,7 +781,8 @@
     "content": "Corporate governance involves a set of relationships between a company’s management, board, shareholders and stakeholders. It also provides the structure and systems through which the company is directed and its objectives are set, and the means of attaining those objectives are determined, by aligning the interests and monitoring performance of the relevant company actors (OECD,2023). The course is a topic course, covering various issues in corporate governance. We begin with an overview of agency issues in financial contracting, and their implications for an entrepreneurs' access to financing. We continue by discussing the role of corporate governance mechanisms (i.e., board of directors, incentives) in faciliating the growth of entrepreneurial (startup) firms and then broaden the discussion to other types of companies, including the publicly listed corporations. We then continue by looking deeeper into design and role of selected corporate governance mechanims, namely incentive schemes, ownership and board of directors. For each of these, we review the most relevant theories and then apply them to various types of firms (e.g., family owned firms, public corporations with dispersed ownership). For most of the topics, the standard economics literature will be complemented with insights from behavioral theory of corporate governance.",
     "teaching_methods": "The format of the course is based on three elements: 1. Business case analysis (before class) 2. Group discussion of the most recent theoretical and empirical articles in the field 3. Lectures",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO2002U",
@@ -816,7 +833,8 @@
       "James, Witten, Hastie, and Tibshirani (2023), “An Introduction to Statistical Learning with Applications in R/Python”. Second Edition, Springer Text in Statistics",
       "Knaflic (2015), “Storytelling with Data – a Data Visualization Guide for Business Professionals”, Wiley"
     ],
-    "last_updated": "24-06-2026"
+    "last_updated": "24-06-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO2003U",
@@ -858,7 +876,8 @@
     "content": "The aim of the course is to provide students with an understanding of the macroeconomic environment of firms and businesses. Such understanding is essential for key employees in both financial and non-financial institutions, corporations, and the government. The course focuses on growth, productivity and international financial markets. The course will also study fiscal and monetary policies.",
     "teaching_methods": "These class activities will involve lectures and problem-solving exercises for a total of 42 hours.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO2004U",
@@ -900,7 +919,8 @@
     "content": "This course is a foundation course and complementary to all courses taught in the first year of the AEF concentration. There will be an introduction to the project in early February aiming at getting students to find a corporate partner as well as getting them to form teams. The business project is a way of getting to apply the economics and finance skills acquired during the first year courses of the programme. We recommend that each group finds a corporate supervisor, i.e. a contact person withing a company. The deadline of the project is common to all projects. There will thus be approximately four working weeks available for researching, analysing and writing up the project. The academic supervisor (which the groups need to find themselves - supervisor catalogue will be provided) will assist the group in academic issues and possibly in team dynamics. Each group will be given 1,5 hours supervision per student.",
     "teaching_methods": "One or two introductory lectures Supervision",
     "literature": [],
-    "last_updated": "03-06-2026"
+    "last_updated": "03-06-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPO4001U",
@@ -946,7 +966,8 @@
     "content": "The thesis block comprises the preparation of a written thesis (the Master’s thesis), which serves as a test of the student’s ability to engage in in-depth study and independently describe, analyse, and process a complex issue at Master’s level. The topic delimitation of the Master’s thesis must be approved prior to the start of thesis supervision. At the time of approval, a deadline for submission of the thesis is also determined together with a plan for supervision. The student chooses the subject of the thesis from within the concentration’s overall theme and academic profile. While working on the Master’s thesis, the student is entitled to receive a predetermined amount of guidance from their supervisor. If the student does not hand in the Master’s thesis by the deadline, a new deadline of 3 months will be set, and the student must submit a revised Master’s thesis contract.",
     "teaching_methods": "The students have the right to supervision.",
     "literature": [],
-    "last_updated": "03-06-2026"
+    "last_updated": "03-06-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2501U",
@@ -987,7 +1008,8 @@
     "content": "This course teaches the macroeconomics of the 21st century. Firms and governments operate in the macroeconomic environment. The understanding of macroeconomics is therefore essential for key employees in both financial and non-financial institutions, corporations, and the government. The course focuses on growth and productivity and their interplay with Fiscal and Monetary policies. The course will also study the determinants of production, consumption, savings and investment. Topics • Introduction to Macroeconomics, Romer (2019), introduction and chapter 1 • Consumption, Romer (2019) chapter 8 • Investment, Romer (2019) chapter 9 • Economic Growth: Solow, Ramsey and OLG models, Romer (2019) chapters 1 and 2 • Real Business Cycle model, Romer (2019) chapter 5 • Nominal Rigidities, Romer (2019) chapters 6 and 7 • Lucas information model, Romer (2019) chapter 6 • Monetary Policy, Romer (2019) chapters 7 and 12 In relation to Nordic Nine principles the course provides a theoretical framework so students can understand, analyze, and communicate macroeconomic issues. And we want our students to be able to participate in interdisplinary work processes to make informed decisions about the business environment. All of this relates to the Value principle that: “you are critical when thinking and constructive when collaborating” Second, by the very nature of macroeconomic data and macroeconomic modelling, the course relates to the Knowledge principle that: “you are analytical with data and curious about ambiguity” Finally, macroeconomic theories taught in this course aim at maximizing welfare to the current and future generations and that directly relates to the Action principle that: “you produce prosperity and protect the prosperity of next generations”.",
     "teaching_methods": "The course is composed of 10 three-hour sessions. These class activities will involve lectures and problem-solving exercises.",
     "literature": [],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2502U",
@@ -1029,7 +1051,8 @@
     "content": "One of humanity’s greatest challenges is the transition towards a low-carbon energy supply. To achieve this transition, the energy sector needs to undergo significant restructuring processes. This course teaches you topics related to the design of energy, and especially electricity markets and systems with a high proportion of renewable electricity generation seen as a key element to mitigate climate change and protect future generations. Following a general introduction to the energy sector, various special features of renewable energy and their impact on the functioning of the sector are introduced. The course will use cases and examples from current developments, such as wind energy expansion, capacity and balancing markets, the future hydrogen sector design, and decarbonisation of transport, and enable students to develop skills in assessing analytical results to guide businesses and policymakers in their energy strategies. The course teaches the open-source programming language Julia and the use of open data platforms like the Open Power System Data (OPSD) platform to provide a tool for the analysis of renewable energy systems. The course is divided into two main parts. In the first part, you will attend weekly lectures that cover the basics of energy economics. These lectures focus on techno-economic analysis using numerical optimization and emphasize ambiguity stemming from simplified models. In the second part, you will work on modelling exercises about sample cases along the course’s material to prepare for your case-based assignment and the oral exam. Lectures Introduction to the energy system and renewable energy sources Introduction to energy systems modelling Presentation of models for the analysis of energy systems using energy systems modelling Use of cases and current examples from the energy sector to illustrate the use of energy system models, for example, in policy making Exercises Introduction to the Julia programming language for energy system modelling Modelling exercises Working with cases and small models Discussion of group work This module is endorsed by the Copenhagen School of Energy Infrastructure (CSEI) at CBS and it is embedded in its overall strategy of research and education. CSEI is directly supported by the European Commission (DG Energy).",
     "teaching_methods": "There will be lectures where students are expected to participate actively, and case-based seminars/lectures.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2504U",
@@ -1073,7 +1096,8 @@
     "content": "In the current competitive environment, it is crucial to extract value from business data. In Data Science, rational business decisions are made after harnessing different sources of data. Typical examples are credit scoring, bankruptcy prediction, fraud detection, customer loyalty, recommender systems, and revenue management. This course aims to enhance your ability to apply Data Science tools for harnessing data. You will be exposed to the mathematical optimization models behind many of these tools, and the advantages that this mathematical modelling bring. The course uses computer software to illustrate how to apply the methodologies introduced. The course is multidisciplinary in nature and links to areas such as accounting, economics, finance, marketing, and operations management. The course’s development of personal competences: During the course, and through a hands-on approach supported by Supervised and Unsupervised Learning theory, students will develop quantitative as well as mathematical modelling skills needed for Data Driven Decision Making. In addition, students will learn to appreciate the importance of using the right visualization tool to report final results.",
     "teaching_methods": "Lectures, Demos, Computer Workshops",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2505U",
@@ -1122,7 +1146,8 @@
     "content": "With advances in computer technology, electronic systems have replaced paper files to a large extent in most firms. A wealth of data is being produced in operations by all sorts of business units. This includes internal pay roll and personal records in Human Resources and Finance, production data on the amount of in- and output of machines and customer data, including prices and quantity sold. All these data have in common that they are typically large enough in terms of number of observations and number of variables to conduct multi dimensional statistical analysis. While these data are increasingly available as a side product of operations, their use in firms is often limited because of a lack of quantitative data analytics skills. As a matter of fact the demand of leading international firms for graduates with profound skills in quantitative methods normally exceeds the supply. The goal of this course is to provide students with skills to analyse these data by means of modern econometric techniques. Thus, it will enable them to use these data in practise in order to move towards evidence based decision making within firms. An integral component of the course is therefore hands-on practical work with statistical software and effective presentation of statistical results to a general audience without background in quantitative methods. However, the main goal of the course is to provide a deeper understanding of the underlying econometrics using important subject content topics as motivating examples. These may include: Human Resources Management: Estimation of the determinants of salaries. Are the salaries of top executives mainly related with firm characteristics? It is often observed that females earn less on average than males. It can have important legal consequences for a firm if they pay females systematically lower for the same work only because they are female. We present various ways to estimate whether there is gender discrimination among staff. Larger firms offer various optional benefits such as holiday buy schemes or fitness vouchers to their employees. It is important for planning purposes to understand the determinants for the decision to choose these benefits. Marketing: Estimating the effect of a marketing initiative on product demand using sales and marketing data. Estimating the determinants for the decision to purchase a product. Production: Estimation of production or cost functions using input and output data. Estimating the effect of staff training on production output. The course will first deepen the understanding of estimation of the linear regression model by Ordinary Least Squares. It will then cover methods which can be used if the key variables of interest are not exogenous, such as instrumental variable techniques or panel data techniques. This is followed by extending the linear model to a model with a limited dependent variable, which is estimated by Maximum Likelihood. It may also cover topics such as decomposition techniques or estimation of systems of equations. The course will provide code for the statistical softwares STATA and R. Students can choose between R and Stata. By doing the course a student will practice the work with multivariate data; broaden their repertoire of statistical methods relevant for the analysis of firm data; develop the ability to work practically with statistical models; become proficient in the use of STATA / R statistical software; obtain the required methods skills to do multiple regression analysis in an empirical Master dissertation.",
     "teaching_methods": "The course is composed of lectures and computer classes. The classes cover empirical problems with hands-on practical work on the computer.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2506U",
@@ -1170,7 +1195,8 @@
     "content": "The course offers a broad account of the role of pension systems and policies for individual economic decisions as well as for macroeconomic outcomes including distributional implications. The first part will introduce the modelling framework – overlapping generations models – for analyzing life-cycle decisions on consumption, savings and retirement. Different types of pension systems will be introduced to the model and the students will analyze the microeconomic and macroeconomic implications as well as welfare consequences of pension policies. The second part will study pension systems from a practical perspective. Students will get familiar with the institutional set-up of the Danish pension system, understand how it has evolved over recent decades and how it relates to pension systems in other countries on the Western hemisphere. They will study different types of pension schemes and the management of pension schemes seen from the perspective of pension funds. This part will also give an account of the empirical literature estimating and testing the theoretical implications of various pension schemes and changes in pension policies.",
     "teaching_methods": "Lectures",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2507U",
@@ -1216,7 +1242,8 @@
     "content": "What we cover in this course will be excellent practice for writing your master thesis and will prepare you to be well‑equipped for roles in analytics departments across industries. You will become proficient in R —a prevalent and often required software in financial institutions, firms, and academia—and you will learn to use it effectively for both study and work. Step by step, you will learn how to analyze time series data , work with univariate and multivariate datasets, build and evaluate forecasts , establish long‑run relationships (e.g., via cointegration/ECM), and analyze responses to shocks (e.g., impulse‑response analysis and volatility dynamics). In the first two weeks, we’ll work with self‑simulated data to build intuition for the fundamentals of time series analysis— stationarity, unit roots, and random walks —without the distractions of messy real‑world data. From the third week onward, we’ll switch to real‑world data , downloaded in real time. Each week, I’ll briefly introduce the theory behind a model, and then we’ll spend most of the class applying that model to actual data. If you want to go deeper, I’ll share optional materials with full proofs and derivations. Lecture notes will be available in PDF , HTML , and Jupyter Notebook formats. Every class will begin with a short Slido exercise to check understanding and to make it easier and more natural for you to ask questions. After that, you’ll have one or two in‑class exercises (about 20 minutes each), which you can do individually, in pairs, or in small groups —whichever you prefer. From day one, I’ll encourage you to form pairs or groups of 3 or 4 and start working on your course project. If you can’t find a group on your own, I will facilitate group formation so that everyone has a chance to collaborate. The project—first a written synopsis and then an oral examination —is designed to mimic the master thesis process and oral defense . It’s excellent practice for the critical thinking and diligence you’ll need for your thesis. How the project fits into the weekly structure Weeks 1–2: Fundamentals (stationarity, unit roots, random walks). You’ll practice with simulated data and start drafting research questions for your project. Week 3: ARIMA models. You’ll estimate your first models and consider how they fit your project. Week 4: ADL (autoregressive distributed lag) models. You’ll expand your modeling toolbox. Week 5: Forecasting with ARIMA and ADL. You’ll learn how forecasting enters your project. Weeks 6-7: VAR (vector autoregression) models. You’ll model interactions across multiple variables. Week 8: ECM (error correction models) and cointegration . You’ll connect short‑run dynamics with long‑run relationships. Week 9: ARCH/GARCH models. You’ll learn to model and interpret volatility—especially useful for financial/business data. Week 10: Exam preparation. Project Guidelines Your project should look and feel like a mini‑research paper . Follow this structure: Introduction State your research question . Explain why it’s worth studying —why should anyone care? Summarize the literature/practice and highlight what is new in your approach. Data Describe the source, frequency, seasonal adjustment, and time range ; justify your choices. Provide figures/visualizations and comment on missing data if relevant. Test for stationarity : state null/alternative hypotheses, test statistics, significance levels, and critical values; complement with visual inspection and interpretation. Document and justify any transformations you apply to obtain stationarity. Methods Explain which models ( ARIMA, VAR, ECM , etc.) you use, how , and why . Describe the diagnostic checks (e.g., serial autocorrelation tests, recursive estimation, out‑of‑sample forecasting) and their purpose. Estimation Present results: discuss fit , parameter significance , signs/magnitudes , and how they compare to expectations and the literature. Explain your treatment of insignificant coefficients (keep, drop, or re‑estimate) and why. Report diagnostics and any model adjustments ; if adjustments aren’t made, explain implications. Conclusion and Interpretation Identify your best model(s) and use them to answer your question . Relate findings to the literature and business/policy practice . Reflect on the usefulness of your results for policymakers, business planners, or other decision‑makers. At the end of the course, you’ll present your findings in a written report and an oral defense . Think of this as a trial run for your master thesis —your chance to practice being critical, thorough, and creative in your research.",
     "teaching_methods": "The course is a mix of lectures and computer-based, hands-on examples of how to use R for time series data analysis",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2508U",
@@ -1274,7 +1301,8 @@
       "Roback, J. 1982. Wages, rents, and the quality of life . Journal of Political Economy, Vol. 90, No. 6, pp. 1257-1278.",
       "Rosenthal, S.S. and W.C. Strange. 2004. Evidence on the nature and sources of agglomeration economies . Handbook of Regional and Urban Economics, chapter 49, Volume 4. Edited by J.V. Henderson and J.F. Thisse. Elsevier."
     ],
-    "last_updated": "24-06-2026"
+    "last_updated": "24-06-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2509U",
@@ -1316,7 +1344,8 @@
     "content": "Since the liberalisation of the energy sector, particularly electricity, its constituent parts have received distinct treatments, leading some segments to be opened to competition (generation and retailing), while the others (transmission and distribution networks) have remained as regulated monopolies. This course introduces the students to analyse the interrelationships and the challenges that all the segments of this sector face from an economic perspective. The aim is to make the students familiar with the relevant concepts, models, and policies, and, in particular, with the application of economic principles to competition and regulation, and the analysis of energy demand and supply, along with the environmental and social issues derived. The topics covered during the course are the following: Introduction to energy economics: demand, supply, and markets Energy sector economic and policy reforms: liberalisation and energy policy issues Energy networks and regulation of natural monopolies Economics of renewable energy: electricity production and integration of renewable energy sources Consumer behaviour and society: energy demand management and behaviour, energy efficiency and rebound effects, energy poverty and public acceptance Technology and innovation: Innovation, R&D, learning, digitalisation, and energy security Energy and development: Sustainable development goals, energy access and transition to low-carbon energy systems in the global south Topics in energy economics and policy: sector coupling / energy systems integration and future energy policy challenges This module is endorsed by the Copenhagen School of Energy Infrastructure (CSEI), based at the Department of Economics of CBS, and is embedded in its overall strategy of research and education. CSEI has been supported and has close collaboration with the European Commission (DG Energy).",
     "teaching_methods": "There will be lectures and guest lectures provided by experts and practitioners from the energy industry where students are expected to participate actively. Prior to some sessions, study questions and case-based exercises will be shared with the students for discussion at the lectures.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2510U",
@@ -1402,7 +1431,8 @@
       "Thøgersen, J. (2018). Frugal or green? Basic drivers of energy saving in European households. Journal of Cleaner Production, 197, 1521-1530. (10 pp.) Download from https:/​/​www.sciencedirect.com/​science/​article/​pii/​S0959652618319413",
       "Thøgersen, J.; Grønhøj, A. (2010). Electricity saving in households - A social cognitive approach, Energy Policy, 38, 7732-7743. EBSCO Host, AN 54608343."
     ],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "KAN-CEAPV2601U",
@@ -1453,7 +1483,8 @@
       "Békés, G., & Kézdi, G. (2021). Data analysis for business, economics, and policy. Cambridge University Press.",
       "Cunningham, S. (2021). Causal inference: The mixtape. Yale university press."
     ],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": true
   },
   {
     "code": "BA-BHAAI1108U",
@@ -1499,7 +1530,8 @@
     "content": "Quantitative analysis is increasingly used for problem solving in economics, business, and finance . However, a skillful analysis requires profound knowledge of the underlying statistical methods and statistical programming skills. The objective of this course is to introduce you to fundamental concepts of econometrics and data analysis that form the basis for data driven decision making, empirical analysis of causal relationships, and forecasting, and to sharpen your technical skills for problem solving at workplace and in other real-life settings. The concepts that you will learn in this course will equip you with skills and knowledge necessary to excel in more advanced econometrics and applied statistics courses at CBS (e.g., BA-BMECV1031U Econometrics, KAN-COECO1058U Econometrics, KAN-COECO1056U Financial Econometrics, KAN-CMECV1249U Panel Econometrics) and elsewhere. The course will also introduce you to programming with R , the main programming language for statistical computing. We will begin with basic R operations and gradually progress to writing our own functions. Throughout the semester, we will work with real data on 911 calls to the New York City Police Department. In each class, we will analyze a different aspect of the dataset, allowing us to become familiar with its structure, identify data anomalies, learn how to address them, and use econometric tools to extract important insights, assess credibility, avoid over- or under-selling results, and draw meaningful conclusions. By the end of the course, you will be well on your way to becoming a confident statistical programmer , with the ability to apply the tools you learn to any dataset of your choice .",
     "teaching_methods": "A word from the lecturer: “I will briefly introduce new concepts and demonstrate each one with examples, after which we will apply the concepts to learn something new from our data. Each lecture will be hands-on, and I hope you will ask questions and actively participate. At least half of every class will be devoted to demonstrating and practicing the course material in R. The remaining time will be spent solving problems individually, in groups, or on the whiteboard. After each class, you will receive voluntary homework assignments. These will not be graded, but if you choose to submit them, I will provide individual feedback. The homework will follow the same structure as the final exam, making it excellent preparation. Moreover, towards the end of the semester I will provide you with a mock final exam for practice. The course consists of 38 hours of lectures, exercises, and lab sessions. My teaching approach is lecture-based but highly interactive. In particular, I will: 1. Keep lessons brief and focused. 2. Allocate time for questions. 3. Use visual cues to support learning. 4. Explain new concepts with clear examples. 5. Provide solutions to homework and in-class exercises. 6. Encourage active class participation. 7. Promote collaborative problem-solving and teamwork. Hope to see many of you there!”",
     "literature": [],
-    "last_updated": ""
+    "last_updated": "",
+    "in_scope": false
   },
   {
     "code": "KAN-CGMAO1001U",
@@ -1541,7 +1573,8 @@
     "content": "The aim of the course is to provide students with the capacity to understand, apply, and adapt the theories, models, and techniques that have been developed in corporate finance, enabling informed decision making. Contents This course explores the use of corporate financial models for evaluating business decisions. A collection of theoretical models is discussed. Students not only need to understand the strengths and weaknesses of these models, but also need to assess which model best fits practical situations. Students are expected to adequately apply the models to these situations. Business environments are constantly experiencing changes in regulatory and market environments. Students are expected to reflect on the impact of these changing business environments. Furthermore, this course will provide students with the skills to adapt and generalize the selected models to apply them to a multitude of complex settings. Students are expected to adapt theories to constraints, whether they be related to available capital, labour, office space, or environmental restrictions. The following topics are treated: Investment decision rules Corporate governance and agency problems Corporate reporting Capital budgeting – project evaluation and cost of capital Long-term financial planning – equity and debt Capital structure theory Payout policy Financial options, real options, and risk management Mergers and acquisitions Business valuation",
     "teaching_methods": "Lectures, videos, cases and exercices.",
     "literature": [],
-    "last_updated": "29-01-2026"
+    "last_updated": "29-01-2026",
+    "in_scope": false
   },
   {
     "code": "BA-BHAAV1016U",
@@ -1583,7 +1616,8 @@
     "content": "This course provides a rigorous introduction to econometric methods used to analyze economic and behavioral data. In contrast to first-year statistics, which focuses on foundational concepts and probability tools, this course emphasizes empirical model building, estimation, interpretation, and causal reasoning in applied research settings. The course begins with an introduction to empirical analysis and progresses through increasingly advanced econometric models. Students learn the simple and multiple linear regression model; nonlinear and interaction specifications; binary and multinomial outcome models; panel-data methods including fixed and random effects; instrumental variables and the logic of identification; and maximum likelihood estimation. These topics mirror the structure of the lecture plan and are reinforced in hands-on exercise classes working with real-world datasets across a variety of social-science contexts. Throughout the course, students develop the ability to translate theoretical or institutional questions into testable empirical models, evaluate the assumptions behind different estimators, and interpret results in a conceptually sound way. While the course is broadly applicable to economics, management, public policy, and related fields, occasional examples connect to behavioral finance, illustrating how econometric tools can be used to study systematic patterns in financial decision making. An integral component of the course is practical data analysis in Stata. Students will learn to implement the methods covered in the lectures, diagnose model limitations, conduct robustness checks, and critically assess empirical claims in academic and applied research. By the end of the course, students will be prepared to execute independent empirical projects and engage with modern econometric evidence at a level well beyond introductory statistics.",
     "teaching_methods": "The course combines lectures with practical exercise classes to develop both conceptual understanding and hands-on empirical skills. Lectures introduce the econometric methods, formal intuition, and underlying assumptions, with an emphasis on how these tools are applied in empirical research. Throughout the lectures, illustrative examples and short demonstrations are used to link theoretical material to applied questions in economics and behavioral research. Exercise classes provide students with the opportunity to implement the methods presented in the lectures using Stata. Working with real-world datasets, students complete guided empirical tasks, run estimations, diagnose model assumptions, and interpret results. These sessions are designed to deepen understanding through practice, reinforce statistical reasoning, and build proficiency in empirical research workflows. The teaching approach is interactive and application oriented. Students are expected to engage actively with both the theoretical and empirical material through problem-solving, software-based exercises, and critical discussion of empirical evidence. By integrating conceptual lectures with structured hands-on analysis, the course equips students with the practical skills required to perform independent econometric work and to critically assess empirical findings in academic and applied contexts.",
     "literature": [],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": false
   },
   {
     "code": "KAN-CFIAO1001U",
@@ -1635,6 +1669,7 @@
       "Reference books on Excel and VBA. Popular bestsellers like 'Excel 2013 Bible' and 'Excel 2013 Power Programming with VBA' by John Walkenbach are each very extensive (>1000 pages) and available on-line at CBS for free.",
       "David Skovmand: Supplementary Notes on: Linear Algebra, Probability and Statistics for Empirical Finance, 2013, downloadable."
     ],
-    "last_updated": "30-01-2026"
+    "last_updated": "30-01-2026",
+    "in_scope": false
   }
 ]
