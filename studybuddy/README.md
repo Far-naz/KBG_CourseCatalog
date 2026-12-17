@@ -1,5 +1,9 @@
 # StudyBuddy
 
+> Part of the course catalogue repository: see the [main README](../README.md) for how StudyBuddy
+> uses the catalogue's knowledge graph (road map, weak concepts, improvement plans). Commands below run
+> from the repository root.
+
 A personal, adaptive study companion for new bachelor and master students.
 Teaching is the same for every student. StudyBuddy isn't: it learns how *you*
 learn, then becomes a buddy that tracks your pace in each course.
@@ -24,7 +28,7 @@ learn, then becomes a buddy that tracks your pace in each course.
 | The buddy | `studybuddy/buddy.py` | A Claude agent whose system prompt is built from the student's profile, the course map and its own memory file (`notes.md`) about this student. Tools let it read the plan, record quiz answers, change pace, log study time and remember observations. |
 | UI | `app.py` (web), `python -m studybuddy` (terminal) | |
 
-Everything about a student is stored as readable files in `data/<student>/`:
+Everything about a student is stored as readable files in `data/students/<student>/`:
 `profile.json`, `progress.json`, `sessions.jsonl`, `notes.md` and the chats.
 
 ### A note on "learning styles"
@@ -40,7 +44,7 @@ learning behaviour.
 ### What the student sees
 The **My plan** tab shows *"what you said vs what your behaviour shows"*: stated and learned
 format preferences, the kinds of questions they ask, their actual pace, their most active
-times and where they got stuck. Every signal is a readable line in `data/<student>/sessions.jsonl`.
+times and where they got stuck. Every signal is a readable line in `data/students/<student>/sessions.jsonl`.
 
 ## Getting started
 

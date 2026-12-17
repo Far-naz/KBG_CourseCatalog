@@ -1,11 +1,11 @@
-"""StudyBuddy web app.  Run:  streamlit run app.py"""
+"""StudyBuddy web app: your study road map and personal study buddy.  Run:  streamlit run app.py"""
 from __future__ import annotations
 
 import anthropic
 import pandas as pd
 import streamlit as st
 
-from studybuddy import courses, mastery, profile as prof, signals, storage
+from studybuddy import catalog, courses, mastery, profile as prof, roadmap, signals, storage
 from studybuddy.buddy import StudyBuddy, read_notes
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚", layout="wide")
@@ -16,13 +16,16 @@ students = storage.list_students()
 choice = st.sidebar.selectbox("Student", ["➕ New student"] + students,
                               index=1 if students else 0)
 student_id = None if choice == "➕ New student" else choice
-all_courses = courses.list_courses()
-course_id = st.sidebar.selectbox("Course", all_courses) if all_courses else None
-st.sidebar.caption("Your data stays in the `data/` folder on this machine; "
+all_courses = courses.all_courses()
+course_id = st.sidebar.selectbox("Course", all_courses, format_func=courses.course_title,
+                                 help="Hand-written courses first, then every course of the CBS catalogue "
+                                      "(studied concept by concept)") if all_courses else None
+st.sidebar.caption("Your data stays in the `data/students/` folder on this machine; "
                    "chat messages are sent to Claude to generate replies.")
 
-tab_me, tab_plan, tab_buddy, tab_course = st.tabs(
-    ["1 · Know yourself", "2 · My plan", "3 · Study buddy", "4 · Add a course"])
+tab_me, tab_map, tab_plan, tab_buddy, tab_course = st.tabs(
+    ["1 · Know yourself", "2 · My road map", "3 · Course plan", "4 · Study buddy", "5 · Add a course"])
+STATUS_ICON = {"mastered": "✅", "solid": "🟢", "weak": "🟠", "untested": "⚪"}
 
 # ------------------------------------------------------- 1. learner profile ---
 with tab_me:
@@ -54,6 +57,18 @@ with tab_me:
         sess = st.radio(prof.SESSION_QUESTION["text"], sess_opts, horizontal=True,
                         format_func=lambda k: prof.SESSION_QUESTION["options"][k],
                         index=sess_opts.index(str(existing["stated"]["session_minutes"])) if existing else 1)
+        track_opts = ["", *prof.TRACKS]
+        track = st.radio("Your track (MSc in Economics and Finance)", track_opts, horizontal=True,
+                         format_func=lambda k: prof.TRACKS.get(k, "Not sure / both"),
+                         index=track_opts.index(existing.get("track", "")) if existing else 0)
+        st.markdown("**Quick test: are you a morning or an evening learner?** (optional, 4 questions)")
+        prev_chrono = (existing or {}).get("stated", {}).get("chronotype") or {}
+        chrono = {}
+        for q in prof.CHRONOTYPE_QUESTIONS:
+            opts = list(q["options"])
+            before = prev_chrono.get("answers", {}).get(q["id"])
+            chrono[q["id"]] = st.radio(q["text"], opts, horizontal=True, key=f"chrono_{q['id']}",
+                                       index=opts.index(before) if before in opts else None)
         st.markdown("**Rate your background** (1 = never seen it, 5 = very confident)")
         cols = st.columns(len(prof.FOUNDATIONS))
         found = {f: cols[i].slider(f.replace("_", " "), 1, 5,
@@ -63,7 +78,11 @@ with tab_me:
             if not name.strip():
                 st.error("Please enter a name.")
             else:
-                p = prof.new_profile(name, programme, answers, best, pace, int(sess), found, goals)
+                answered = chrono if all(chrono.values()) else None
+                p = prof.new_profile(name, programme, answers, best, pace, int(sess), found, goals,
+                                     track=track, chronotype=answered)
+                if answered is None and prev_chrono:
+                    p["stated"]["chronotype"] = prev_chrono
                 if existing:  # keep observed history and creation date
                     p["created"], p["observed"] = existing["created"], existing.get("observed", {})
                     prof.save_profile(p)
@@ -73,7 +92,116 @@ with tab_me:
         st.subheader("Your buddy's requirements")
         st.code(prof.requirements(prof.refresh_observed(student_id)), language=None)
 
-# --------------------------------------------------------------- 2. plan ---
+# ----------------------------------------------------------- 2. road map ---
+def show_plan(plan: dict) -> None:
+    """One concept's improvement plan as markdown."""
+    if plan["fix_first"]:
+        st.markdown("**Fix first:** " + ", ".join(f"{STATUS_ICON[f['status']]} {f['label']}"
+                                                  for f in plan["fix_first"]))
+    st.markdown(f"**Steps, in the formats that work for you** ({', '.join(plan['formats_used'])}):")
+    st.markdown("\n".join(f"- *{s['format']}*: {s['do']}" for s in plan["steps"] + [
+        {"format": "always", "do": a} for a in plan["always"]]))
+    st.markdown(f"**When:** {plan['when']['advice']} *(based on {plan['when']['because']})*")
+    if plan["where_taught"]:
+        st.markdown("**Where it is taught:** " + "; ".join(
+            f"[{t['title']}]({t['url']}) ({t['stage']})" if t.get("url") else t["title"]
+            for t in plan["where_taught"]))
+    for fmt, items in plan["resources"].items():
+        st.markdown(f"**{fmt.capitalize()}:** " + "; ".join(items))
+
+
+with tab_map:
+    if not student_id:
+        st.info("Create a profile first (tab 1).")
+    elif not catalog.available():
+        st.warning("The course catalogue data is missing. Run `python -m graph.build_graph`.")
+    else:
+        p = prof.refresh_observed(student_id)
+        top = st.columns([2, 3])
+        track_opts = ["", *prof.TRACKS]
+        track = top[0].radio("Track", track_opts, horizontal=True, key="map_track",
+                             format_func=lambda k: prof.TRACKS.get(k, "Both").split(" Economics")[0],
+                             index=track_opts.index(p.get("track", "")))
+        if track != p.get("track", ""):
+            prof.set_track(student_id, track)
+            st.rerun()
+        query = top[1].text_input("Search a concept or course", placeholder="e.g. hypothesis testing, time series")
+        rm = roadmap.roadmap(student_id, p)
+        totals = rm["totals"]
+        cols = st.columns(4)
+        for col, status, label in zip(cols, ["mastered", "solid", "weak", "untested"],
+                                      ["Mastered", "Solid", "Need work", "Not tested yet"]):
+            col.metric(f"{STATUS_ICON[status]} {label}", totals.get(status, 0))
+
+        hits = catalog.search(query) if query else {"concepts": [], "courses": []}
+        highlight: dict[str, str] = {}
+        if query:
+            if not (hits["concepts"] or hits["courses"]):
+                st.write("No concept or course matches. Try another word.")
+            states = {h["concept"]: mastery.concept_state(mastery.load(student_id), p, h["concept"])
+                      for h in hits["concepts"]}
+            for h in hits["concepts"][:3]:
+                stc = states[h["concept"]]
+                for role, key in [("Teaches", "taught_in"), ("Applies", "applied_in"), ("Requires", "required_by")]:
+                    for code in h[key]:
+                        highlight.setdefault(code, role)
+                with st.expander(f"{STATUS_ICON[stc['status']]} **{h['label']}**: {stc['status']}, "
+                                 f"mastery {stc['p_known']:.0%}", expanded=h is hits["concepts"][0]):
+                    name = lambda code: courses.course_title(code)
+                    for label, key in [("Taught in", "taught_in"), ("Applied in", "applied_in"),
+                                       ("Expected before", "required_by")]:
+                        if h[key]:
+                            st.markdown(f"**{label}:** " + "; ".join(name(c) for c in h[key]))
+                    if h["builds_on"]:
+                        st.markdown("**Builds on:** " + ", ".join(catalog.concepts()[b]["label"]
+                                                                 for b in h["builds_on"]))
+                    show_plan(roadmap.improvement_plan(student_id, p, h["concept"]))
+            for c in hits["courses"]:
+                highlight.setdefault(c["code"], "Match")
+
+        st.subheader("Where you need help")
+        weak = roadmap.weak_spots(student_id, p, limit=6)
+        if not any(w["status"] == "weak" for w in weak):
+            st.caption("No proven gaps yet. These concepts matter most on your track but haven't been tested: "
+                       "ask your buddy for a diagnostic (*\"test what I know for my courses\"*).")
+        for w in weak:
+            with st.expander(f"{STATUS_ICON[w['status']]} **{w['label']}**: {w['reasons'][0]}"):
+                st.markdown("\n".join(f"- {r}" for r in w["reasons"]))
+                show_plan(roadmap.improvement_plan(student_id, p, w["concept"]))
+                st.caption(f"In the Study buddy tab, try: *\"Help me get better at {w['label'].lower()}\"*")
+
+        st.subheader(f"Your road map: {rm['track']}")
+        st.caption("Readiness = your estimated mastery of what a course expects you to know. "
+                   "The bar shows the concepts it teaches that you have mastered. "
+                   + ("Courses that use your search are marked ⭐." if query else ""))
+        if query and highlight:
+            st.checkbox("Hide courses that don't match the search", key="hide_other")
+        stages = rm["stages"]
+        for row in [stages[:3], stages[3:]]:
+            cols = st.columns(len(row)) if row else []
+            for col, stage in zip(cols, row):
+                with col:
+                    st.markdown(f"#### {stage['label']}")
+                    ordered = sorted(stage["courses"], key=lambda c: (c["code"] not in highlight,
+                                                                     not c["enrolled"]))
+                    for c in ordered:
+                        if query and highlight and c["code"] not in highlight and st.session_state.hide_other:
+                            continue
+                        with st.container(border=True):
+                            star = f"⭐ {highlight[c['code']]} · " if c["code"] in highlight else ""
+                            mark = " · 📘 enrolled" if c["enrolled"] else ""
+                            st.markdown(f"{star}**{c['title']}**  \n[{c['code']}]({c['url']}) · "
+                                        f"{c['ects']} ECTS{mark}")
+                            if c["to_learn"]:
+                                st.progress(c["mastered"] / c["to_learn"],
+                                            text=f"{c['mastered']}/{c['to_learn']} concepts mastered")
+                            if c["readiness"] is not None:
+                                extra = f", {c['untested_required']} not tested" if c["untested_required"] else ""
+                                st.caption(f"Readiness {c['readiness']:.0%}{extra}")
+                            if c["weak"]:
+                                st.caption("🟠 " + ", ".join(catalog.concepts()[x]["label"] for x in c["weak"]))
+
+# --------------------------------------------------------------- 3. plan ---
 with tab_plan:
     if not (student_id and course_id):
         st.info("Create a profile and pick a course first.")
@@ -102,7 +230,12 @@ with tab_plan:
                         mastery.set_pace(student_id, item["topic"], new_pace)
                         st.rerun()
                     if key == "blocked":
-                        st.caption("Missing: " + ", ".join(item["missing_prerequisites"]))
+                        def topic_name(key):
+                            try:
+                                return courses.get_topic(course_id, key)["title"]
+                            except courses.CourseError:
+                                return key
+                        st.caption("Missing first: " + ", ".join(topic_name(k) for k in item["missing_prerequisites"]))
         ob = p.get("observed", {})
         st.divider()
         st.subheader("How you learn: what you said vs what your behaviour shows")
@@ -133,10 +266,10 @@ with tab_plan:
                 st.write("**Where you got stuck:** " + ", ".join(f"{k} ({v}x)" for k, v in le["confusion"].items()))
         notes = read_notes(student_id)
         if notes:
-            with st.expander("Your buddy's notes about you (you can edit data/<you>/notes.md)"):
+            with st.expander("Your buddy's notes about you (you can edit data/students/<you>/notes.md)"):
                 st.markdown(notes)
 
-# -------------------------------------------------------------- 3. buddy ---
+# -------------------------------------------------------------- 4. buddy ---
 with tab_buddy:
     if not (student_id and course_id):
         st.info("Create a profile and pick a course first.")
@@ -150,8 +283,9 @@ with tab_buddy:
                 st.stop()
         buddy: StudyBuddy = st.session_state[key]
         top = st.columns([6, 1])
-        top[0].caption("Try: *\"What should I study today?\"*, *\"I already know OLS, test me\"*, "
-                       "*\"Explain IV like a podcast\"*, *\"I have 20 minutes\"*")
+        top[0].caption("Try: *\"What should I study today?\"*, *\"Which concepts do I need help with?\"*, "
+                       "*\"Test what I know for this course\"*, *\"Make me a podcast episode on IV\"*, "
+                       "*\"I have 20 minutes\"*")
         if top[1].button("New chat"):
             buddy.reset()
             st.rerun()
@@ -187,7 +321,7 @@ with tab_buddy:
                     status.update(label="Error", state="error")
                     st.error(f"Claude API error ({e.status_code}): {e.message}")
 
-# --------------------------------------------------------- 4. add course ---
+# --------------------------------------------------------- 5. add course ---
 with tab_course:
     st.header("Add your own course")
     st.write("Every course is one file: `courses/<id>/course.yaml`. Topics can depend on topics in "

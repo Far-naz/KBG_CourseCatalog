@@ -5,13 +5,21 @@
   plan <student> <course>     show your personal plan for a course
   chat <student> <course>     talk to your study buddy in the terminal
   new-course <id> "<title>"   create a course from the template
+
+  search "<query>"            where is a concept taught, applied, expected? (course catalogue)
+  roadmap <student> [track]   your programme road map (track: advanced | applied)
+  weak <student> [course]     the concepts you most need help with, and why
+  improve <student> <concept> a personal plan to get better at one concept
+
+<course> can be a hand-written course (courses/), a CBS course code such as
+KAN-CEADO1004U, or 'concepts' for the whole concept library.
 """
 from __future__ import annotations
 
 import json
 import sys
 
-from . import courses, mastery, profile as prof
+from . import catalog, courses, mastery, profile as prof, roadmap
 
 
 def ask(prompt: str, options: list[str]) -> str:
@@ -41,7 +49,12 @@ def onboard() -> None:
     for f in prof.FOUNDATIONS:
         r = input(f"Confidence in {f.replace('_', ' ')} (1-5): ").strip()
         found[f] = int(r) if r in "12345" and r else 3
-    p = prof.new_profile(name, programme, answers, best, pace, int(sess), found, goals)
+    track = input("Track: advanced, applied, or empty if unsure: ").strip().lower()
+    chrono = None
+    if input("Take the 4-question chronotype check (morning or evening learner)? [y/N] ").strip().lower() == "y":
+        chrono = {q["id"]: ask(q["text"], list(q["options"])) for q in prof.CHRONOTYPE_QUESTIONS}
+    p = prof.new_profile(name, programme, answers, best, pace, int(sess), found, goals,
+                         track=track if track in prof.TRACKS else "", chronotype=chrono)
     print(f"\nSaved profile '{p['student_id']}'.\n\n{prof.requirements(p)}")
 
 
@@ -53,7 +66,19 @@ def main(argv: list[str]) -> None:
     if cmd == "onboard":
         onboard()
     elif cmd == "courses":
-        print("\n".join(courses.list_courses()))
+        print("\n".join(f"{c:16} {courses.load_course(c)['title']}" for c in courses.all_courses()))
+    elif cmd == "search":
+        print(json.dumps(catalog.search(" ".join(args)), indent=2))
+    elif cmd == "roadmap":
+        p = prof.refresh_observed(args[0])
+        print(roadmap.roadmap_text(roadmap.roadmap(args[0], p, track=args[1] if len(args) > 1 else None)))
+    elif cmd == "weak":
+        p = prof.refresh_observed(args[0])
+        for w in roadmap.weak_spots(args[0], p, course=args[1] if len(args) > 1 else None):
+            print(f"- {w['label']} [{w['status']}, {w['p_known']:.0%}]: " + "; ".join(w["reasons"]))
+    elif cmd == "improve":
+        p = prof.refresh_observed(args[0])
+        print(roadmap.improvement_text(roadmap.improvement_plan(args[0], p, " ".join(args[1:]))))
     elif cmd == "plan":
         p = prof.refresh_observed(args[0])
         mastery.enroll(args[0], p, args[1])

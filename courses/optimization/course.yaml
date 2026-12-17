@@ -7,6 +7,7 @@ description: >-
 topics:
   - id: derivatives
     title: Gradients and Hessians
+    concepts: [calculus]  # catalogue concepts
     foundation: calculus
     minutes: 60
     prerequisites: [linear_algebra.matrices]
@@ -17,6 +18,7 @@ topics:
 
   - id: unconstrained
     title: Unconstrained optimisation
+    concepts: [optimization]  # catalogue concepts
     foundation: optimization
     minutes: 75
     prerequisites: [derivatives, linear_algebra.quadratic_forms]
@@ -27,6 +29,7 @@ topics:
 
   - id: lagrange
     title: Equality constraints and Lagrange multipliers
+    concepts: [optimization]  # catalogue concepts
     foundation: optimization
     minutes: 90
     prerequisites: [unconstrained]
@@ -37,6 +40,7 @@ topics:
 
   - id: kkt
     title: Inequality constraints (Kuhn-Tucker)
+    concepts: [optimization]  # catalogue concepts
     foundation: optimization
     minutes: 90
     prerequisites: [lagrange]
@@ -47,6 +51,7 @@ topics:
 
   - id: dynamic
     title: Dynamic optimisation and the Bellman equation
+    concepts: [optimization]  # catalogue concepts
     foundation: optimization
     minutes: 120
     prerequisites: [kkt, linear_algebra.eigen]

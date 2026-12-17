@@ -8,6 +8,7 @@ description: >-
 topics:
   - id: probability_review
     title: Probability and statistics review
+    concepts: [probability, probability_distributions]  # catalogue concepts
     foundation: probability_statistics
     minutes: 60
     prerequisites: []
@@ -19,6 +20,7 @@ topics:
 
   - id: ols
     title: OLS in matrix form
+    concepts: [linear_regression]  # catalogue concepts
     foundation: linear_algebra
     minutes: 90
     prerequisites: [probability_review, linear_algebra.linear_systems, optimization.unconstrained]
@@ -32,6 +34,7 @@ topics:
 
   - id: ols_properties
     title: Unbiasedness, variance and Gauss-Markov
+    concepts: [estimator_properties]  # catalogue concepts
     minutes: 90
     prerequisites: [ols]
     objectives: ["Show E[b|X] = beta under exogeneity", "Derive Var(b|X) under homoskedasticity", "State Gauss-Markov"]
@@ -41,6 +44,7 @@ topics:
 
   - id: inference
     title: Hypothesis testing and confidence intervals
+    concepts: [hypothesis_testing, confidence_intervals]  # catalogue concepts
     minutes: 90
     prerequisites: [ols_properties]
     objectives: ["t and F tests", "Interpret p-values and confidence intervals correctly"]
@@ -50,6 +54,7 @@ topics:
 
   - id: heteroskedasticity
     title: Heteroskedasticity and robust standard errors
+    concepts: [heteroskedasticity, standard_errors]  # catalogue concepts
     minutes: 60
     prerequisites: [inference]
     objectives: ["Explain why classical SEs fail", "Use the sandwich (White) estimator"]
@@ -59,6 +64,7 @@ topics:
 
   - id: endogeneity
     title: Endogeneity and omitted variable bias
+    concepts: [causal_inference]  # catalogue concepts
     minutes: 75
     prerequisites: [ols_properties]
     objectives: ["Derive omitted variable bias", "Recognise simultaneity and measurement error"]
@@ -69,6 +75,7 @@ topics:
 
   - id: iv
     title: Instrumental variables and 2SLS
+    concepts: [instrumental_variables]  # catalogue concepts
     minutes: 120
     prerequisites: [endogeneity, inference]
     objectives: ["State relevance and exclusion", "Derive the IV estimator and 2SLS", "Diagnose weak instruments"]

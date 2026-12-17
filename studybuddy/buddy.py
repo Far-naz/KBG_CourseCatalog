@@ -13,7 +13,7 @@ from datetime import datetime
 
 import anthropic
 
-from . import courses, mastery, profile as prof, signals, storage
+from . import catalog, courses, mastery, profile as prof, roadmap, signals, storage
 
 MODEL = os.environ.get("STUDYBUDDY_MODEL", "claude-opus-5-5")
 EFFORT = os.environ.get("STUDYBUDDY_EFFORT", "medium")
@@ -56,6 +56,23 @@ Learning how this student learns (part of your job, every session):
   what works instead of only confirming the first guess. Ask briefly which version helped more.
 - A <learner_model> system message gives the latest picture at the start of each session; call
   get_learner_model if you need a fresh one. Where behaviour and the questionnaire disagree, follow behaviour.
+- To find out what you don't know yet, use small tests: get_diagnostic gives concepts nobody has checked yet
+  (ask one short question each and record_check it); suggest_format_experiment tells you which format to try
+  next; if the profile has no chronotype yet, offer the 4-question chronotype check (morning or evening
+  learner?) and save it with save_chronotype.
+
+The student's programme road map (CBS course catalogue):
+- Concepts such as 'concepts.hypothesis_testing' are shared by every CBS course that uses them, and you can
+  record_check on them from any course. Hand-written course topics tagged with a concept count towards it too.
+- search_catalog finds where a concept is taught, applied or expected; get_roadmap shows every course of the
+  student's track with readiness and progress; find_weak_concepts ranks where they need help most, with
+  reasons; how_to_improve gives a personal plan for one concept (formats that work for them, foundations to
+  fix first, courses and literature, best time of day and session length). Use these when the student asks
+  "where am I?", "what should I focus on?", "how do I get better at X?", or before an exam period.
+- Podcast learners: when asked (or when listening works best), write a short podcast-style episode: two
+  voices (Host and Guest), conversational, intuition and an everyday example first, formulas described in
+  words, a 3-point recap and one question to think about at the end. Keep it short enough to read aloud in
+  about 10 minutes.
 """
 
 TOOLS = [
@@ -147,6 +164,79 @@ TOOLS = [
         "strict": True,
     },
     {
+        "name": "search_catalog",
+        "description": "Search the CBS course catalogue for a concept or course: which courses teach, apply or "
+                       "expect it, and what it builds on.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"query": {"type": "string", "description": "e.g. 'hypothesis testing' or 'time series'"}},
+            "required": ["query"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
+        "name": "get_roadmap",
+        "description": "The student's programme road map: every course of their track by semester, with readiness "
+                       "(mastery of what it expects you to know), concepts mastered and weak concepts.",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "strict": True,
+    },
+    {
+        "name": "find_weak_concepts",
+        "description": "Concepts the student most needs help with, ranked, with reasons (check results, getting "
+                       "stuck, how many courses depend on it). scope 'course' = only the current course.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"scope": {"type": "string", "enum": ["programme", "course"]}},
+            "required": ["scope"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
+        "name": "how_to_improve",
+        "description": "A personal plan to get better at one concept: steps in the student's best formats, "
+                       "foundations to fix first, courses and literature that teach it, when and how long to study.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"concept": {"type": "string", "description": "Concept id or name, e.g. 'hypothesis_testing'."}},
+            "required": ["concept"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
+        "name": "get_diagnostic",
+        "description": "Concepts nobody has checked yet for this student (prior knowledge first), with course "
+                       "sentences showing the expected level. Ask one short question per concept and record_check.",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "strict": True,
+    },
+    {
+        "name": "suggest_format_experiment",
+        "description": "Which format to try next to learn what works for this student (exploration), and how.",
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "strict": True,
+    },
+    {
+        "name": "save_chronotype",
+        "description": "Save the student's answers to the 4-question chronotype check (morning or evening learner). "
+                       "Ask these one at a time: " + " | ".join(q["text"] for q in prof.CHRONOTYPE_QUESTIONS),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "free_wake": {"type": "string", "enum": list(prof.CHRONOTYPE_QUESTIONS[0]["options"])},
+                "hard_task": {"type": "string", "enum": list(prof.CHRONOTYPE_QUESTIONS[1]["options"])},
+                "sleepy": {"type": "string", "enum": list(prof.CHRONOTYPE_QUESTIONS[2]["options"])},
+                "first_hour": {"type": "string", "enum": list(prof.CHRONOTYPE_QUESTIONS[3]["options"])},
+            },
+            "required": ["free_wake", "hard_task", "sleepy", "first_hour"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
         "name": "log_study_block",
         "description": "Log a finished block of study (used to learn when and how the student studies best).",
         "input_schema": {
@@ -231,6 +321,25 @@ class BuddyTools:
             with notes_path(sid).open("a", encoding="utf-8") as f:
                 f.write(f"- {datetime.now():%Y-%m-%d} [{self.course_id}] {note}\n")
             return "saved"
+        if name == "search_catalog":
+            return json.dumps(catalog.search(args["query"]))
+        if name == "get_roadmap":
+            return roadmap.roadmap_text(roadmap.roadmap(sid, p))
+        if name == "find_weak_concepts":
+            course = self.course_id if args.get("scope") == "course" and self.course_id != catalog.CONCEPT_COURSE \
+                else None
+            return json.dumps(roadmap.weak_spots(sid, p, course=course))
+        if name == "how_to_improve":
+            return roadmap.improvement_text(roadmap.improvement_plan(sid, p, args["concept"]))
+        if name == "get_diagnostic":
+            course = None if self.course_id == catalog.CONCEPT_COURSE else self.course_id
+            return json.dumps(roadmap.diagnostic(sid, p, course=course))
+        if name == "suggest_format_experiment":
+            return json.dumps(roadmap.format_experiment(p))
+        if name == "save_chronotype":
+            result = prof.set_chronotype(sid, args)
+            self.profile = prof.refresh_observed(sid)
+            return json.dumps({**result, "best_study_times": prof.best_study_times(self.profile)})
         if name == "log_study_block":
             prof.log_event(sid, type="study", course=self.course_id, topic=self._key(args["topic"]),
                            minutes=int(args["minutes"]), modality=args["modality"])

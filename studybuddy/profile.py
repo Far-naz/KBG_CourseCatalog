@@ -102,6 +102,26 @@ SESSION_QUESTION = {
 
 FOUNDATIONS = ["linear_algebra", "calculus", "probability_statistics", "optimization", "programming"]
 
+# A quick, optional self-test for "morning or evening learner?". Negative points
+# lean morning, positive lean evening. It is a rough first guess, not a validated
+# instrument: the accuracy of checks by time of day (observed_behaviour) takes over.
+CHRONOTYPE_QUESTIONS = [
+    {"id": "free_wake", "text": "On a free day with no alarm, when would you naturally wake up?",
+     "options": {"Before 7:00": -2, "7:00-8:30": -1, "8:30-10:00": 1, "After 10:00": 2}},
+    {"id": "hard_task", "text": "You have a free day and a hard problem set. When do you tackle the hardest part?",
+     "options": {"Early morning": -2, "Late morning": -1, "Afternoon": 1, "Evening or night": 2}},
+    {"id": "sleepy", "text": "When do you usually start to feel sleepy in the evening?",
+     "options": {"Before 22:00": -2, "22:00-23:30": -1, "23:30-01:00": 1, "After 01:00": 2}},
+    {"id": "first_hour", "text": "How alert are you in the first hour after you get up?",
+     "options": {"Wide awake": -2, "Fairly alert": -1, "A bit slow": 1, "Foggy for a long while": 2}},
+]
+CHRONOTYPES = {
+    "morning": ["early_morning", "morning"],
+    "intermediate": ["morning", "afternoon"],
+    "evening": ["afternoon", "evening"],
+}
+TRACKS = {"advanced": "Advanced Economics and Finance", "applied": "Applied Economics and Finance"}
+
 
 def score_answers(answers: dict[str, str]) -> dict[str, float]:
     """Turn questionnaire answers into normalised modality weights (sum to 1)."""
@@ -114,6 +134,34 @@ def score_answers(answers: dict[str, str]) -> dict[str, float]:
     return {m: round(v / total, 3) for m, v in scores.items()}
 
 
+def score_chronotype(answers: dict[str, str]) -> dict:
+    """Chronotype self-test -> type and the time slots to suggest for hard study."""
+    score = 0
+    for q in CHRONOTYPE_QUESTIONS:
+        if answers.get(q["id"]) not in q["options"]:
+            raise ValueError(f"chronotype answer '{q['id']}' must be one of {list(q['options'])}")
+        score += q["options"][answers[q["id"]]]
+    kind = "morning" if score <= -3 else "evening" if score >= 3 else "intermediate"
+    return {"answers": answers, "score": score, "type": kind, "slots": CHRONOTYPES[kind]}
+
+
+def set_chronotype(student_id: str, answers: dict[str, str]) -> dict:
+    profile = load_profile(student_id)
+    profile["stated"]["chronotype"] = score_chronotype(answers)
+    save_profile(profile)
+    return profile["stated"]["chronotype"]
+
+
+def set_track(student_id: str, track: str) -> dict:
+    """Programme track for the road map: 'advanced', 'applied' or '' (both)."""
+    if track and track not in TRACKS:
+        raise ValueError(f"track must be one of {list(TRACKS)} or empty")
+    profile = load_profile(student_id)
+    profile["track"] = track
+    save_profile(profile)
+    return profile
+
+
 def new_profile(
     name: str,
     programme: str,
@@ -124,6 +172,8 @@ def new_profile(
     foundations: dict[str, int],
     goals: str = "",
     language: str = "English",
+    track: str = "",
+    chronotype: dict[str, str] | None = None,
 ) -> dict:
     """Create and save a profile. `foundations` = self-rating 1 (none) .. 5 (very strong)."""
     sid = storage.slug(name)
@@ -133,6 +183,7 @@ def new_profile(
         "programme": programme,
         "goals": goals,
         "language": language,
+        "track": track if track in TRACKS else "",
         "created": datetime.now(timezone.utc).isoformat(),
         "stated": {
             "answers": answers,
@@ -141,6 +192,7 @@ def new_profile(
             "pace": pace,
             "session_minutes": int(session_minutes),
             "foundations": foundations,
+            "chronotype": score_chronotype(chronotype) if chronotype else None,
         },
         "observed": {},
     }
@@ -239,6 +291,22 @@ def effective_modalities(profile: dict) -> list[str]:
     return sorted(weights, key=weights.get, reverse=True)
 
 
+def best_study_times(profile: dict) -> dict:
+    """When to schedule demanding study: observed accuracy beats the tests and what they said."""
+    ob = profile.get("observed", {})
+    if ob.get("best_time_observed"):
+        return {"slots": [ob["best_time_observed"]], "source": "your check results by time of day"}
+    chrono = profile["stated"].get("chronotype")
+    stated = profile["stated"].get("best_times") or []
+    if chrono:
+        both = [s for s in chrono["slots"] if s in stated]
+        return {"slots": both or chrono["slots"],
+                "source": f"chronotype test ({chrono['type']} type)" + (" and what you said" if both else "")}
+    if stated:
+        return {"slots": stated, "source": "what you said"}
+    return {"slots": ["morning"], "source": "default (no data yet)"}
+
+
 def requirements(profile: dict) -> str:
     """The profile rendered as the buddy's 'requirements' (goes into its system prompt)."""
     from . import signals
@@ -253,6 +321,12 @@ def requirements(profile: dict) -> str:
         f"pace: {st['pace']}.",
         "- Self-rated foundations (1-5): " + ", ".join(f"{k} {v}" for k, v in st["foundations"].items()) + ".",
     ]
+    if st.get("chronotype"):
+        lines.append(f"- Chronotype self-test: {st['chronotype']['type']} type.")
+    if profile.get("track"):
+        lines.append(f"- Programme track: {TRACKS.get(profile['track'], profile['track'])}.")
+    bt = best_study_times(profile)
+    lines.append(f"- Schedule demanding study in: {', '.join(bt['slots'])} (from {bt['source']}).")
     if le.get("signals") or ob.get("events"):
         f = le.get("formats", {})
         ranked = ", ".join(f"{m} {f['learned'][m]:.0%}" for m in f.get("ranked", []))

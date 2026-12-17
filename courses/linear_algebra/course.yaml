@@ -8,6 +8,7 @@ description: >-
 topics:
   - id: vectors
     title: Vectors, dot products and norms
+    concepts: [linear_algebra]  # catalogue concepts
     foundation: linear_algebra
     minutes: 45
     prerequisites: []
@@ -24,6 +25,7 @@ topics:
 
   - id: matrices
     title: Matrices and matrix multiplication
+    concepts: [linear_algebra]  # catalogue concepts
     foundation: linear_algebra
     minutes: 60
     prerequisites: [vectors]
@@ -40,6 +42,7 @@ topics:
 
   - id: linear_systems
     title: Linear systems, rank and inverses
+    concepts: [linear_algebra]  # catalogue concepts
     foundation: linear_algebra
     minutes: 90
     prerequisites: [matrices]
@@ -56,6 +59,7 @@ topics:
 
   - id: eigen
     title: Eigenvalues and eigenvectors
+    concepts: [linear_algebra]  # catalogue concepts
     foundation: linear_algebra
     minutes: 90
     prerequisites: [linear_systems]
@@ -71,6 +75,7 @@ topics:
 
   - id: quadratic_forms
     title: Quadratic forms and definiteness
+    concepts: [linear_algebra]  # catalogue concepts
     foundation: linear_algebra
     minutes: 60
     prerequisites: [eigen]

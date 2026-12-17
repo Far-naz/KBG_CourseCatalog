@@ -8,12 +8,15 @@
 * Spaced review: mastered topics come back after 1, 3, 7, 14, 30... days.
 * Prerequisites (also across courses) decide what is unlocked next; gaps in
   foundations are surfaced instead of silently pushing the student forward.
+* Concept mastery: catalogue concepts (``concepts.<id>``) are shared by every
+  CBS course that uses them, and hand-written topics tagged with a concept
+  count towards it too (concept_state).
 """
 from __future__ import annotations
 
 from datetime import date, timedelta
 
-from . import courses, storage
+from . import catalog, courses, storage
 
 P_LEARN, P_SLIP, P_GUESS = 0.10, 0.10, 0.30
 THRESHOLD = {"fast": 0.85, "steady": 0.93, "thorough": 0.97}
@@ -108,7 +111,46 @@ def set_pace(student_id: str, topic_key: str, pace: str) -> dict:
     return progress["topics"][topic_key]
 
 
+def concept_state(progress: dict, profile: dict, concept_id: str,
+                  tags: dict[str, list[str]] | None = None) -> dict:
+    """What we know about one catalogue concept, from every topic that covers it.
+
+    Combines the shared concept topic and hand-written topics tagged with the
+    concept, weighted by how many checks each has. Status:
+      mastered  reached the student's mastery target
+      solid     good enough to build on (>= PREREQ_OK)
+      weak      tested, but below PREREQ_OK
+      untested  no checks yet: the value is only the starting guess
+    """
+    tags = courses.concept_tags() if tags is None else tags
+    keys = [catalog.concept_key(concept_id), *tags.get(concept_id, [])]
+    states = {k: progress["topics"][k] for k in keys
+              if k in progress["topics"] and progress["topics"][k]["attempts"] > 0}
+    attempts = sum(s["attempts"] for s in states.values())
+    if attempts:
+        p = sum(s["p_known"] * s["attempts"] for s in states.values()) / attempts
+    else:
+        p = prior(profile, {"foundation": catalog.foundation_for(concept_id) or ""})
+    target = threshold(profile, {"pace": "normal"})
+    if attempts and (p >= target or all(s["mastered_on"] for s in states.values())):
+        status = "mastered"
+    elif attempts and p >= PREREQ_OK:
+        status = "solid"
+    elif attempts:
+        status = "weak"
+    else:
+        status = "untested"
+    return {"concept": concept_id, "p_known": round(p, 2), "attempts": attempts,
+            "correct": sum(s["correct"] for s in states.values()), "status": status,
+            "target": target, "from_topics": sorted(states)}
+
+
 def _p(progress: dict, profile: dict, key: str) -> float:
+    cid = catalog.concept_of(key)
+    if cid and catalog.available():  # count evidence from every topic that covers this concept
+        rolled = concept_state(progress, profile, cid)
+        if rolled["attempts"]:
+            return max(rolled["p_known"], progress["topics"].get(key, {}).get("p_known", 0.0))
     if key in progress["topics"]:
         return progress["topics"][key]["p_known"]
     try:  # cross-course prerequisite the student is not enrolled in
@@ -122,10 +164,17 @@ def plan(student_id: str, profile: dict, course_id: str, today: date | None = No
     """What should this student do next in this course?"""
     today = today or date.today()
     progress = load(student_id)
+    tags = courses.concept_tags() if catalog.available() else {}
     out = {"reviews_due": [], "in_progress": [], "ready": [], "blocked": [], "mastered": []}
     for t in courses.load_course(course_id)["topics"]:
         key = courses.qualified(course_id, t["id"])
         st = progress["topics"].get(key) or _new_state(prior(profile, t))
+        cid = catalog.concept_of(key)
+        if cid and not st["attempts"] and tags.get(cid):  # learned through a tagged hand-written topic
+            rolled = concept_state(progress, profile, cid, tags)
+            if rolled["attempts"]:
+                st = {**st, "p_known": rolled["p_known"], "attempts": rolled["attempts"],
+                      "mastered_on": today.isoformat() if rolled["status"] == "mastered" else None}
         item = {"topic": key, "title": t["title"], "p_known": round(st["p_known"], 2),
                 "target": threshold(profile, st), "pace": st.get("pace", "normal")}
         if st["mastered_on"]:

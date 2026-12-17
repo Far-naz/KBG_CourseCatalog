@@ -10,6 +10,8 @@ topics:
   - id: first_topic                 # short, unique, lowercase
     title: First topic
     foundation: linear_algebra      # optional: links to the student's self-rated foundation
+    concepts: [linear_algebra]      # optional: catalogue concepts it covers (graph/concepts.yaml),
+                                    # so progress shows on the programme road map
     minutes: 60                     # rough study time
     prerequisites: []               # topic ids here, or other_course.topic_id
     objectives:
