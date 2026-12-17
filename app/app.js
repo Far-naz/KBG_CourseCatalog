@@ -209,7 +209,7 @@
       el("button", { type: "button", class: "title", text: c.title, onclick: () => openCourse(c.code) }),
       el("div", { class: "meta" },
         catalogueLink(c, "code"),
-        el("span", { text: [c.ects ? c.ects + " ECTS" : "", c.start_time, !isCore(c) && trackShort(c), c.departments.join(", ")]
+        el("span", { text: [c.ects ? c.ects + " ECTS" : "", c.start_time, c.departments.join(", ")]
                               .filter(Boolean).join(" · ") })));
     if (entry) {
       out.append(el("div", { class: "badges" }, ROLES.filter(r => entry.roles[r]).map(r =>
@@ -258,8 +258,8 @@
     board.classList.toggle("no-concept", !res);
     board.classList.toggle("hide-unrelated", !!res && $("hide-unrelated").checked);
     board.replaceChildren();
-    // A track filter removes the other track's courses (core and electives);
-    // courses that belong to no track, such as bachelor prerequisites, stay.
+    // A track filter removes the other track's core courses; electives (open
+    // to both tracks) and prerequisite courses have no track and stay.
     const tracks = TRACKS.filter(t => !f.track || t.startsWith(f.track));
     const inTrack = c => !f.track || !c.track || c.track.startsWith(f.track);
     const rows = byTrack ? tracks.length : 1;
