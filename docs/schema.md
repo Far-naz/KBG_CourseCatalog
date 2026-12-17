@@ -22,7 +22,7 @@
 | ASSIGNS (planned) | Course → Literature | Literature list |
 | BROADER | Concept → Concept | concepts.yaml (hypothesis testing → inferential statistics) |
 | BUILDS_ON | Concept → Concept | concepts.yaml (linear regression → inferential statistics) |
-| IN_TRACK | Course → Track | Course code (CEAD / CEAP) |
+| IN_TRACK | Course → Track | Core courses only, from the course code (CEADO / CEAPO); electives are open to both tracks |
 | COORDINATED_BY | Course → Department | Course coordinators |
 | IN_DISCIPLINE | Course → Discipline | Main academic disciplines |
 
