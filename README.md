@@ -45,7 +45,13 @@ python -m graph.build_graph          # (re)builds the graph and data/processed/c
 streamlit run app.py                 # StudyBuddy web app
 ```
 
-In the web app: **1 · Know yourself** (questionnaire, track, chronotype check) →
+The welcome screen offers **Log in as Maja**: a fictional example student near the end of
+the 1st semester with a realistic study history. See [`docs/demo.md`](docs/demo.md) for a
+5-minute walkthrough and how to put the demo online. New students sign up with programme,
+start term and track, and get that semester's courses automatically.
+
+After logging in: **🏠 Home** (this semester, where you need help, what your behaviour shows) →
+**1 · Know yourself** (questionnaire, track, chronotype check) →
 **2 · My road map** (search, programme board, where you need help) → **3 · Course plan** →
 **4 · Study buddy** (needs Claude credentials: `ant auth login` or `ANTHROPIC_API_KEY`).
 Pick any CBS course in the sidebar, for example *KAN-CEADO1004U · Econometrics*.
@@ -54,6 +60,7 @@ Inside Claude Code, open this folder and type `/study` (see `studybuddy/README.m
 Terminal:
 
 ```bash
+python -m studybuddy demo           # (re)create the example student
 python -m studybuddy onboard
 python -m studybuddy search "hypothesis testing"
 python -m studybuddy roadmap <you> applied

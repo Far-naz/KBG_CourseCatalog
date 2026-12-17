@@ -1,31 +1,183 @@
 """StudyBuddy web app: your study road map and personal study buddy.  Run:  streamlit run app.py"""
 from __future__ import annotations
 
+import os
+from datetime import datetime
+
 import anthropic
 import pandas as pd
 import streamlit as st
 
-from studybuddy import catalog, courses, mastery, profile as prof, roadmap, signals, storage
+from studybuddy import catalog, courses, demo, mastery, profile as prof, roadmap, signals, storage
 from studybuddy.buddy import StudyBuddy, read_notes
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚", layout="wide")
 
-# ------------------------------------------------------------------ sidebar ---
+STATUS_ICON = {"mastered": "✅", "solid": "🟢", "weak": "🟠", "untested": "⚪"}
+LIVE_CHAT = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+
+if catalog.available() and demo.DEMO_ID not in storage.list_students():
+    demo.create_demo_student(force=False)  # so a fresh install (or a hosted demo) has someone to show
+
+
+# ------------------------------------------------------------- welcome ---
+def welcome() -> None:
+    """Log in: try the demo, pick an existing student, or sign up with programme and start term."""
+    st.title("📚 StudyBuddy")
+    st.markdown("#### Your CBS study road map, and a study buddy that learns how you learn")
+    st.write("See every course of your programme, find the concepts where you need help, and get a plan "
+             "to improve in the way that works for you: podcasts, pictures, reading, writing or practice, "
+             "at the time of day you learn best.")
+    c1, c2, c3 = st.columns(3)
+    with c1.container(border=True):
+        st.markdown("**Try the demo**")
+        st.caption(f"Log in as {demo.DEMO_NAME}, an example student near the end of the 1st semester "
+                   "of the MSc in Economics and Finance (Applied track), with January exams coming.")
+        if st.button(f"Log in as {demo.DEMO_NAME.split()[0]}", type="primary", use_container_width=True):
+            st.session_state.student = demo.DEMO_ID
+            st.rerun()
+        if st.button("Reset the demo student", use_container_width=True,
+                     help="Recreate the example history (removes anything added while trying it)"):
+            demo.create_demo_student(force=True)
+            st.toast("Demo student reset")
+    with c2.container(border=True):
+        st.markdown("**Log in**")
+        others = [s for s in storage.list_students() if s != demo.DEMO_ID]
+        if others:
+            who = st.selectbox("Student", others, format_func=lambda s: prof.load_profile(s)["name"])
+            if st.button("Log in", use_container_width=True):
+                st.session_state.student = who
+                st.rerun()
+        else:
+            st.caption("No students yet on this machine. Sign up to create the first one.")
+        st.caption("Prototype: there are no passwords yet. A CBS version would use the CBS login.")
+    with c3.container(border=True):
+        st.markdown("**Sign up**")
+        with st.form("signup"):
+            name = st.text_input("Name")
+            programme = st.selectbox("Programme", [catalog.data()["scope"]["programme"]] if catalog.available()
+                                     else ["(catalogue missing)"])
+            starts = prof.start_terms()
+            start = st.selectbox("Started", starts, format_func=prof.term_label)
+            track = st.radio("Track", list(prof.TRACKS), format_func=lambda k: prof.TRACKS[k].split(" Economics")[0],
+                             horizontal=True)
+            if st.form_submit_button("Create my account", use_container_width=True):
+                if not name.strip():
+                    st.error("Please enter your name.")
+                elif storage.slug(name) in storage.list_students():
+                    st.error("That name is taken on this machine. Log in instead, or add a surname.")
+                else:
+                    sid = prof.sign_up(name, programme, start, track)
+                    enrolled = mastery.load(sid)["courses"]
+                    st.session_state.student = sid
+                    st.session_state.welcome_note = (
+                        f"Welcome! We added your {len(enrolled)} courses for this semester. "
+                        "Next, answer a few questions in **Know yourself** so your buddy knows how you learn.")
+                    st.rerun()
+        st.caption("Your courses for the current semester are added automatically.")
+
+
+student_id = st.session_state.get("student")
+if student_id not in storage.list_students():
+    welcome()
+    st.stop()
+
+# ------------------------------------------------------------- sidebar ---
+me = prof.load_profile(student_id)
 st.sidebar.title("📚 StudyBuddy")
-students = storage.list_students()
-choice = st.sidebar.selectbox("Student", ["➕ New student"] + students,
-                              index=1 if students else 0)
-student_id = None if choice == "➕ New student" else choice
-all_courses = courses.all_courses()
-course_id = st.sidebar.selectbox("Course", all_courses, format_func=courses.course_title,
-                                 help="Hand-written courses first, then every course of the CBS catalogue "
-                                      "(studied concept by concept)") if all_courses else None
+st.sidebar.markdown(f"**{me['name']}**" + (" · demo" if me.get("demo") else ""))
+sem = prof.current_semester(me)
+st.sidebar.caption(" · ".join(x for x in [me.get("programme", ""),
+                                          prof.TRACKS.get(me.get("track", ""), "").split(" Economics")[0],
+                                          f"semester {sem}" if sem else ""] if x))
+if st.sidebar.button("Log out"):
+    st.session_state.clear()  # widget values belong to this student, not the next one
+    st.rerun()
+my_courses = mastery.load(student_id)["courses"]
+browse = st.sidebar.toggle("Browse all courses", value=not my_courses,
+                           help="Off: your courses. On: every CBS course and the hand-written ones.")
+options = courses.all_courses() if browse or not my_courses else my_courses
+course_id = st.sidebar.selectbox("Course", options, format_func=courses.course_title,
+                                 key=f"course_{browse}") if options else None
+if course_id and course_id not in my_courses:
+    if st.sidebar.button("➕ Add to my courses"):
+        mastery.enroll(student_id, me, course_id)
+        st.rerun()
 st.sidebar.caption("Your data stays in the `data/students/` folder on this machine; "
                    "chat messages are sent to Claude to generate replies.")
+if note := st.session_state.pop("welcome_note", None):
+    st.success(note)
 
-tab_me, tab_map, tab_plan, tab_buddy, tab_course = st.tabs(
-    ["1 · Know yourself", "2 · My road map", "3 · Course plan", "4 · Study buddy", "5 · Add a course"])
-STATUS_ICON = {"mastered": "✅", "solid": "🟢", "weak": "🟠", "untested": "⚪"}
+tab_home, tab_me, tab_map, tab_plan, tab_buddy, tab_course = st.tabs(
+    ["🏠 Home", "1 · Know yourself", "2 · My road map", "3 · Course plan", "4 · Study buddy", "5 · Add a course"])
+
+# ---------------------------------------------------------------- home ---
+with tab_home:
+    p = prof.refresh_observed(student_id)
+    st.header(f"Hi {p['name'].split()[0]} 👋")
+    bt = prof.best_study_times(p)
+    hour_slot = prof.time_slot(datetime.now().hour)
+    good_now = hour_slot in bt["slots"]
+    st.write(f"Your best time for demanding study: **{' or '.join(bt['slots'])}** *(from {bt['source']})*. "
+             + ("That's now, a good moment for something hard. " if good_now else
+                "Right now is better for reviews and light reading. ")
+             + f"Sessions of about **{p['stated']['session_minutes']} minutes** suit you.")
+    if not p["stated"].get("answers"):
+        st.info("Tell your buddy how you learn: answer the short questionnaire (and the morning-or-evening "
+                "check) in **Know yourself**.")
+    rm = roadmap.roadmap(student_id, p) if catalog.available() else None
+    if rm:
+        totals = rm["totals"]
+        cols = st.columns(4)
+        for col, status, label in zip(cols, ["mastered", "solid", "weak", "untested"],
+                                      ["Mastered", "Solid", "Need work", "Not tested yet"]):
+            col.metric(f"{STATUS_ICON[status]} {label}", totals.get(status, 0))
+    left, right = st.columns(2)
+    with left:
+        st.subheader("This semester")
+        if not my_courses:
+            st.caption("No courses yet. Turn on *Browse all courses* in the sidebar and add yours.")
+        for cid in my_courses:
+            plan = mastery.plan(student_id, p, cid)
+            with st.container(border=True):
+                st.markdown(f"**{courses.course_title(cid)}**")
+                due = len(plan["reviews_due"])
+                done = len(plan["mastered"]) + due
+                total = sum(len(plan[k]) for k in ("reviews_due", "in_progress", "ready", "blocked", "mastered"))
+                st.progress(done / total if total else 0.0, text=f"{done}/{total} topics mastered")
+                nxt = plan["next"]
+                line = f"Next: **{nxt.get('title', nxt['topic'])}**" if nxt else "All done 🎉"
+                if due:
+                    line += f" · 🔁 {due} review{'s' if due > 1 else ''} due"
+                st.caption(line)
+    with right:
+        if rm:
+            spots = roadmap.weak_spots(student_id, p, limit=3)
+            proven = any(w["status"] == "weak" for w in spots)
+            st.subheader("Where you need help" if proven else "Where to start")
+            if not proven:
+                st.caption("Nothing tested yet. These matter most for your courses: a quick check with your "
+                           "buddy shows what you already know.")
+            for w in spots:
+                with st.container(border=True):
+                    st.markdown(f"{STATUS_ICON[w['status']]} **{w['label']}**  \n{w['reasons'][0]}")
+                    if w["status"] == "untested":
+                        st.caption("First step: a 3-question check. In **Study buddy**, try "
+                                   "*\"test what I know for this course\"*.")
+                    else:
+                        plan = roadmap.improvement_plan(student_id, p, w["concept"])
+                        st.caption(f"First step ({plan['steps'][0]['format']}): {plan['steps'][0]['do']}")
+            st.caption("More in **My road map**, with a full plan for each concept.")
+        le = p.get("learned", {})
+        shifts = signals.shifts(le) if le.get("signals") else []
+        if shifts:
+            st.subheader("What your behaviour shows")
+            st.markdown("\n".join(f"- {line}" for line in shifts[:3]))
+            if p.get("observed", {}).get("best_time_observed"):
+                chrono = p["stated"].get("chronotype")
+                said = chrono["type"] + " type" if chrono else ", ".join(p["stated"]["best_times"])
+                st.markdown(f"- you said *{said}*; your best check results are in the "
+                            f"**{p['observed']['best_time_observed']}**")
 
 # ------------------------------------------------------- 1. learner profile ---
 with tab_me:
@@ -36,7 +188,7 @@ with tab_me:
              "as you study, and adjust.")
     with st.form("onboarding"):
         c1, c2 = st.columns(2)
-        name = c1.text_input("Name", value=existing["name"] if existing else "")
+        name = c1.text_input("Name", value=existing["name"] if existing else "", disabled=bool(existing))
         programme = c2.text_input("Programme", value=existing["programme"] if existing else "",
                                   placeholder="e.g. MSc Economics, 1st year")
         goals = st.text_area("What do you want to get out of this term?",
@@ -67,7 +219,7 @@ with tab_me:
         for q in prof.CHRONOTYPE_QUESTIONS:
             opts = list(q["options"])
             before = prev_chrono.get("answers", {}).get(q["id"])
-            chrono[q["id"]] = st.radio(q["text"], opts, horizontal=True, key=f"chrono_{q['id']}",
+            chrono[q["id"]] = st.radio(q["text"], opts, horizontal=True, key=f"chrono_{student_id}_{q['id']}",
                                        index=opts.index(before) if before in opts else None)
         st.markdown("**Rate your background** (1 = never seen it, 5 = very confident)")
         cols = st.columns(len(prof.FOUNDATIONS))
@@ -83,10 +235,13 @@ with tab_me:
                                      track=track, chronotype=answered)
                 if answered is None and prev_chrono:
                     p["stated"]["chronotype"] = prev_chrono
-                if existing:  # keep observed history and creation date
-                    p["created"], p["observed"] = existing["created"], existing.get("observed", {})
+                if existing:  # keep observed history, creation date, start term and demo flag
+                    for k in ("created", "observed", "learned", "start_term", "demo"):
+                        if k in existing:
+                            p[k] = existing[k]
                     prof.save_profile(p)
-                st.success(f"Saved! Select **{p['student_id']}** in the sidebar.")
+                st.session_state.student = p["student_id"]
+                st.success("Saved!")
                 st.rerun()
     if existing:
         st.subheader("Your buddy's requirements")
@@ -119,7 +274,7 @@ with tab_map:
         p = prof.refresh_observed(student_id)
         top = st.columns([2, 3])
         track_opts = ["", *prof.TRACKS]
-        track = top[0].radio("Track", track_opts, horizontal=True, key="map_track",
+        track = top[0].radio("Track", track_opts, horizontal=True, key=f"map_track_{student_id}",
                              format_func=lambda k: prof.TRACKS.get(k, "Both").split(" Economics")[0],
                              index=track_opts.index(p.get("track", "")))
         if track != p.get("track", ""):
@@ -282,6 +437,10 @@ with tab_buddy:
                 st.error(f"Could not start the buddy: {e}\n\nSet ANTHROPIC_API_KEY (or run `ant auth login`).")
                 st.stop()
         buddy: StudyBuddy = st.session_state[key]
+        if not LIVE_CHAT:
+            st.info("Live chat needs Claude credentials (set `ANTHROPIC_API_KEY`, or run `ant auth login` and "
+                    "restart). " + (f"Meanwhile, see a saved conversation in **{courses.course_title(demo.CHAT_COURSE)}**."
+                                    if demo.is_demo(student_id) else ""))
         top = st.columns([6, 1])
         top[0].caption("Try: *\"What should I study today?\"*, *\"Which concepts do I need help with?\"*, "
                        "*\"Test what I know for this course\"*, *\"Make me a podcast episode on IV\"*, "

@@ -184,3 +184,28 @@ def test_course_plan_uses_what_was_learned_elsewhere():
         mastery.record_check(sid, p, "econometrics.ols", True)
     plan = mastery.plan(sid, p, TEACHING)
     assert "concepts.linear_regression" in {i["topic"] for i in plan["mastered"]}
+
+
+def test_demo_student_tells_the_story():
+    from studybuddy import demo
+    sid = demo.create_demo_student()
+    p = prof.load_profile(sid)
+    assert p["observed"]["best_time_observed"] == "afternoon"          # said evening, scores best in the afternoon
+    assert p["learned"]["formats"]["ranked"][0] == "visual"            # said listening, diagrams work better
+    assert p["stated"]["chronotype"]["type"] == "evening"
+    weak = [w["concept"] for w in roadmap.weak_spots(sid, p, limit=3)]
+    assert {"hypothesis_testing", "time_series", "derivatives"} <= set(weak)
+    assert mastery.load(sid)["courses"] == demo.COURSES
+    assert any(mastery.plan(sid, p, c)["reviews_due"] for c in demo.COURSES)
+    assert demo.create_demo_student(force=False) == sid
+
+
+def test_sign_up_enrols_this_semesters_courses():
+    from datetime import date
+    sid = prof.sign_up("Noor Test", "MSc in Economics and Finance", "2026-09", "advanced", today=date(2026, 12, 1))
+    p = prof.load_profile(sid)
+    assert prof.current_semester(p, date(2026, 12, 1)) == 1
+    enrolled = mastery.load(sid)["courses"]
+    assert enrolled and all(catalog.catalog_courses()[c]["stage"] == 1 for c in enrolled)
+    assert all(catalog.track_key(catalog.catalog_courses()[c]["track"]) == "advanced" for c in enrolled)
+    assert prof.current_semester(p, date(2027, 3, 1)) == 2

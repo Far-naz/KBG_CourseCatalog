@@ -148,7 +148,7 @@ def shifts(model: dict, min_change: float = 0.05) -> list[str]:
     """Human-readable differences between what the student said and what we observe."""
     out = []
     st, le = model["formats"]["stated"], model["formats"]["learned"]
-    for m in sorted(le, key=lambda m: le[m] - st[m], reverse=True):
+    for m in sorted(le, key=lambda m: abs(le[m] - st[m]), reverse=True):  # biggest surprises first
         d = le[m] - st[m]
         if abs(d) >= min_change:
             out.append(f"{m} {'more' if d > 0 else 'less'} useful than stated ({st[m]:.0%} -> {le[m]:.0%})")

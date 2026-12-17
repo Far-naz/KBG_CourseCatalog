@@ -14,7 +14,7 @@ worked examples, self-explanation).
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from . import storage
 
@@ -160,6 +160,45 @@ def set_track(student_id: str, track: str) -> dict:
     profile["track"] = track
     save_profile(profile)
     return profile
+
+
+# ------------------------------------------------------- programme and term ---
+
+def start_terms(today: date | None = None, years: int = 3) -> list[str]:
+    """Recent autumn intakes, newest first, as 'YYYY-09'."""
+    today = today or date.today()
+    newest = today.year if today.month >= 9 else today.year - 1
+    return [f"{y}-09" for y in range(newest, newest - years, -1)]
+
+
+def term_label(term: str) -> str:
+    return f"Autumn {term[:4]}" if term.endswith("-09") else term
+
+
+def current_semester(profile: dict, today: date | None = None) -> int | None:
+    """1-4 for a 2-year master: Sep-Jan is an autumn semester, Feb-Aug a spring one."""
+    start = profile.get("start_term")
+    if not start:
+        return None
+    today = today or date.today()
+    months = (today.year - int(start[:4])) * 12 + today.month - int(start[5:7])
+    if months < 0:
+        return None
+    return min(4, (months // 12) * 2 + (1 if months % 12 < 5 else 2))
+
+
+def sign_up(name: str, programme: str, start_term: str, track: str, today: date | None = None) -> str:
+    """Create an account from programme, start term and track, and enrol the student in this
+    semester's core courses. The learning questionnaire can be filled in afterwards."""
+    from . import mastery, roadmap  # local imports avoid a cycle
+    p = new_profile(name, programme, {}, [], "steady", 25, {f: 3 for f in FOUNDATIONS}, track=track)
+    p["start_term"] = start_term
+    save_profile(p)
+    sem = current_semester(p, today)
+    for c in roadmap.programme_courses(track):
+        if sem in (1, 2, 4) and c["stage"] == sem and c.get("track"):
+            mastery.enroll(p["student_id"], p, c["code"])
+    return p["student_id"]
 
 
 def new_profile(

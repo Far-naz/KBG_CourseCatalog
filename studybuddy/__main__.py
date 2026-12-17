@@ -1,5 +1,6 @@
 """Command line:  python -m studybuddy <command>
 
+  demo                        (re)create the example student "Maja Example"
   onboard                     answer the learning-profile questionnaire
   courses                     list available courses
   plan <student> <course>     show your personal plan for a course
@@ -63,7 +64,10 @@ def main(argv: list[str]) -> None:
         print(__doc__)
         return
     cmd, args = argv[0], argv[1:]
-    if cmd == "onboard":
+    if cmd == "demo":
+        from .demo import create_demo_student
+        print(f"Created example student '{create_demo_student()}'. Run: streamlit run app.py")
+    elif cmd == "onboard":
         onboard()
     elif cmd == "courses":
         print("\n".join(f"{c:16} {courses.load_course(c)['title']}" for c in courses.all_courses()))
