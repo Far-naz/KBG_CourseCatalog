@@ -1,46 +1,42 @@
-# app: "Where is it useful?" web page
+# app: "Where is it useful?" course board
 
 A static page for students: search a concept and see which courses teach it,
-apply it or expect you to know it, ordered from prerequisites to thesis, plus
-the courses that use it indirectly through methods built on it.
+apply it or expect you to know it, and which use it indirectly through methods
+built on it.
 
 ## Open it
-Open `app/index.html` in a browser (double-click it). No server or internet
-connection is needed: d3 is in `vendor/` and the data is in `graph-data.js`.
+Open `app/index.html` in a browser (double-click it). No server, internet
+connection or library is needed: the data is in `graph-data.js`.
 
 To publish it, any static host works, e.g. GitHub Pages serving the repository;
 the page is then at `<site>/app/`.
 
 ## What it shows
-- **Network in three layers**, sharing one left-to-right axis:
-  - *Top, core timeline:* the mandatory courses, which have a fixed semester,
-    grouped 1st semester → 2nd semester → thesis, one row per track
-    (Advanced, Applied).
-  - *Middle, concepts* (diamonds), ordered by the core courses they connect to.
-  - *Bottom, electives and prerequisite courses:* these have no fixed
-    semester, so they are not put on the timeline. Each is ordered by the
-    concepts it uses: an elective towards the right builds on what the later
-    core courses cover; it does not mean you take it later.
-  Filled dots are core courses, rings electives, grey squares prerequisite
-  courses (bachelor or other programme); bigger nodes have more links.
-- **Quiet until focused:** all links are pale grey. Hover a node to light up its
-  links; search a concept or click a node to focus it. Focused links show their
-  role by colour and dash: teaches (solid blue), applies (dashed orange),
-  requires (dotted green). Courses that use the concept only indirectly get a
-  dashed grey ring. Everything else fades out, and the view zooms to fit.
-- **List:** below the graph, the same results as cards, with the sentences
-  behind every link ("Why this link?").
-- **Course view:** what a course expects you to know, what it teaches and
-  applies, and the earlier and later courses named in prerequisites.
-- **Filters:** track (Advanced / Applied), coordinating department, and
-  whether to include indirect uses. Filtered-out courses are greyed out rather
-  than removed, so the layout never jumps.
+- **A board of every course**, in columns by when you take it:
+  Prerequisites (bachelor or other programme) · 1st semester (core) ·
+  2nd semester (core) · Thesis · Electives (any semester). Only the core
+  courses have a fixed semester; electives get their own column.
+- **Searching a concept highlights courses** with a solid frame and badges:
+  Teaches, Applies, Requires (each a coloured line plus the word), or a dashed
+  frame and "Indirect · via …". Courses that do not use the concept stay on
+  the board in grey, so every course name is always visible. Highlighted
+  courses move to the top of their column, and each column header counts them
+  ("3 of 8 use it").
+- **"Why?"** on a highlighted card shows the sentences from the course
+  description behind the link.
+- **Group core courses by track** splits the core columns into an Advanced and
+  an Applied row. **Hide unrelated courses** removes the grey cards.
+- **Course details:** click a course name for what it teaches, applies and
+  expects you to know (click any of these to search it), the earlier and later
+  courses named in prerequisites, and the learning objectives.
+- **CBS catalogue links:** the course code on each card (and "Open in the CBS
+  course catalogue" in the details) opens the course's catalogue page in a new tab.
+- **Filters:** track, coordinating department, and whether to include indirect
+  uses. Courses outside the filters are shown in grey.
+- **All concepts** lists every concept with its course count.
 
-Labels keep the same size at any zoom; the most important ones are placed first
-and any label that would overlap another is left out (hover to see it).
-
-The address bar keeps the current search (e.g. `index.html#concept=time_series&dept=ECON`),
-so a view can be bookmarked or shared.
+The address bar keeps the current view (e.g. `index.html#concept=time_series&bytrack=1`),
+so it can be bookmarked or shared.
 
 ## Updating the data
 `graph-data.js` is generated; after changing the scraped data or
@@ -51,6 +47,5 @@ python -m graph.build_graph
 ```
 
 ## Files
-- `index.html`, `style.css`, `app.js`: the page (no build step)
+- `index.html`, `style.css`, `app.js`: the page (no build step, no libraries)
 - `graph-data.js`: generated data (courses, concepts, links with evidence)
-- `vendor/d3.min.js`: d3 7.9.2, ISC licence (`vendor/d3.LICENSE`)
