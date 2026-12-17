@@ -1377,7 +1377,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Advanced Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1407,7 +1407,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Advanced Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1433,7 +1433,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Advanced Economics and Finance",
+   "track": "",
    "departments": [
     "FI"
    ],
@@ -1731,7 +1731,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1753,7 +1753,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1776,7 +1776,7 @@
    "start_time": "First Quarter",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1800,7 +1800,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1872,7 +1872,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1897,7 +1897,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1923,7 +1923,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1953,7 +1953,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -1981,7 +1981,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "SI"
    ],
@@ -2015,7 +2015,7 @@
    "start_time": "Autumn",
    "stage": 3,
    "stage_label": "Electives (any semester)",
-   "track": "Applied Economics and Finance",
+   "track": "",
    "departments": [
     "ECON"
    ],
@@ -4530,12 +4530,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEADV2401U",
-   "target": "track:Advanced Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEADV2401U",
    "target": "department:ECON",
@@ -4758,12 +4752,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEADV2402U",
-   "target": "track:Advanced Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEADV2402U",
    "target": "department:ECON",
@@ -4903,12 +4891,6 @@
    "source": "course:KAN-CEADV2403U",
    "target": "programme:MSc in Economics and Finance",
    "key": "PART_OF"
-  },
-  {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEADV2403U",
-   "target": "track:Advanced Economics and Finance",
-   "key": "IN_TRACK"
   },
   {
    "type": "COORDINATED_BY",
@@ -6530,12 +6512,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2501U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEAPV2501U",
    "target": "department:ECON",
@@ -6726,12 +6702,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2502U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEAPV2502U",
    "target": "department:ECON",
@@ -6920,12 +6890,6 @@
    "source": "course:KAN-CEAPV2504U",
    "target": "programme:MSc in Economics and Finance",
    "key": "PART_OF"
-  },
-  {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2504U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
   },
   {
    "type": "COORDINATED_BY",
@@ -7140,12 +7104,6 @@
    "source": "course:KAN-CEAPV2505U",
    "target": "programme:MSc in Economics and Finance",
    "key": "PART_OF"
-  },
-  {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2505U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
   },
   {
    "type": "COORDINATED_BY",
@@ -8093,12 +8051,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2506U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEAPV2506U",
    "target": "department:ECON",
@@ -8255,12 +8207,6 @@
    "source": "course:KAN-CEAPV2507U",
    "target": "programme:MSc in Economics and Finance",
    "key": "PART_OF"
-  },
-  {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2507U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
   },
   {
    "type": "COORDINATED_BY",
@@ -8628,12 +8574,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2508U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEAPV2508U",
    "target": "department:ECON",
@@ -8800,12 +8740,6 @@
    "key": "PART_OF"
   },
   {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2509U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
-  },
-  {
    "type": "COORDINATED_BY",
    "source": "course:KAN-CEAPV2509U",
    "target": "department:ECON",
@@ -8886,12 +8820,6 @@
    "source": "course:KAN-CEAPV2510U",
    "target": "programme:MSc in Economics and Finance",
    "key": "PART_OF"
-  },
-  {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2510U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
   },
   {
    "type": "COORDINATED_BY",
@@ -8981,12 +8909,6 @@
    "source": "course:KAN-CEAPV2601U",
    "target": "programme:MSc in Economics and Finance",
    "key": "PART_OF"
-  },
-  {
-   "type": "IN_TRACK",
-   "source": "course:KAN-CEAPV2601U",
-   "target": "track:Applied Economics and Finance",
-   "key": "IN_TRACK"
   },
   {
    "type": "COORDINATED_BY",

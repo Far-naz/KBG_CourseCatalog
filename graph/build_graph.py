@@ -130,6 +130,11 @@ def course_stage(code: str) -> int:
 
 
 def course_track(code: str) -> str:
+    """The track of a mandatory (core) course, e.g. KAN-CEADO... -> Advanced.
+    Electives (KAN-CEADV / KAN-CEAPV) are open to students on both tracks, so
+    they get no track, like courses from outside the programme."""
+    if not re.match(r"KAN-CEA[DP]O", code):
+        return ""
     return next((name for prefix, name in TRACKS.items() if code.startswith(prefix)), "")
 
 
