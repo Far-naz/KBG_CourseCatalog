@@ -1,6 +1,12 @@
+# Course catalogue: scraper and knowledge graph
 requests
 beautifulsoup4
 pandas
 networkx
 scikit-learn
-pyyaml
+pyyaml>=6.0
+# StudyBuddy: personal study assistant
+anthropic>=2.20
+streamlit>=1.40
+mcp>=1.2
+pytest>=8.0

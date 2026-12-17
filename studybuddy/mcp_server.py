@@ -1,0 +1,202 @@
+"""StudyBuddy tools for Claude Code (an MCP server).
+
+Claude Code itself becomes the study buddy: it uses these tools to read the
+student's learner model and plan, record answers and learning signals, and
+keep memories. All data is the same as the web app's (data/<student>/).
+
+Run by Claude Code via .mcp.json:  python -m studybuddy.mcp_server
+"""
+from __future__ import annotations
+
+import json
+
+import functools
+
+try:  # mcp >= 2
+    from mcp.server.mcpserver import MCPServer as _Server
+    from mcp.server.mcpserver.exceptions import ToolError
+except ImportError:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP as _Server
+    from mcp.server.fastmcp.exceptions import ToolError
+
+from . import claude_session, courses, profile as prof, signals, storage
+from .buddy import BuddyTools
+
+server = _Server(
+    "studybuddy",
+    instructions="Personal study-buddy tools. Call start_session(student, course) first; the other study "
+                 "tools act on that student and course. Use /study for the full tutoring guidance.",
+)
+_current: dict[str, BuddyTools] = {}
+
+
+def tool(fn):
+    """Register a tool; pass our error messages through to Claude so it can correct itself."""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except (ValueError, KeyError, FileNotFoundError) as e:  # CourseError is a ValueError
+            raise ToolError(str(e)) from None
+    server.tool()(wrapper)
+    return wrapper
+
+
+def _tools() -> BuddyTools:
+    if "t" not in _current:
+        state = claude_session.load()
+        if state.get("student") and state.get("course"):
+            _current["t"] = BuddyTools(state["student"], state["course"])
+        else:
+            raise ValueError("No study session. Call start_session(student, course) first.")
+    return _current["t"]
+
+
+# ------------------------------------------------------------ setup tools ---
+
+@tool
+def list_students_and_courses() -> str:
+    """List existing student profiles and available courses."""
+    return json.dumps({"students": storage.list_students(), "courses": courses.list_courses()})
+
+
+@tool
+def get_questionnaire() -> str:
+    """Get the onboarding questionnaire (questions and allowed answers) to ask a new student, one question at a time."""
+    return json.dumps({
+        "format_questions": [{"id": q["id"], "text": q["text"], "options": list(q["options"])} for q in prof.QUESTIONS],
+        "best_times": {"text": prof.ENERGY_QUESTION["text"], "options": prof.ENERGY_QUESTION["options"]},
+        "pace": {"text": prof.PACE_QUESTION["text"], "options": prof.PACE_QUESTION["options"]},
+        "session_minutes": {"text": prof.SESSION_QUESTION["text"], "options": [int(k) for k in prof.SESSION_QUESTION["options"]]},
+        "foundations": {"text": "Self-rating 1 (never seen it) to 5 (very confident)", "areas": prof.FOUNDATIONS},
+    })
+
+
+@tool
+def create_profile(name: str, programme: str, goals: str, answers: dict[str, str], best_times: list[str],
+                   pace: str, session_minutes: int, foundations: dict[str, int]) -> str:
+    """Save a new student's profile from the questionnaire. `answers` maps each format question id to the exact
+    option text the student chose; best_times, pace and session_minutes use the questionnaire's options;
+    foundations maps each area to 1-5."""
+    for q in prof.QUESTIONS:
+        if answers.get(q["id"]) not in q["options"]:
+            raise ValueError(f"answers['{q['id']}'] must be one of {list(q['options'])}")
+    if pace not in prof.PACE_QUESTION["options"]:
+        raise ValueError(f"pace must be one of {list(prof.PACE_QUESTION['options'])}")
+    bad = [t for t in best_times if t not in prof.TIME_SLOTS]
+    if bad:
+        raise ValueError(f"unknown best_times {bad}; use {list(prof.TIME_SLOTS)}")
+    found = {f: max(1, min(5, int(foundations.get(f, 3)))) for f in prof.FOUNDATIONS}
+    p = prof.new_profile(name, programme, answers, best_times, pace, int(session_minutes), found, goals)
+    return f"Saved profile '{p['student_id']}'.\n\n{prof.requirements(p)}"
+
+
+@tool
+def new_course(course_id: str, title: str, description: str = "") -> str:
+    """Create a new course file from the template (courses/<id>/course.yaml); then add topics by editing it."""
+    cid = courses.create_course(course_id, title, description)
+    return f"Created courses/{cid}/course.yaml. Edit it to add topics (see courses/_template/course.yaml)."
+
+
+@tool
+def start_session(student: str, course: str) -> str:
+    """Start (or switch) the study session. Returns the learner model, memory, course map and plan.
+    Read it carefully: it says how this student learns."""
+    if storage.slug(student) not in storage.list_students():
+        raise ValueError(f"No profile '{student}'. Existing: {storage.list_students()}. Onboard them first.")
+    t = BuddyTools(student, course)
+    _current["t"] = t
+    claude_session.start(t.student_id, t.course_id)
+    from . import mastery
+    plan = mastery.plan(t.student_id, t.profile, t.course_id)
+    return (f"{t.learner_context()}\n\n<course>\n{courses.course_map(t.course_id)}\n</course>\n\n"
+            f"<plan>\n{json.dumps(plan, indent=1)}\n</plan>")
+
+
+@tool
+def end_session() -> str:
+    """End the study session (stops tracking this conversation's messages)."""
+    _current.clear()
+    claude_session.end()
+    return "Session ended."
+
+
+# ------------------------------------------------------------ study tools ---
+
+@tool
+def get_plan() -> str:
+    """The student's plan for the course: reviews due, in progress, ready, blocked by prerequisites, mastered."""
+    return _tools().run_tool("get_plan", {})
+
+
+@tool
+def get_topic(topic: str) -> str:
+    """A topic's objectives, prerequisites, key ideas, resources per format, and the student's mastery of it."""
+    return _tools().run_tool("get_topic", {"topic": topic})
+
+
+@tool
+def record_check(topic: str, correct: bool, modality: str, question: str) -> str:
+    """Record the student's answer to ONE check question you asked (correct only if fully right).
+    modality = format the topic was mainly taught in: visual|listening|reading|writing|practice."""
+    if modality not in prof.MODALITIES:
+        raise ValueError(f"modality must be one of {list(prof.MODALITIES)}")
+    return _tools().run_tool("record_check", {"topic": topic, "correct": correct, "modality": modality,
+                                              "question": question})
+
+
+@tool
+def set_topic_pace(topic: str, pace: str) -> str:
+    """Make a topic faster ('skim'), normal, or slower ('deep')."""
+    return _tools().run_tool("set_topic_pace", {"topic": topic, "pace": pace})
+
+
+@tool
+def note_learning_signal(kind: str, value: str, positive: bool, topic: str, evidence: str) -> str:
+    """Record evidence about HOW this student learns, observed in the conversation.
+    kind: format (value visual|listening|reading|writing|practice), question_type (conceptual|procedural|example|
+    proof|exam), pace (faster|slower), confusion or engagement (short label). positive=False if the evidence
+    counts against the value. topic may be empty. evidence: one short line."""
+    if kind not in {"format", "question_type", "pace", "confusion", "engagement"}:
+        raise ValueError("kind must be format, question_type, pace, confusion or engagement")
+    return _tools().run_tool("note_learning_signal", {"kind": kind, "value": value, "positive": positive,
+                                                      "topic": topic, "evidence": evidence})
+
+
+@tool
+def rate_explanation(helpful: bool, formats: list[str]) -> str:
+    """Record the student's own verdict on your last explanation (e.g. after asking 'did that help?').
+    formats = the formats that explanation used (visual|listening|reading|writing|practice)."""
+    t = _tools()
+    bad = [f for f in formats if f not in prof.MODALITIES]
+    if bad or not formats:
+        raise ValueError(f"formats must be a non-empty subset of {list(prof.MODALITIES)}")
+    for f in formats:
+        signals.record(t.student_id, "format", f, "feedback", positive=helpful, course=t.course_id)
+    return "recorded"
+
+
+@tool
+def get_learner_model() -> str:
+    """Up-to-date learner model: stated vs learned formats, question style, pace, active times, confusion."""
+    return _tools().run_tool("get_learner_model", {})
+
+
+@tool
+def remember(note: str) -> str:
+    """Save one short, durable observation about how this student learns (no sensitive personal data)."""
+    return _tools().run_tool("remember", {"note": note})
+
+
+@tool
+def log_study_block(topic: str, minutes: int, modality: str) -> str:
+    """Log a finished block of study (used to learn when and how the student studies best)."""
+    return _tools().run_tool("log_study_block", {"topic": topic, "minutes": minutes, "modality": modality})
+
+
+def main() -> None:
+    server.run()
+
+
+if __name__ == "__main__":
+    main()

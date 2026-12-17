@@ -3,6 +3,10 @@ __pycache__/
 .venv/
 .env
 .ipynb_checkpoints/
+.pytest_cache/
+*.tmp
 # Raw scraped pages can be large; keep them out of git
 data/raw/*
 !data/raw/.gitkeep
+# Personal student data (profiles, progress, chats) stays on the student's machine
+data/students/
