@@ -210,6 +210,34 @@ def log_study_block(topic: str, minutes: int, modality: str) -> str:
     return _tools().run_tool("log_study_block", {"topic": topic, "minutes": minutes, "modality": modality})
 
 
+# ------------------------------------------------------ student skill tools ---
+
+@tool
+def get_student_skill() -> str:
+    """The student's SKILL.md (how to teach them), regenerated from the latest data."""
+    from . import skillfile
+    t = _tools()
+    return skillfile.path(t.student_id).read_text(encoding="utf-8") if skillfile.write(t.student_id) else ""
+
+
+@tool
+def set_output_preferences(language: str = "", length: str = "", maths: str = "", examples: str = "",
+                           tone: str = "", extras: list[str] | None = None) -> str:
+    """Save how the student wants answers to look; leave a field empty to keep it.
+    length: short|medium|detailed; maths: latex|words_first|minimal; examples: finance|business|everyday|data;
+    tone: friendly|direct|academic; extras (full new list): check_question, summary, podcast, flashcards,
+    diagram, exam_tips."""
+    return _tools().run_tool("set_output_preferences", {"language": language, "length": length, "maths": maths,
+                                                        "examples": examples, "tone": tone,
+                                                        "extras": extras or []})
+
+
+@tool
+def add_my_rule(rule: str) -> str:
+    """Add one rule, in the student's words, to 'My own rules' in their SKILL.md."""
+    return _tools().run_tool("add_my_rule", {"rule": rule})
+
+
 # ---------------------------------------------------------- road map tools ---
 
 @tool

@@ -209,3 +209,38 @@ def test_sign_up_enrols_this_semesters_courses():
     assert enrolled and all(catalog.catalog_courses()[c]["stage"] == 1 for c in enrolled)
     assert all(catalog.track_key(catalog.catalog_courses()[c]["track"]) == "advanced" for c in enrolled)
     assert prof.current_semester(p, date(2027, 3, 1)) == 2
+
+
+def test_student_skill_file(tmp_path):
+    import zipfile, io
+    from studybuddy import skillfile
+    p = student(name="Kim Test", listening=True, chrono="evening")
+    sid = p["student_id"]
+    mastery.enroll(sid, p, TEACHING)
+    prof.set_output(sid, language="Danish", length="short", extras=["podcast", "check_question"])
+    text = skillfile.render(sid)
+    assert text.startswith("---\nname: study-buddy-kim-test\ndescription: How to teach Kim Test")
+    assert "answer in Danish" in text and "technical terms in English" in text
+    assert "Short: the key idea" in text and "podcast-style episodes" in text
+    assert "| listening |" in text and "Best time for demanding study:** afternoon or evening" in text
+    assert courses.course_title(TEACHING) in text
+    # the student's own rules survive regeneration and are read back
+    skillfile.save_rules(sid, "- Picture first\n- No jargon")
+    skillfile.write(sid)
+    assert skillfile.read_rules(sid) == "- Picture first\n- No jargon"
+    with pytest.raises(ValueError):
+        prof.set_output(sid, length="endless")
+    # the buddy reads it, and can update it
+    t = BuddyTools(sid, TEACHING)
+    assert "<student_skill>" in t.learner_context() and "- No jargon" in t.learner_context()
+    t.run_tool("add_my_rule", {"rule": "Bus mode = podcast version"})
+    assert skillfile.read_rules(sid).endswith("- Bus mode = podcast version")
+    t.run_tool("set_output_preferences", {"language": "", "length": "detailed", "maths": "", "examples": "",
+                                          "tone": "direct", "extras": []})
+    after = skillfile.path(sid).read_text()
+    assert "Detailed: every step justified" in after and "answer in Danish" in after  # unchanged fields kept
+    # zip layout for Claude.ai and install for Claude Code
+    names = zipfile.ZipFile(io.BytesIO(skillfile.zip_bytes(sid))).namelist()
+    assert names == ["study-buddy-kim-test/SKILL.md"]
+    dest = skillfile.install(sid, skills_dir=tmp_path)
+    assert dest == tmp_path / "study-buddy-kim-test" / "SKILL.md" and dest.read_text().startswith("---")

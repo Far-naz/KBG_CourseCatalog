@@ -40,8 +40,13 @@ app that podcasts and evenings suit them best. Their study history says otherwis
    offers a podcast-style recap for the bus. With Claude credentials
    (`ANTHROPIC_API_KEY`) you can continue the chat live, e.g. *"Which concepts do I need
    help with?"* or *"Make me a podcast episode on time series"*.
-6. **Know yourself.** The questionnaire and the 4-question morning/evening check, and
-   the buddy's "requirements" built from them.
+6. **My study skill.** Maja's own SKILL.md: everything the buddy knows about how to teach
+   them in one readable file: language and answer style, formats (said vs shown), best time,
+   courses and weak concepts, the buddy's notes, and *My own rules* that Maja wrote ("Picture
+   first, formula second", "If I say 'bus mode', give me a podcast-style version"). Change the
+   tone or add a rule and save: the file updates at once and the buddy follows it from the next
+   message. Download it as a zip for Claude.ai, so the student can take "how to teach me" with them.
+7. **Know yourself.** The questionnaire and the 4-question morning/evening check.
 
 ## Points to make
 
@@ -50,7 +55,8 @@ app that podcasts and evenings suit them best. Their study history says otherwis
 - Concepts are shared across courses: what you prove once counts everywhere it is used.
 - The questionnaire is only a first guess. Behaviour (questions asked, ratings, check results
   by format and time of day) takes over.
-- Student data stays with the student (`data/students/`).
+- Student data stays with the student (`data/students/`), and the study skill is theirs to
+  read, edit and take with them.
 
 ## Sharing it online
 

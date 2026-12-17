@@ -11,6 +11,8 @@
   roadmap <student> [track]   your programme road map (track: advanced | applied)
   weak <student> [course]     the concepts you most need help with, and why
   improve <student> <concept> a personal plan to get better at one concept
+  skill <student> [--install] write your SKILL.md (how to teach you); --install copies it
+                              to ~/.claude/skills/ for Claude Code
 
 <course> can be a hand-written course (courses/), a CBS course code such as
 KAN-CEADO1004U, or 'concepts' for the whole concept library.
@@ -80,6 +82,11 @@ def main(argv: list[str]) -> None:
         p = prof.refresh_observed(args[0])
         for w in roadmap.weak_spots(args[0], p, course=args[1] if len(args) > 1 else None):
             print(f"- {w['label']} [{w['status']}, {w['p_known']:.0%}]: " + "; ".join(w["reasons"]))
+    elif cmd == "skill":
+        from . import skillfile
+        target = skillfile.install(args[0]) if "--install" in args else skillfile.write(args[0])
+        print(skillfile.path(args[0]).read_text(encoding="utf-8"))
+        print(f"\nWritten to {target}")
     elif cmd == "improve":
         p = prof.refresh_observed(args[0])
         print(roadmap.improvement_text(roadmap.improvement_plan(args[0], p, " ".join(args[1:]))))

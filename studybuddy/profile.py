@@ -122,6 +122,60 @@ CHRONOTYPES = {
 }
 TRACKS = {"advanced": "Advanced Economics and Finance", "applied": "Applied Economics and Finance"}
 
+# How the student wants the buddy's answers to look. Asked in "Know yourself";
+# written into the student's SKILL.md (skillfile.py), which the buddy follows.
+OUTPUT_OPTIONS = {
+    "length": {"text": "How long should explanations be?",
+               "options": {"short": "Short: the key idea in a few lines, more if I ask",
+                           "medium": "Medium: the idea, one example, one check",
+                           "detailed": "Detailed: every step justified"}},
+    "maths": {"text": "How should maths be written?",
+              "options": {"latex": "Formulas (LaTeX), step by step",
+                          "words_first": "In words first, then the formula",
+                          "minimal": "As little maths as possible, intuition and numbers"}},
+    "examples": {"text": "Examples from...",
+                 "options": {"finance": "Finance and markets", "business": "Firms and business cases",
+                             "everyday": "Everyday life", "data": "Real data and code (R/Stata/Python)"}},
+    "tone": {"text": "Tone",
+             "options": {"friendly": "Friendly and encouraging", "direct": "Direct and to the point",
+                         "academic": "Academic, like a good textbook"}},
+}
+EXTRAS = {
+    "check_question": "End with one quick check question",
+    "summary": "End with a 3-line summary",
+    "podcast": "Offer podcast-style episodes (two voices) for revision",
+    "flashcards": "Offer flashcards for what we covered",
+    "diagram": "Start with a picture or diagram when possible",
+    "exam_tips": "Point out typical exam mistakes",
+}
+LANGUAGES = ["English", "Danish", "German", "Swedish", "Norwegian", "Spanish", "French", "Italian",
+             "Chinese", "Persian", "Arabic", "Turkish", "Hindi"]
+DEFAULT_OUTPUT = {"length": "medium", "maths": "words_first", "examples": "finance", "tone": "friendly",
+                  "extras": ["check_question"], "terms_in_english": True}
+
+
+def output_prefs(profile: dict) -> dict:
+    return {**DEFAULT_OUTPUT, **profile.get("output", {})}
+
+
+def set_output(student_id: str, language: str | None = None, **prefs) -> dict:
+    """Save answer-style preferences (keys of OUTPUT_OPTIONS, `extras`, `terms_in_english`)."""
+    profile = load_profile(student_id)
+    out = output_prefs(profile)
+    for k, v in prefs.items():
+        if k in OUTPUT_OPTIONS and v not in OUTPUT_OPTIONS[k]["options"]:
+            raise ValueError(f"{k} must be one of {list(OUTPUT_OPTIONS[k]['options'])}")
+        if k == "extras" and any(e not in EXTRAS for e in v):
+            raise ValueError(f"extras must be from {list(EXTRAS)}")
+        if k not in OUTPUT_OPTIONS and k not in ("extras", "terms_in_english"):
+            raise ValueError(f"unknown preference '{k}'")
+        out[k] = v
+    profile["output"] = out
+    if language:
+        profile["language"] = language
+    save_profile(profile)
+    return profile
+
 
 def score_answers(answers: dict[str, str]) -> dict[str, float]:
     """Turn questionnaire answers into normalised modality weights (sum to 1)."""

@@ -75,6 +75,11 @@ NOTES = [
     "Likes podcast-style recaps for revision on the bus, but checks show diagrams work better for new ideas.",
     "Concentration drops after ~25 minutes, especially late in the evening.",
 ]
+MY_RULES = [  # written by the student into their SKILL.md
+    "Picture first, formula second.",
+    "No more than one new formula per step.",
+    "If I say 'bus mode', give me a podcast-style version I can listen to.",
+]
 CHAT = [
     ("user", "I'm lost, what does the p-value actually mean?"),
     ("assistant",
@@ -181,7 +186,11 @@ def create_demo_student(force: bool = True) -> str:
     (storage.student_dir(DEMO_ID) / "notes.md").write_text(notes, encoding="utf-8")
     storage.write_json(storage.student_dir(DEMO_ID) / "chats" / f"{CHAT_COURSE}.json",
                        [{"role": r, "content": t} for r, t in CHAT])
+    prof.set_output(DEMO_ID, language="English", length="short", maths="words_first", examples="finance",
+                    tone="friendly", extras=["diagram", "check_question", "podcast", "exam_tips"])
     prof.refresh_observed(DEMO_ID)
+    from . import skillfile
+    skillfile.save_rules(DEMO_ID, "\n".join(f"- {r}" for r in MY_RULES))
     return DEMO_ID
 
 

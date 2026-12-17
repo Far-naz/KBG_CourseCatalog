@@ -133,7 +133,7 @@ def test_buddy_tool_loop():
     assert "geometric" in read_notes(p["student_id"])
     first = fake.calls[0]["messages"]
     assert first[0]["role"] == "user" and first[1]["role"] == "system"  # learner model injected after 1st message
-    assert "Ada Test" in first[1]["content"] and "<learner_model>" in first[1]["content"]
+    assert "Ada Test" in first[1]["content"] and "<student_skill>" in first[1]["content"]
     assert "Ada Test" not in fake.calls[0]["system"][0]["text"]  # fixed system prompt stays cacheable
     assert fake.calls[0]["system"] == fake.calls[1]["system"]
     # conversation persisted and reloadable
@@ -237,7 +237,7 @@ def test_mcp_tools_flow():
     with pytest.raises(m.ToolError, match="start_session"):
         m.get_plan()  # no session yet
     ctx = m.start_session("Finn", "econometrics")
-    assert "<learner_model>" in ctx and "<plan>" in ctx
+    assert "<student_skill>" in ctx and "<plan>" in ctx
     m.record_check("probability_review", True, "reading", "Var(aX)")
     m.rate_explanation(True, ["visual"])
     m.note_learning_signal("question_type", "conceptual", True, "", "asks why first")

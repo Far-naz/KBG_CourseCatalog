@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import os
+import re
 from datetime import datetime
 
 import anthropic
 import pandas as pd
 import streamlit as st
 
-from studybuddy import catalog, courses, demo, mastery, profile as prof, roadmap, signals, storage
+from studybuddy import catalog, courses, demo, mastery, profile as prof, roadmap, signals, skillfile, storage
 from studybuddy.buddy import StudyBuddy, read_notes
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚", layout="wide")
@@ -108,8 +109,9 @@ st.sidebar.caption("Your data stays in the `data/students/` folder on this machi
 if note := st.session_state.pop("welcome_note", None):
     st.success(note)
 
-tab_home, tab_me, tab_map, tab_plan, tab_buddy, tab_course = st.tabs(
-    ["🏠 Home", "1 · Know yourself", "2 · My road map", "3 · Course plan", "4 · Study buddy", "5 · Add a course"])
+tab_home, tab_me, tab_skill, tab_map, tab_plan, tab_buddy, tab_course = st.tabs(
+    ["🏠 Home", "🙋 Know yourself", "🧠 My study skill", "🗺️ My road map", "📋 Course plan", "💬 Study buddy",
+     "➕ Add a course"])
 
 # ---------------------------------------------------------------- home ---
 with tab_home:
@@ -246,6 +248,60 @@ with tab_me:
     if existing:
         st.subheader("Your buddy's requirements")
         st.code(prof.requirements(prof.refresh_observed(student_id)), language=None)
+
+# ------------------------------------------------------- my study skill ---
+with tab_skill:
+    st.header("Your study skill")
+    st.write("Everything your buddy knows about how to teach you, in one file: your preferences, how you "
+             "study, how answers should look, your language, your courses and weak spots, and what the buddy "
+             "has noticed. Your buddy reads it at the start of every session. **You own it**: edit your rules, "
+             "download it, or use it with Claude elsewhere.")
+    p = prof.load_profile(student_id)
+    out = prof.output_prefs(p)
+    left, right = st.columns([2, 3])
+    with left:
+        with st.form("output_prefs"):
+            st.markdown("**How should your buddy answer?**")
+            langs = prof.LANGUAGES + ([p.get("language")] if p.get("language") not in prof.LANGUAGES else [])
+            language = st.selectbox("Language", langs, index=langs.index(p.get("language", "English")))
+            terms = st.checkbox("Keep technical terms in English", value=out.get("terms_in_english", True))
+            choices = {}
+            for key, q in prof.OUTPUT_OPTIONS.items():
+                opts = list(q["options"])
+                choices[key] = st.radio(q["text"], opts, index=opts.index(out[key]),
+                                        format_func=lambda k, q=q: q["options"][k], key=f"out_{student_id}_{key}")
+            extras = st.multiselect("Extras", list(prof.EXTRAS), default=out.get("extras", []),
+                                    format_func=prof.EXTRAS.get)
+            st.markdown("**My own rules** (one per line; they come before everything else)")
+            rules = st.text_area("My own rules", value=skillfile.read_rules(student_id), height=120,
+                                 label_visibility="collapsed",
+                                 placeholder="- Picture first, formula second\n- Explain like I'm new to finance")
+            if st.form_submit_button("Save", type="primary"):
+                prof.set_output(student_id, language=language, extras=extras, terms_in_english=terms, **choices)
+                lines = [ln.strip() for ln in rules.splitlines() if ln.strip()]
+                skillfile.save_rules(student_id, "\n".join(ln if ln.startswith("-") else f"- {ln}" for ln in lines))
+                st.success("Saved. Your buddy follows it from the next message.")
+                st.rerun()
+    with right:
+        skillfile.write(student_id)
+        text = skillfile.path(student_id).read_text(encoding="utf-8")
+        c1, c2 = st.columns(2)
+        c1.download_button("⬇️ Download for Claude.ai (.zip)", skillfile.zip_bytes(student_id),
+                           file_name=f"{skillfile.skill_name(student_id)}.zip", mime="application/zip",
+                           use_container_width=True,
+                           help="Claude.ai: Settings → Capabilities → Skills → upload this zip.")
+        c2.download_button("⬇️ Download SKILL.md", text, file_name="SKILL.md", mime="text/markdown",
+                           use_container_width=True,
+                           help="Claude Code: put it in ~/.claude/skills/<name>/SKILL.md, or run "
+                                "`python -m studybuddy skill <you> --install`.")
+        view = st.radio("View", ["Formatted", "Markdown source"], horizontal=True, label_visibility="collapsed")
+        body = text.split("---", 2)[2] if text.startswith("---") else text
+        with st.container(border=True, height=700):
+            if view == "Formatted":
+                st.caption(text.split("---", 2)[1].strip().replace("\n", "  \n") if text.startswith("---") else "")
+                st.markdown(re.sub(r"<!--.*?-->\s*", "", body, flags=re.S))
+            else:
+                st.code(text, language="markdown")
 
 # ----------------------------------------------------------- 2. road map ---
 def show_plan(plan: dict) -> None:

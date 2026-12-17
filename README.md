@@ -51,9 +51,23 @@ the 1st semester with a realistic study history. See [`docs/demo.md`](docs/demo.
 start term and track, and get that semester's courses automatically.
 
 After logging in: **🏠 Home** (this semester, where you need help, what your behaviour shows) →
-**1 · Know yourself** (questionnaire, track, chronotype check) →
-**2 · My road map** (search, programme board, where you need help) → **3 · Course plan** →
-**4 · Study buddy** (needs Claude credentials: `ant auth login` or `ANTHROPIC_API_KEY`).
+**🙋 Know yourself** (questionnaire, track, chronotype check) →
+**🧠 My study skill** (the student's own SKILL.md, see below) →
+**🗺️ My road map** (search, programme board, where you need help) → **📋 Course plan** →
+**💬 Study buddy** (needs Claude credentials: `ant auth login` or `ANTHROPIC_API_KEY`).
+
+### Each student's study skill (SKILL.md)
+
+StudyBuddy keeps one file per student that says how to teach them, in the Agent Skills
+format: language, tone and how answers should look (length, maths, examples, extras such as
+podcast episodes or a check question at the end), formats ranked by what they said and what
+their behaviour shows, pace, best time of day, concentration span, the questions they ask,
+their courses, weak concepts and reviews due, the buddy's notes, and **"My own rules"**
+written by the student. The buddy reads it at the start of every session and updates it
+when the student says how they want answers ("shorter please", "explain in Danish").
+The student owns it: edit it in the app, download it as a zip for Claude.ai (Settings →
+Capabilities → Skills), or install it for Claude Code with
+`python -m studybuddy skill <you> --install`. Code: `studybuddy/skillfile.py`.
 Pick any CBS course in the sidebar, for example *KAN-CEADO1004U · Econometrics*.
 
 Inside Claude Code, open this folder and type `/study` (see `studybuddy/README.md`).
@@ -66,6 +80,7 @@ python -m studybuddy search "hypothesis testing"
 python -m studybuddy roadmap <you> applied
 python -m studybuddy weak <you>
 python -m studybuddy improve <you> "time series"
+python -m studybuddy skill <you>     # your SKILL.md (add --install for Claude Code)
 python -m studybuddy chat <you> KAN-CEAPO1004U
 ```
 

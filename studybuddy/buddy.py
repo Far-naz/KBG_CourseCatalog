@@ -54,8 +54,14 @@ Learning how this student learns (part of your job, every session):
   worth more than many vague ones; don't log the same thing twice in a turn.
 - Now and then, vary the format a little (e.g. offer a picture to a "reading" student) so you can find out
   what works instead of only confirming the first guess. Ask briefly which version helped more.
-- A <learner_model> system message gives the latest picture at the start of each session; call
-  get_learner_model if you need a fresh one. Where behaviour and the questionnaire disagree, follow behaviour.
+- A <student_skill> system message at the start of each session is this student's SKILL.md: how to teach
+  them, generated from their questionnaire, behaviour and your notes. Follow it: answer in their language,
+  tone, length and maths style, use their extras (e.g. a check question at the end), and put the rules under
+  "My own rules" (written by the student) above everything else. Call get_learner_model for fresh numbers.
+  Where behaviour and the questionnaire disagree, follow behaviour.
+- When the student tells you how answers should look ("shorter please", "explain in Danish", "always end
+  with a question", "no formulas"), save it: set_output_preferences for language/length/maths/examples/tone/
+  extras, or add_my_rule for anything else, in their words. Then follow it straight away.
 - To find out what you don't know yet, use small tests: get_diagnostic gives concepts nobody has checked yet
   (ask one short question each and record_check it); suggest_format_experiment tells you which format to try
   next; if the profile has no chronotype yet, offer the 4-question chronotype check (morning or evening
@@ -237,6 +243,38 @@ TOOLS = [
         "strict": True,
     },
     {
+        "name": "set_output_preferences",
+        "description": "Save how the student wants answers to look. Only include what changed; use '' for "
+                       "unchanged text fields and an empty list for unchanged extras.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "language": {"type": "string", "description": "e.g. 'English', 'Danish'; '' = unchanged"},
+                "length": {"type": "string", "enum": ["", *prof.OUTPUT_OPTIONS["length"]["options"]]},
+                "maths": {"type": "string", "enum": ["", *prof.OUTPUT_OPTIONS["maths"]["options"]]},
+                "examples": {"type": "string", "enum": ["", *prof.OUTPUT_OPTIONS["examples"]["options"]]},
+                "tone": {"type": "string", "enum": ["", *prof.OUTPUT_OPTIONS["tone"]["options"]]},
+                "extras": {"type": "array", "items": {"type": "string", "enum": list(prof.EXTRAS)},
+                           "description": "The full new list of extras, or [] to leave unchanged."},
+            },
+            "required": ["language", "length", "maths", "examples", "tone", "extras"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
+        "name": "add_my_rule",
+        "description": "Add one rule the student wants you to follow, in their words, to 'My own rules' in "
+                       "their SKILL.md (e.g. 'No more than one formula per step').",
+        "input_schema": {
+            "type": "object",
+            "properties": {"rule": {"type": "string"}},
+            "required": ["rule"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
+    {
         "name": "log_study_block",
         "description": "Log a finished block of study (used to learn when and how the student studies best).",
         "input_schema": {
@@ -279,10 +317,12 @@ class BuddyTools:
         Sent as a mid-conversation system message (appended, never edited), so
         earlier turns, the prompt cache and thinking blocks all stay valid.
         """
-        memory = read_notes(self.student_id) or "(nothing yet)"
+        from . import skillfile
+        skill = skillfile.path(self.student_id)
+        skillfile.write(self.student_id)  # regenerate from the latest data, keeping the student's own rules
+        self.profile = prof.load_profile(self.student_id)
         return (f"Session started {datetime.now():%A %Y-%m-%d %H:%M}.\n"
-                f"<learner_model>\n{prof.requirements(self.profile)}\n</learner_model>\n"
-                f"<memory_about_student>\n{memory}\n</memory_about_student>")
+                f"<student_skill>\n{skill.read_text(encoding='utf-8')}\n</student_skill>")
 
     # -------------------------------------------------------------- tools ---
     def _key(self, topic: str) -> str:
@@ -340,6 +380,18 @@ class BuddyTools:
             result = prof.set_chronotype(sid, args)
             self.profile = prof.refresh_observed(sid)
             return json.dumps({**result, "best_study_times": prof.best_study_times(self.profile)})
+        if name == "set_output_preferences":
+            from . import skillfile
+            changes = {k: v for k, v in args.items() if k != "language" and v not in ("", [], None)}
+            self.profile = prof.set_output(sid, language=args.get("language") or None, **changes)
+            skillfile.write(sid)
+            return json.dumps({"language": self.profile.get("language"), **prof.output_prefs(self.profile)})
+        if name == "add_my_rule":
+            from . import skillfile
+            rule = " ".join(str(args["rule"]).split())[:200]
+            rules = skillfile.read_rules(sid)
+            skillfile.save_rules(sid, (rules + "\n" if rules else "") + f"- {rule.lstrip('- ')}")
+            return "added to My own rules"
         if name == "log_study_block":
             prof.log_event(sid, type="study", course=self.course_id, topic=self._key(args["topic"]),
                            minutes=int(args["minutes"]), modality=args["modality"])

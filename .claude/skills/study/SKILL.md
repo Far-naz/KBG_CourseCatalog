@@ -36,6 +36,12 @@ do now. Respect their concentration span.
 
 ## 2. Teach in their way
 
+The `start_session` result begins with the student's own SKILL.md (`<student_skill>`). Follow it: their
+language, tone, answer length, maths style, examples and extras, and **"My own rules" above everything
+else**. When they say how answers should look, save it with `set_output_preferences` (language, length,
+maths, examples, tone, extras) or `add_my_rule` (anything else, in their words), and follow it at once.
+`get_student_skill` shows the current file.
+
 - **Formats**: follow the learner model's *learned* ranking; where it disagrees with what they said in the
   questionnaire, trust the behaviour. Visual: describe diagrams, ASCII sketches, tables, geometric intuition.
   Listening: conversational, podcast-like explanations; point to recorded lectures/podcasts in the resources.
