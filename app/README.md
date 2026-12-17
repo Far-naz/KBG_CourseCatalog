@@ -31,8 +31,10 @@ the page is then at `<site>/app/`.
   courses named in prerequisites, and the learning objectives.
 - **CBS catalogue links:** the course code on each card (and "Open in the CBS
   course catalogue" in the details) opens the course's catalogue page in a new tab.
-- **Filters:** track, coordinating department, and whether to include indirect
-  uses. Courses outside the filters are shown in grey.
+- **Filters:** choosing a track removes the other track's courses from the
+  board (courses outside both tracks, such as bachelor prerequisites, stay).
+  The department filter greys out courses from other departments, and you can
+  include or leave out indirect uses.
 - **All concepts** lists every concept with its course count.
 
 The address bar keeps the current view (e.g. `index.html#concept=time_series&bytrack=1`),
